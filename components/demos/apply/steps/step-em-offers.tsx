@@ -39,11 +39,11 @@ const DEFAULT_OFFERS: OfferDef[] = [
 ]
 
 /**
- * Elective-medical Step 2 — Multi-lender choice.
+ * Elective-medical Step 2, Multi-lender choice.
  *
  * The signature EM moment: instead of cascading through one lender at a
  * time, the patient sees every pre-qualified offer side-by-side and picks
- * which one to advance with — directly in-chair on the operatory tablet.
+ * which one to advance with, directly in-chair on the operatory tablet.
  *
  * Modeled on the Western Dental × CareCredit / Sonrava "MULTI LENDER CHOICE"
  * boards.
@@ -115,7 +115,7 @@ export function StepEMOffers({ merchant, offers = DEFAULT_OFFERS, compact = fals
               <div className="flex flex-col gap-0.5">
                 <span
                   className="text-[10.5px] uppercase tracking-[0.16em] text-[var(--text-tertiary)]"
-                  style={{ fontFamily: 'var(--font-mono)' }}
+                  style={{ fontFamily: 'var(--)' }}
                 >
                   {offer.promoLabel ?? 'Pre-qualified for'}
                 </span>

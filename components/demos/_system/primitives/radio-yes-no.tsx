@@ -11,7 +11,7 @@ interface RadioYesNoProps {
 }
 
 /**
- * Inline yes/no radio group. Display-only — matches the WSH "Are you a U.S.
+ * Inline yes/no radio group. Display-only, matches the WSH "Are you a U.S.
  * Citizen?" pattern with the question above and two radio buttons below.
  */
 export function RadioYesNo({

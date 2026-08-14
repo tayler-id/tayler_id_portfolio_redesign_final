@@ -9,12 +9,9 @@ import {
   Zap,
   Type,
   Focus,
-  Moon,
-  Sun,
   RotateCcw
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { useTheme } from 'next-themes'
 
 type MotionPreference = 'regular' | 'reduced' | 'off'
 
@@ -36,7 +33,6 @@ export function AccessibilityPanel() {
   const [isOpen, setIsOpen] = useState(false)
   const [settings, setSettings] = useState<A11ySettings>(defaultSettings)
   const [mounted, setMounted] = useState(false)
-  const { theme, setTheme } = useTheme()
 
   // Load settings from localStorage on mount
   useEffect(() => {
@@ -137,7 +133,7 @@ export function AccessibilityPanel() {
       <motion.button
         onClick={() => setIsOpen(true)}
         className={cn(
-          "fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full",
+          "fixed bottom-6 left-6 z-50 w-12 h-12",
           "bg-primary text-primary-foreground shadow-lg",
           "flex items-center justify-center",
           "hover:scale-110 transition-transform",
@@ -182,7 +178,7 @@ export function AccessibilityPanel() {
               {/* Header */}
               <div className="flex items-center justify-between p-6 border-b border-border">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <div className="w-10 h-10 bg-primary/10 flex items-center justify-center">
                     <Accessibility className="w-5 h-5 text-primary" />
                   </div>
                   <div>
@@ -192,7 +188,7 @@ export function AccessibilityPanel() {
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="w-10 h-10 rounded-full hover:bg-accent flex items-center justify-center transition-colors"
+                  className="w-10 h-10 hover:bg-accent flex items-center justify-center transition-colors"
                   aria-label="Close accessibility settings"
                 >
                   <X className="w-5 h-5" />
@@ -201,39 +197,8 @@ export function AccessibilityPanel() {
 
               {/* Content */}
               <div className="flex-1 overflow-y-auto p-6 space-y-6">
-                {/* Theme toggle */}
-                <div className="p-4 rounded-xl bg-accent/50 border border-border">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      {theme === 'dark' ? (
-                        <Moon className="w-5 h-5 text-primary" />
-                      ) : (
-                        <Sun className="w-5 h-5 text-primary" />
-                      )}
-                      <div>
-                        <div className="font-medium">Color Theme</div>
-                        <div className="text-sm text-muted-foreground">
-                          {theme === 'dark' ? 'Dark mode' : 'Light mode'}
-                        </div>
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                      className={cn(
-                        "relative w-12 h-7 rounded-full transition-colors flex items-center px-1",
-                        theme === 'dark' ? 'bg-primary justify-end' : 'bg-muted justify-start'
-                      )}
-                      role="switch"
-                      aria-checked={theme === 'dark'}
-                      aria-label="Toggle dark mode"
-                    >
-                      <span className="w-5 h-5 rounded-full bg-white shadow-sm" />
-                    </button>
-                  </div>
-                </div>
-
                 {/* Motion preference */}
-                <div className="p-4 rounded-xl bg-accent/50 border border-border">
+                <div className="p-4 bg-accent/50 border border-border">
                   <div className="flex items-center gap-3 mb-3">
                     <Zap className="w-5 h-5 text-primary" />
                     <div>
@@ -243,13 +208,13 @@ export function AccessibilityPanel() {
                       </div>
                     </div>
                   </div>
-                  <div className="flex rounded-lg bg-muted p-1" role="radiogroup" aria-label="Motion preference">
+                  <div className="flex bg-muted p-1" role="radiogroup" aria-label="Motion preference">
                     {motionOptions.map((option) => (
                       <button
                         key={option.value}
                         onClick={() => updateSetting('motionPreference', option.value)}
                         className={cn(
-                          "flex-1 py-2 px-3 rounded-md text-sm font-medium transition-all",
+                          "flex-1 py-2 px-3 text-sm font-medium transition-all",
                           settings.motionPreference === option.value
                             ? "bg-background text-foreground shadow-sm"
                             : "text-muted-foreground hover:text-foreground"
@@ -272,7 +237,7 @@ export function AccessibilityPanel() {
                   {toggles.map((toggle) => (
                     <div
                       key={toggle.key}
-                      className="p-4 rounded-xl bg-accent/50 border border-border"
+                      className="p-4 bg-accent/50 border border-border"
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
@@ -287,14 +252,14 @@ export function AccessibilityPanel() {
                         <button
                           onClick={() => updateSetting(toggle.key, !settings[toggle.key])}
                           className={cn(
-                            "relative w-12 h-7 rounded-full transition-colors flex items-center px-1",
+                            "relative w-12 h-7 transition-colors flex items-center px-1",
                             settings[toggle.key] ? 'bg-primary justify-end' : 'bg-muted justify-start'
                           )}
                           role="switch"
                           aria-checked={settings[toggle.key]}
                           aria-label={`Toggle ${toggle.label}`}
                         >
-                          <span className="w-5 h-5 rounded-full bg-white shadow-sm" />
+                          <span className="w-5 h-5 bg-white shadow-sm" />
                         </button>
                       </div>
                     </div>
@@ -305,7 +270,7 @@ export function AccessibilityPanel() {
                 <button
                   onClick={resetSettings}
                   className={cn(
-                    "w-full flex items-center justify-center gap-2 p-3 rounded-xl",
+                    "w-full flex items-center justify-center gap-2 p-3",
                     "border border-border hover:bg-accent transition-colors",
                     "text-muted-foreground hover:text-foreground"
                   )}

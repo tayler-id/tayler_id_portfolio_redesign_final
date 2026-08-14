@@ -3,8 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { useTheme } from 'next-themes'
-import { Sun, Moon, Menu, X, User, Code, Briefcase, Mail } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 import { useMotionPreference } from '@/hooks/use-reduced-motion'
@@ -12,7 +11,6 @@ import { useMotionPreference } from '@/hooks/use-reduced-motion'
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const { theme, setTheme } = useTheme()
   const { scrollY } = useScroll()
   const motionPref = useMotionPreference()
   const noAnimation = motionPref !== 'regular'
@@ -20,7 +18,6 @@ export function Header() {
   const router = useRouter()
 
   const headerOpacity = useTransform(scrollY, [0, 100], [0.8, 0.95])
-  const headerBlur = useTransform(scrollY, [0, 100], [10, 20])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,16 +28,18 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // No icons. An icon beside every nav label is the house style of every
+  // generated portfolio; the words are already the shortest possible label.
   const navItems = [
-    { href: '#about', label: 'About', icon: User },
-    { href: '#skills', label: 'Skills', icon: Code },
-    { href: '#projects', label: 'Projects', icon: Briefcase },
-    { href: '#contact', label: 'Contact', icon: Mail },
+    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Craft' },
+    { href: '#projects', label: 'Work' },
+    { href: '#contact', label: 'Contact' },
   ]
 
   const handleNavClick = (href: string) => {
     setIsMenuOpen(false)
-    // Off the home page (case-study routes etc.) — navigate back to home with hash
+    // Off the home page (case-study routes etc.), navigate back to home with hash
     // so the browser scrolls to the section after the page loads.
     if (pathname !== '/') {
       router.push(`/${href}`)
@@ -62,20 +61,17 @@ export function Header() {
 
       <motion.header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+          "vt-header fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           isScrolled ? "py-2" : "py-4"
         )}
-        style={{
-          backdropFilter: `blur(${headerBlur}px)`,
-        }}
         role="banner"
       >
         <motion.div
-          className="absolute inset-0 bg-background/80 border-b border-border/50"
+          className="absolute inset-0 bg-background border-b border-border"
           style={{ opacity: headerOpacity }}
         />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="shell relative z-10">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <motion.a
@@ -90,8 +86,8 @@ export function Header() {
               aria-label="Tayler.id - Go to top"
             >
               <div className="logo-mark w-10 h-10" aria-hidden="true" />
-              <span className="font-display font-bold text-xl text-foreground">
-                tayler.id
+              <span className="font-display text-2xl leading-none text-foreground">
+                tayler<span className="text-muted-foreground">.id</span>
               </span>
             </motion.a>
 
@@ -105,19 +101,18 @@ export function Header() {
                     e.preventDefault()
                     handleNavClick(item.href)
                   }}
-                  className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors relative group"
-                  initial={noAnimation ? {} : { opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={noAnimation ? {} : { delay: index * 0.1 }}
-                  whileHover={noAnimation ? {} : { y: -2 }}
+                  className="label hover:text-foreground transition-colors relative py-1"
+                  initial={noAnimation ? {} : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={noAnimation ? {} : { delay: 0.05 * index }}
                 >
-                  <item.icon className="w-4 h-4" aria-hidden="true" />
-                  <span className="font-medium">{item.label}</span>
-                  <motion.div
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full"
+                  {item.label}
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute -bottom-0.5 left-0 right-0 h-px bg-foreground origin-left"
                     initial={{ scaleX: 0 }}
                     whileHover={noAnimation ? {} : { scaleX: 1 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.25 }}
                   />
                 </motion.a>
               ))}
@@ -125,24 +120,6 @@ export function Header() {
 
             {/* Header Actions */}
             <div className="flex items-center gap-3">
-              {/* Theme Toggle */}
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="relative overflow-hidden"
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              >
-                <motion.div
-                  className="relative grid place-items-center"
-                  animate={noAnimation ? {} : { rotate: theme === 'dark' ? 180 : 0 }}
-                  transition={{ duration: 0.5, ease: 'easeInOut' }}
-                >
-                  <Sun className="col-start-1 row-start-1 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" aria-hidden="true" />
-                  <Moon className="col-start-1 row-start-1 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" aria-hidden="true" />
-                </motion.div>
-              </Button>
-
               {/* Mobile Menu Toggle */}
               <Button
                 variant="ghost"
@@ -185,8 +162,8 @@ export function Header() {
         aria-modal="true"
         aria-label="Navigation menu"
       >
-        <div className="bg-background/95 backdrop-blur-xl border-b border-border/50 shadow-lg">
-          <div className="container mx-auto px-6 py-6">
+        <div className="bg-background border-b border-border">
+          <div className="shell py-6">
             <nav className="flex flex-col gap-4" aria-label="Mobile navigation">
               {navItems.map((item, index) => (
                 <motion.a
@@ -196,14 +173,12 @@ export function Header() {
                     e.preventDefault()
                     handleNavClick(item.href)
                   }}
-                  className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors p-3 rounded-lg hover:bg-accent/50"
-                  initial={noAnimation ? {} : { opacity: 0, x: -20 }}
-                  animate={{ opacity: isMenuOpen ? 1 : 0, x: isMenuOpen ? 0 : -20 }}
-                  transition={noAnimation ? { duration: 0 } : { delay: index * 0.1, duration: 0.3 }}
-                  whileTap={noAnimation ? {} : { scale: 0.95 }}
+                  className="flex items-baseline justify-between gap-3 border-b border-border py-3 text-foreground/80 hover:text-foreground transition-colors"
+                  initial={noAnimation ? {} : { opacity: 0, x: -12 }}
+                  animate={{ opacity: isMenuOpen ? 1 : 0, x: isMenuOpen ? 0 : -12 }}
+                  transition={noAnimation ? { duration: 0 } : { delay: index * 0.06, duration: 0.25 }}
                 >
-                  <item.icon className="w-5 h-5" aria-hidden="true" />
-                  <span className="font-medium text-lg">{item.label}</span>
+                  <span className="font-display text-2xl leading-none">{item.label}</span>
                 </motion.a>
               ))}
             </nav>
@@ -217,7 +192,7 @@ export function Header() {
         animate={{ opacity: isMenuOpen ? 1 : 0 }}
         transition={noAnimation ? { duration: 0 } : { duration: 0.3 }}
         className={cn(
-          "fixed inset-0 bg-black/20 z-30 md:hidden",
+          "fixed inset-0 bg-foreground/20 z-30 md:hidden",
           isMenuOpen ? "pointer-events-auto" : "pointer-events-none"
         )}
         onClick={() => setIsMenuOpen(false)}

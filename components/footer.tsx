@@ -1,133 +1,59 @@
 'use client'
 
 import React from 'react'
-import { motion } from 'framer-motion'
-import { Heart, Linkedin, Github, Twitter, Mail } from 'lucide-react'
-import { useMotionPreference } from '@/hooks/use-reduced-motion'
+
+// Text links in the mono voice. No circular icon buttons, no gradient wash,
+// no floating particles.
+const links = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tayler-ramsay/' },
+  { label: 'GitHub', href: 'https://github.com/tayler-id?tab=repositories' },
+  { label: 'X', href: 'https://x.com/tayler_ramsay' },
+  { label: 'Email', href: 'mailto:ramsay.tayler@gmail.com' },
+]
 
 export function Footer() {
-  const motionPref = useMotionPreference()
-  const noAnimation = motionPref !== 'regular'
-
-  const socialLinks = [
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/tayler-ramsay/', label: 'LinkedIn', color: 'hover:text-primary' },
-    { icon: Github, href: 'https://github.com/tayler-id?tab=repositories', label: 'GitHub', color: 'hover:text-primary' },
-    { icon: Twitter, href: 'https://x.com/tayler_ramsay', label: 'Twitter', color: 'hover:text-primary' },
-    { icon: Mail, href: 'mailto:ramsay.tayler@gmail.com', label: 'Email', color: 'hover:text-primary' }
-  ]
+  const year = 2026
 
   return (
-    <footer className="relative py-12 border-t border-border/50 bg-background/50 backdrop-blur-sm">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent" />
+    <footer className="relative border-t border-border py-12">
+      <div className="shell relative z-10">
+        <div className="grid gap-8 lg:grid-cols-[7rem_1fr_auto] lg:gap-12">
+          <div className="label">tayler.id</div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="max-w-md">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Designed and built by Tayler Ramsay. Type is Helvetica Neue and
+              JetBrains Mono. No template, and every number on this site is one
+              I can show you the source of.
+            </p>
+          </div>
 
-          {/* Logo & Brand */}
-          <motion.div
-            initial={noAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={noAnimation ? { duration: 0 } : { duration: 0.6 }}
-            className="flex items-center gap-3"
-          >
-            <div className="logo-mark w-9 h-9" aria-label="Tayler Ramsay" role="img" />
-            <span className="font-display font-bold text-xl text-foreground">
-              tayler.id
-            </span>
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            initial={noAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={noAnimation ? { duration: 0 } : { duration: 0.6, delay: 0.2 }}
-            className="flex items-center gap-4"
-          >
-            {socialLinks.map((social, index) => (
-              <motion.a
-                key={social.label}
-                href={social.href}
-                target={social.href.startsWith('http') ? '_blank' : undefined}
-                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className={`w-10 h-10 rounded-full bg-background border border-border/50 flex items-center justify-center text-muted-foreground transition-all duration-300 ${social.color} hover:border-current hover:shadow-lg hover:shadow-current/25`}
-                initial={noAnimation ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={noAnimation ? { duration: 0 } : { delay: index * 0.1 + 0.4, duration: 0.5 }}
-                whileHover={noAnimation ? {} : {
-                  scale: 1.1,
-                  y: -2,
-                  transition: { duration: 0.2 }
-                }}
-                whileTap={noAnimation ? {} : { scale: 0.95 }}
-                aria-label={social.label}
-              >
-                <social.icon className="w-5 h-5" />
-              </motion.a>
-            ))}
-          </motion.div>
-
-          {/* Copyright */}
-          <motion.div
-            initial={noAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={noAnimation ? { duration: 0 } : { duration: 0.6, delay: 0.3 }}
-            className="flex items-center gap-2 text-sm text-muted-foreground"
-          >
-            <span>&copy; 2025 Tayler Ramsay. Crafted with</span>
-            {noAnimation ? (
-              <Heart className="w-4 h-4 text-red-500 fill-current" />
-            ) : (
-              <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                  rotate: [0, 5, -5, 0]
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  repeatType: 'reverse',
-                  ease: 'easeInOut'
-                }}
-              >
-                <Heart className="w-4 h-4 text-red-500 fill-current" />
-              </motion.div>
-            )}
-            <span>and lots of</span>
-            <span className="font-medium text-primary">coffee</span>
-          </motion.div>
+          <nav aria-label="Elsewhere">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:justify-end">
+              {links.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="label border-b border-transparent pb-0.5 hover:border-foreground hover:text-foreground transition-colors focus-ring"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-
-        {/* Animated Particles - only show when motion is enabled */}
-        {!noAnimation && (
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-1 h-1 bg-primary/20 rounded-full"
-                initial={{
-                  x: Math.random() * 100 + '%',
-                  y: '100%',
-                  opacity: 0
-                }}
-                animate={{
-                  y: '-100%',
-                  opacity: [0, 1, 0],
-                }}
-                transition={{
-                  duration: Math.random() * 3 + 2,
-                  repeat: Infinity,
-                  delay: Math.random() * 2,
-                  ease: 'linear'
-                }}
-                style={{
-                  left: Math.random() * 100 + '%',
-                }}
-              />
-            ))}
-          </div>
-        )}
+        <div className="mt-10 flex flex-wrap items-baseline justify-between gap-4 border-t border-border pt-5">
+          <span className="label">
+            &copy; {year} Tayler Ramsay
+          </span>
+          <span className="label">
+            York County, Pennsylvania / Remote
+          </span>
+        </div>
       </div>
     </footer>
   )

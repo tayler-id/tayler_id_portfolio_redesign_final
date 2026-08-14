@@ -1,5 +1,5 @@
 /**
- * Demo design tokens — per-project theme sets.
+ * Demo design tokens, per-project theme sets.
  *
  * Each ProjectTheme defines the visual language for one case-study demo.
  * Tokens are emitted as CSS custom properties by <ThemeProvider />, so
@@ -58,7 +58,7 @@ export interface ProjectTheme {
   fontMono: string
 }
 
-// ─── Apply — lavender pad, Poppins, blue CTA, the consumer financing surface ──
+// ─── Apply, lavender pad, Poppins, blue CTA, the consumer financing surface ──
 export const APPLY: ProjectTheme = {
   pad: '#eaecf5',
   cardBg: '#ffffff',
@@ -101,7 +101,7 @@ export const APPLY: ProjectTheme = {
   fontMono: "var(--font-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
 }
 
-// ─── Transact + Insight — operator console, denser, neutral ──
+// ─── Transact + Insight, operator console, denser, neutral ──
 export const TRANSACT: ProjectTheme = {
   ...APPLY,
   pad: '#f8fafc',
@@ -111,7 +111,7 @@ export const TRANSACT: ProjectTheme = {
   accent: '#0ea5e9',
 }
 
-// ─── OnboardIQ — internal tool, calm, slightly cooler ──
+// ─── OnboardIQ, internal tool, calm, slightly cooler ──
 export const ONBOARDIQ: ProjectTheme = {
   ...APPLY,
   pad: '#f1f5f9',
@@ -120,7 +120,7 @@ export const ONBOARDIQ: ProjectTheme = {
   accent: '#7c3aed',
 }
 
-// ─── TD Bank Commercial — white-label spotlight: TD green / TD orange / wave ──
+// ─── TD Bank Commercial, white-label spotlight: TD green / TD orange / wave ──
 export const TDBANK: ProjectTheme = {
   ...APPLY,
   pad: '#F4F6F4',

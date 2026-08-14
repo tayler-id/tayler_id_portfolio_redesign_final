@@ -19,13 +19,13 @@ interface StepHIEligibilityFormProps {
 }
 
 /**
- * West Shore Home — "You may be eligible for multiple offers" eligibility form.
+ * West Shore Home, "You may be eligible for multiple offers" eligibility form.
  *
  * Two variants:
  *  - default: empty form, fields show placeholder labels
  *  - filled:  same form with Cell Phone populated and the Additional Info +
  *             Lender Pre-Qualification Terms & Conditions sections appended
- *             (matches Figma frame 392 — post-modal state).
+ *             (matches Figma frame 392, post-modal state).
  */
 export function StepHIEligibilityForm({
   merchant,

@@ -26,7 +26,7 @@ const SIZE_STYLES: Record<NonNullable<ShowInputProps['size']>, string> = {
 }
 
 /**
- * A non-interactive "show" input — visually identical to a real input so
+ * A non-interactive "show" input, visually identical to a real input so
  * demos look like real product views without form state plumbing.
  */
 export function ShowInput({

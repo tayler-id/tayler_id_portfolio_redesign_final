@@ -14,7 +14,7 @@ interface SelectedOfferRowProps {
   subterms?: string
   /** Right-edge price (e.g. "$199/mo"). */
   amount: string
-  /** Accent color — drives the left rail and the loanType label. */
+  /** Accent color, drives the left rail and the loanType label. */
   accent: string
   /** When true, stacks rows for narrow viewports (mobile chrome). */
   compact?: boolean

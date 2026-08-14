@@ -104,7 +104,7 @@ export function RayniWorkspaceEvidence() {
         <div
           role="tablist"
           aria-label="Rayni workspace modes"
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs uppercase tracking-[0.18em] font-mono"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem]"
         >
           {shots.map((shot) => {
             const isActive = shot.id === activeId
@@ -132,7 +132,7 @@ export function RayniWorkspaceEvidence() {
         <div
           role="group"
           aria-label="Theme"
-          className="flex items-center gap-1 text-[10px] uppercase tracking-[0.22em] font-mono p-1 border border-border/60 rounded-full"
+          className="flex items-center gap-4"
         >
           {(['dark', 'light'] as Theme[]).map((t) => {
             const disabled = (t === 'light' && !hasLight) || (t === 'dark' && !hasDark)
@@ -146,9 +146,9 @@ export function RayniWorkspaceEvidence() {
                 disabled={disabled}
                 title={disabled ? 'Light capture not available for this view' : undefined}
                 onClick={() => !disabled && setTheme(t)}
-                className={`px-3 py-1 rounded-full transition-colors ${
+                className={`pb-0.5 transition-colors ${
                   pressed
-                    ? 'bg-primary text-primary-foreground'
+                    ? 'border-b border-foreground text-foreground font-medium'
                     : disabled
                       ? 'text-muted-foreground/40 cursor-not-allowed'
                       : 'text-muted-foreground hover:text-foreground'
@@ -168,9 +168,9 @@ export function RayniWorkspaceEvidence() {
         aria-labelledby={`rayni-mode-tab-${active.id}`}
         aria-label={`Open enlarged view of ${active.label}`}
         onClick={() => setLightboxOpen(true)}
-        className="relative block w-full text-left rounded-lg overflow-hidden border border-border/60 bg-card/40 shadow-sm cursor-zoom-in transition-transform hover:scale-[1.005]"
+        className="in-monitor scroll-tilt relative block w-full text-left cursor-zoom-in"
       >
-        <div className="relative aspect-[3456/2160]">
+        <div className="relative aspect-[3456/2160] overflow-hidden bg-black">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${active.id}-${effectiveTheme}`}
@@ -197,7 +197,7 @@ export function RayniWorkspaceEvidence() {
         id="rayni-evidence-caption"
         className="text-sm text-muted-foreground leading-relaxed max-w-2xl"
       >
-        <span className="font-mono uppercase tracking-[0.18em] text-foreground mr-2">
+        <span className=" text-foreground mr-2">
           {active.label}.
         </span>
         {active.caption}

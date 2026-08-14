@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
  * Secondary path: if they already have the password (for repeat or known
  * recipients), they can skip the form.
  *
- * Not real security — the password ends up in the JS bundle. The point is
+ * Not real security, the password ends up in the JS bundle. The point is
  * lead capture, instant notification, and search-engine privacy.
  */
 
@@ -125,7 +125,7 @@ export function PasswordGate({
     <main className="min-h-screen flex items-center justify-center px-4 py-16 sm:py-24 bg-background">
       <div className="w-full max-w-lg">
         {/* Eyebrow */}
-        <div className="text-xs uppercase tracking-[0.25em] font-mono text-muted-foreground mb-6">
+        <div className="text-[0.9375rem] text-muted-foreground mb-6">
           Private case study · 30-second access
         </div>
 
@@ -140,7 +140,7 @@ export function PasswordGate({
           you are and you&apos;ll go straight in.
         </p>
 
-        {/* Request form — primary path, instant access */}
+        {/* Request form, primary path, instant access */}
         <form onSubmit={handleRequestSubmit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -192,7 +192,7 @@ export function PasswordGate({
               value={reqContext}
               onChange={(e) => setReqContext(e.target.value)}
               className="w-full px-3 py-2 rounded-md bg-background border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background focus:border-primary resize-none"
-              placeholder="Director of Design at Acme — looking at fintech UX leaders"
+              placeholder="Director of Design at Acme, looking at fintech UX leaders"
             />
           </div>
           <button
@@ -214,7 +214,7 @@ export function PasswordGate({
             >
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
               Couldn&apos;t send the request. Email{' '}
-              <span className="font-mono">ramsay.tayler@gmail.com</span> directly.
+              <span className="">ramsay.tayler@gmail.com</span> directly.
             </p>
           )}
         </form>
@@ -223,13 +223,13 @@ export function PasswordGate({
           You go in immediately. I get a text the moment you do.
         </p>
 
-        {/* Password path — secondary, hidden by default */}
+        {/* Password path, secondary, hidden by default */}
         <div className="mt-10 pt-6 border-t border-border/60">
           {!showPwField ? (
             <button
               type="button"
               onClick={() => setShowPwField(true)}
-              className="text-[11px] uppercase tracking-[0.25em] font-mono text-muted-foreground hover:text-foreground transition-colors"
+              className="text-[0.875rem] text-muted-foreground hover:text-foreground transition-colors"
             >
               Have a password? →
             </button>
@@ -237,7 +237,7 @@ export function PasswordGate({
             <form onSubmit={handlePasswordSubmit}>
               <label
                 htmlFor="case-study-password"
-                className="block text-[11px] uppercase tracking-[0.25em] font-mono text-muted-foreground mb-3"
+                className="block text-[0.875rem] text-muted-foreground mb-3"
               >
                 Enter password
               </label>
@@ -290,7 +290,7 @@ export function PasswordGate({
         <div className="mt-12 pt-6 border-t border-border/60">
           <a
             href="/"
-            className="text-xs uppercase tracking-[0.25em] font-mono text-muted-foreground hover:text-foreground transition-colors"
+            className="text-[0.9375rem] text-muted-foreground hover:text-foreground transition-colors"
           >
             ← Back to tayler.id
           </a>

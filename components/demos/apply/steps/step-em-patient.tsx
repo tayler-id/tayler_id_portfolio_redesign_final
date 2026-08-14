@@ -18,10 +18,10 @@ interface StepEMPatientProps {
 }
 
 /**
- * Elective-medical Step 1 — Patient information.
+ * Elective-medical Step 1, Patient information.
  *
  * Modeled on the Western Dental × CareCredit / Sonrava form (Figma EM panel
- * "Multi Lender Choice — Tablet, Patient Info"). Distinct from the WSH HI
+ * "Multi Lender Choice, Tablet, Patient Info"). Distinct from the WSH HI
  * form in field set: care provider, treatment estimate, insurance, and the
  * minor/guardian status that EM consumers see.
  */

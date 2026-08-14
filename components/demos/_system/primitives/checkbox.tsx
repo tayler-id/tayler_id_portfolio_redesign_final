@@ -10,7 +10,7 @@ interface CheckboxProps {
   /** Optional accent color override (e.g. merchant CTA). */
   accentColor?: string
   className?: string
-  /** Visual size — `sm` matches inline disclosure rows. */
+  /** Visual size, `sm` matches inline disclosure rows. */
   size?: 'sm' | 'md'
 }
 

@@ -3,52 +3,51 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* Ink on stone with a deep racing-green anchor.
-       Deliberately away from Anthropic ivory/terracotta and from the
-       AI-default purple/indigo. */
-    --background: 60 6% 96%;
-    --foreground: 165 15% 10%;
-    --card: 60 8% 98%;
-    --card-foreground: 165 15% 10%;
-    --popover: 60 8% 98%;
-    --popover-foreground: 165 15% 10%;
-    --primary: 152 48% 21%;
-    --primary-foreground: 60 10% 97%;
-    --secondary: 60 5% 90%;
-    --secondary-foreground: 165 15% 10%;
-    --muted: 60 5% 90%;
-    --muted-foreground: 160 6% 36%;
-    --accent: 152 48% 21%;
-    --accent-foreground: 60 10% 97%;
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 60 10% 97%;
-    --border: 60 5% 83%;
-    --input: 60 5% 83%;
-    --ring: 152 48% 21%;
-    --radius: 0.375rem;
-  }
+  :root.dark {
+    /* ============================================================
+       WHITE. Pure white page, near-black text, grey hairlines.
+       No warm tint, no texture, no serif. Hierarchy comes from
+       type scale, weight and tracking, never from a colored
+       border or a tinted fill.
+       Saturated color (--live) is spent ONLY on state that is
+       happening right now. Never on a border, ring, or outline.
+       :root carries the same values as .dark so there is never a
+       flash before the theme class lands.
+       ============================================================ */
 
-  .dark {
-    --background: 165 12% 8%;
-    --foreground: 60 8% 91%;
-    --card: 165 10% 11%;
-    --card-foreground: 60 8% 91%;
-    --popover: 165 10% 11%;
-    --popover-foreground: 60 8% 91%;
-    --primary: 152 36% 58%;
-    --primary-foreground: 165 12% 8%;
-    --secondary: 165 8% 16%;
-    --secondary-foreground: 60 8% 91%;
-    --muted: 165 8% 16%;
-    --muted-foreground: 120 4% 64%;
-    --accent: 152 36% 58%;
-    --accent-foreground: 165 12% 8%;
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 60 8% 91%;
-    --border: 165 8% 20%;
-    --input: 165 8% 20%;
-    --ring: 152 36% 58%;
+    /* Surfaces */
+    --background: 0 0% 100%;
+    --card: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --muted: 0 0% 96%;
+    --accent: 0 0% 94%;
+
+    /* Text */
+    --foreground: 0 0% 7%;
+    --card-foreground: 0 0% 7%;
+    --popover-foreground: 0 0% 7%;
+    --secondary-foreground: 0 0% 7%;
+    --accent-foreground: 0 0% 7%;
+    --muted-foreground: 0 0% 42%;
+
+    /* Black as the "primary", deliberately not a hue, so nothing
+       in the component library can accidentally tint a stroke. */
+    --primary: 0 0% 7%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Hairlines. One neutral value, everywhere. */
+    --border: 0 0% 86%;
+    --input: 0 0% 86%;
+    --ring: 0 0% 7%;
+
+    /* The only saturated color in the system. Fills and glyphs
+       only, never a border. Reserved for live/now state. */
+
+    --destructive: 4 64% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --radius: 0px;
   }
 }
 
@@ -56,32 +55,670 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Numbers line up in columns everywhere they are read as data. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Selection is an inversion, not a tinted box. */
+  ::selection {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-/* Frosted overlay — reserved for true overlays (password gate, modals)
-   where the blur communicates depth over real content. Not for decoration. */
+/* An ink blot / brush mark. Used sparingly as a real drawn mark,
+   not as a decorative gradient blob. */
+.ink-mark {
+  color: hsl(var(--foreground));
+}
+
+/* A wash of ink behind a heading, irregular, like paint soaking in.
+   No hard edge, no border, no hue. */
+.ink-wash {
+  position: relative;
+}
+
+.ink-wash > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ink-wash::before {
+  content: '';
+  position: absolute;
+  inset: -0.15em -0.4em -0.1em;
+  z-index: 0;
+  background: hsl(var(--foreground) / 0.07);
+  clip-path: polygon(
+    1% 8%, 12% 2%, 34% 6%, 58% 1%, 79% 7%, 96% 3%, 99% 26%,
+    98% 54%, 100% 82%, 88% 96%, 63% 92%, 41% 98%, 18% 93%,
+    3% 97%, 0% 68%, 2% 38%
+  );
+}
+
+/* ============================================================
+   MOTION
+   A system, not one-off transitions. Three durations, two curves,
+   one rule: motion explains where something came from, or it does
+   not happen. Everything here is disabled by the reduced-motion
+   media query and by the accessibility panel classes further down.
+
+   --ease-out-quint  entrances. Fast start, long settle, no bounce.
+   --ease-io         state changes on things already on screen.
+   ============================================================ */
+:root {
+  --dur-1: 180ms;
+  --dur-2: 320ms;
+  --dur-3: 620ms;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   SCREENS IN HARDWARE
+   Product screenshots are never bare rectangles on the page. A
+   desktop capture sits in a monitor: bezel, chin, neck, base, all
+   drawn in CSS so it scales and weighs nothing.
+   ============================================================ */
+.in-monitor {
+  position: relative;
+  margin-bottom: 4.75rem;
+  padding: 0.85% 0.85% 3.2%;
+  background: linear-gradient(hsl(0 0% 17%), hsl(0 0% 11%));
+  border-radius: 12px 12px 5px 5px;
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.14),
+    0 26px 50px -30px hsl(0 0% 0% / 0.5);
+}
+
+/* Neck */
+.in-monitor::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -1.85rem;
+  width: 16%;
+  height: 1.9rem;
+  background: linear-gradient(hsl(0 0% 20%), hsl(0 0% 14%));
+  clip-path: polygon(38% 0, 62% 0, 72% 100%, 28% 100%);
+  transform: translateX(-50%);
+}
+
+/* Base */
+.in-monitor::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2.15rem;
+  width: 30%;
+  height: 0.42rem;
+  background: linear-gradient(hsl(0 0% 24%), hsl(0 0% 15%));
+  border-radius: 0 0 4px 4px;
+  transform: translateX(-50%);
+}
+
+/* ============================================================
+   SWEEP
+   Sections are revealed by a coloured curtain rather than fading
+   in. The curtain's leading edge is curved while it is moving and
+   flattens as it clears, so the ground change itself is the
+   transition. This is why the sections alternate black and white:
+   the curtain is the next section's ground colour arriving.
+   ============================================================ */
+.sweep-layer {
+  position: absolute;
+  inset: -2px;
+  z-index: 5;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.sweep-ink {
+  background: hsl(0 0% 5%);
+}
+
+.sweep-paper {
+  background: hsl(0 0% 100%);
+}
+
+html.motion-off .sweep-layer,
+html.reduce-motion .sweep-layer {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep-layer {
+    display: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   ALTERNATING GROUND
+   Every other section inverts. This works by redefining the same
+   tokens locally, so every component inside keeps using
+   text-foreground / border-border / bg-card and simply flips. No
+   component needs a dark: variant.
+   ============================================================ */
+.section-dark {
+  --background: 0 0% 5%;
+  --card: 0 0% 9%;
+  --popover: 0 0% 9%;
+  --secondary: 0 0% 13%;
+  --muted: 0 0% 13%;
+  --accent: 0 0% 16%;
+  --foreground: 0 0% 97%;
+  --card-foreground: 0 0% 97%;
+  --popover-foreground: 0 0% 97%;
+  --secondary-foreground: 0 0% 97%;
+  --accent-foreground: 0 0% 97%;
+  --muted-foreground: 0 0% 64%;
+  --primary: 0 0% 97%;
+  --primary-foreground: 0 0% 5%;
+  --border: 0 0% 22%;
+  --input: 0 0% 22%;
+  --ring: 0 0% 97%;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* On black the monitor body needs to separate from the ground. */
+.section-dark .in-monitor {
+  background: linear-gradient(hsl(0 0% 26%), hsl(0 0% 16%));
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.2),
+    0 30px 60px -32px hsl(0 0% 0% / 0.9);
+}
+
+/* The seam between grounds is the ground change itself, not a rule. */
+.section-dark {
+  border-top: 0 !important;
+}
+
+/* ============================================================
+   SCROLL-DRIVEN MOTION
+   A vocabulary, not one effect. Different kinds of content arrive
+   differently, so the page has rhythm instead of a single repeated
+   fade: hardware tilts up into place, wide media zooms in, phones
+   slide in from the edge, rows cascade, headings unmask.
+
+   These are real scroll timelines, so position tracks the wheel in
+   both directions rather than firing once on intersect. Where the
+   browser has no support nothing animates and nothing is hidden.
+   ============================================================ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-tilt,
+    .scroll-zoom,
+    .scroll-left,
+    .scroll-right,
+    .scroll-clip,
+    .scroll-rise,
+    .scroll-settle {
+      animation-timeline: view();
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      will-change: transform, opacity;
+    }
+
+    /* Hardware: tilts up and settles, like a screen being stood up. */
+    .scroll-tilt {
+      animation-name: s-tilt;
+      animation-range: entry 0% entry 88%;
+    }
+
+    /* Wide media: comes forward. */
+    .scroll-zoom {
+      animation-name: s-zoom;
+      animation-range: entry 0% entry 82%;
+    }
+
+    /* Narrow objects: enter from the edge they sit nearest. */
+    .scroll-left {
+      animation-name: s-left;
+      animation-range: entry 4% entry 76%;
+    }
+
+    .scroll-right {
+      animation-name: s-right;
+      animation-range: entry 4% entry 76%;
+    }
+
+    /* Headings and rules: unmask rather than fade. */
+    .scroll-clip {
+      animation-name: s-clip;
+      animation-range: entry 8% entry 68%;
+    }
+
+    .scroll-rise {
+      animation-name: s-rise;
+      animation-range: entry 6% entry 78%;
+    }
+
+    .scroll-settle {
+      animation-name: s-settle;
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Rows cascade. With a scroll timeline the stagger is a shifted
+       range per child, not a transition-delay. */
+    .scroll-rows > * {
+      animation: s-row linear both;
+      animation-timeline: view();
+      will-change: transform, opacity;
+    }
+
+    .scroll-rows > *:nth-child(1) { animation-range: entry 10% entry 52%; }
+    .scroll-rows > *:nth-child(2) { animation-range: entry 16% entry 58%; }
+    .scroll-rows > *:nth-child(3) { animation-range: entry 22% entry 64%; }
+    .scroll-rows > *:nth-child(4) { animation-range: entry 28% entry 70%; }
+    .scroll-rows > *:nth-child(5) { animation-range: entry 34% entry 76%; }
+    .scroll-rows > *:nth-child(n + 6) { animation-range: entry 40% entry 82%; }
+
+    /* Slow drift for large media while it crosses the viewport. */
+    .scroll-parallax {
+      animation: s-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes s-tilt {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(9deg) translateY(3.5rem) scale(0.955);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes s-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes s-left {
+  from {
+    opacity: 0;
+    transform: translateX(-3.5rem) rotate(-1.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes s-right {
+  from {
+    opacity: 0;
+    transform: translateX(3.5rem) rotate(1.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes s-clip {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes s-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes s-settle {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes s-row {
+  from {
+    opacity: 0;
+    transform: translateX(-1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes s-parallax {
+  from {
+    transform: translateY(2.2%);
+  }
+  to {
+    transform: translateY(-2.2%);
+  }
+}
+
+html.motion-off .scroll-tilt,
+html.motion-off .scroll-zoom,
+html.motion-off .scroll-left,
+html.motion-off .scroll-right,
+html.motion-off .scroll-clip,
+html.motion-off .scroll-rise,
+html.motion-off .scroll-settle,
+html.motion-off .scroll-parallax,
+html.motion-off .scroll-rows > *,
+html.reduce-motion .scroll-tilt,
+html.reduce-motion .scroll-zoom,
+html.reduce-motion .scroll-left,
+html.reduce-motion .scroll-right,
+html.reduce-motion .scroll-clip,
+html.reduce-motion .scroll-rise,
+html.reduce-motion .scroll-settle,
+html.reduce-motion .scroll-parallax,
+html.reduce-motion .scroll-rows > * {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+
+/* Route transitions. The incoming page rises and resolves; where the View
+   Transitions API is available the outgoing page is crossfaded underneath it,
+   and the header morphs across routes instead of blinking. */
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.route-enter {
+  animation: route-in var(--dur-3) var(--ease-out-quint) both;
+}
+
+/* The case study is revealed by a sweep, not a crossfade. An ellipse anchored
+   off the left edge grows across the screen: its leading edge is a curve while
+   it is small, and it flattens out as it expands, which is the whole effect.
+   The outgoing page drifts and dims underneath it rather than blinking out. */
+::view-transition-old(root) {
+  animation: sweep-out var(--dur-3) var(--ease-io) both;
+}
+
+::view-transition-new(root) {
+  animation: sweep-in 720ms var(--ease-out-quint) both;
+}
+
+@keyframes sweep-in {
+  from {
+    clip-path: ellipse(0% 128% at -14% 50%);
+  }
+  to {
+    clip-path: ellipse(260% 220% at -14% 50%);
+  }
+}
+
+@keyframes sweep-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0.35;
+    transform: translateX(-4%) scale(0.985);
+  }
+}
+
+/* The header is the one element that should persist across a navigation. */
+.vt-header {
+  view-transition-name: site-header;
+}
+
+html.motion-off .route-enter,
+html.reduce-motion .route-enter {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-enter {
+    animation: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Masked line reveal. The line rises from behind its own edge, so the
+   movement reads as type being set rather than a div fading in. Each line
+   is a block inside an overflow-hidden wrapper. */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  /* The mask has to sit below the baseline or it shears the descenders off
+     g, y, p and j at tight leading. Padding opens the clip box, the negative
+     margin takes the space back so nothing shifts. */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.reveal-line > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform var(--dur-3) var(--ease-out-quint);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.is-revealed .reveal-line > span,
+.reveal-line.is-revealed > span {
+  transform: translateY(0);
+}
+
+/* Underlines draw from the left instead of appearing all at once. */
+.draw-underline {
+  position: relative;
+}
+
+.draw-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-2) var(--ease-io);
+}
+
+.draw-underline:hover::after,
+.draw-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+html.motion-off .reveal-line > span,
+html.reduce-motion .reveal-line > span {
+  transform: none !important;
+  transition: none !important;
+}
+
+html.motion-off .draw-underline::after,
+html.reduce-motion .draw-underline::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line > span {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   TYPE SCALE
+   Deliberately not "one enormous headline over a 20px grey
+   paragraph". That two-step jump, in that grey, is the house
+   style of every generated marketing page. This scale has steps
+   in between, sets body copy at 17px in near-black, and reserves
+   the display sizes for the two places that earn them.
+   ============================================================ */
+.t-display {
+  font-size: clamp(2.75rem, 7.2vw, 5.75rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.042em;
+}
+
+.t-section {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+
+.t-sub {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+
+.t-lead {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: hsl(var(--foreground) / 0.88);
+}
+
+.t-body {
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  color: hsl(var(--foreground) / 0.82);
+}
+
+.t-meta {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ============================================================
+   LAYOUT
+   One shell and one measure scale, so every section shares a left
+   edge and nothing ends up accidentally full-bleed.
+     .shell    the page gutter, same on every section
+     .measure  prose, capped for reading (~68 characters)
+     .measure-wide  headings
+     .measure-media frames, images, tables
+   ============================================================ */
+.shell {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .shell {
+    padding-inline: 3.5rem;
+  }
+}
+
+.measure {
+  max-width: 42rem;
+}
+
+.measure-wide {
+  max-width: 54rem;
+}
+
+.measure-media {
+  max-width: 64rem;
+}
+
+/* Hairline rule used as a section break. One weight, one color. */
+.rule {
+  border: 0;
+  border-top: 1px solid hsl(var(--border));
+}
+
+/* Meta text. Deliberately NOT a tiny wide-tracked uppercase mono kicker:
+   that device, plus small grey numerals on hairline-ruled rows, is the
+   Anthropic/Claude slide system. Real reading size, sentence case, no
+   letter-spacing, same grotesque as everything else. */
+.label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Frosted overlay, reserved for true overlays (password gate, modals). */
 .glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: hsl(var(--card) / 0.86);
+  backdrop-filter: blur(16px);
+  border: 1px solid hsl(var(--border));
 }
 
-.dark .glass {
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Accent text — single solid color from the theme primary */
-.gradient-text {
-  color: hsl(var(--primary));
-  display: inline-block;
-}
-
-/* Logo mark — uses the alpha of logo.png as a mask so the visible
+/* Logo mark, uses the alpha of logo.png as a mask so the visible
    glyph takes on whatever background-color the element has. */
 .logo-mark {
   background-color: hsl(var(--primary));
@@ -89,12 +726,10 @@
           mask: url('/assets/images/logo.png') no-repeat center / contain;
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Hide scrollbar but keep functionality */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -104,12 +739,11 @@ html {
   display: none;
 }
 
-/* Custom focus rings */
-.focus-ring:focus {
-  @apply outline-none ring-2 ring-primary ring-offset-2;
+.focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
 }
 
-/* Password overlay blur */
 .blur-backdrop {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -124,7 +758,6 @@ body.modal-open .fixed.z-50:not([data-modal-header]) {
   display: none !important;
 }
 
-/* Also hide scroll progress when modal is open */
 body.modal-open .fixed.z-40 {
   display: none !important;
 }
@@ -142,9 +775,7 @@ body.modal-open .fixed.z-40 {
   border: 0;
 }
 
-/* When focused, make skip link visible */
-.sr-only:focus,
-.sr-only:focus-visible {
+.sr-only:focus.sr-only:focus-visible {
   position: static;
   width: auto;
   height: auto;
@@ -155,7 +786,6 @@ body.modal-open .fixed.z-40 {
   white-space: normal;
 }
 
-/* Reduced motion media query for CSS animations */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -170,31 +800,21 @@ body.modal-open .fixed.z-40 {
    ACCESSIBILITY SETTINGS
    ======================================== */
 
-/* ----------------------------------------
-   MOTION: REDUCED
-   Minimizes animations but keeps subtle feedback
-   ---------------------------------------- */
 html.reduce-motion {
   scroll-behavior: auto !important;
 }
 
-/* Disable CSS keyframe animations */
 html.reduce-motion .animate-pulse,
 html.reduce-motion .animate-bounce,
 html.reduce-motion .animate-spin {
   animation: none !important;
 }
 
-/* Make CSS animations instant */
 html.reduce-motion *:not([style]) {
   animation-duration: 0.001ms;
   animation-iteration-count: 1;
 }
 
-/* ----------------------------------------
-   MOTION: OFF
-   Completely disables all motion
-   ---------------------------------------- */
 html.motion-off {
   scroll-behavior: auto !important;
 }
@@ -206,33 +826,28 @@ html.motion-off *::after {
   transition: none !important;
 }
 
-/* Ensure hover states still work visually without transitions */
 html.motion-off .animate-pulse,
 html.motion-off .animate-bounce,
 html.motion-off .animate-spin {
   animation: none !important;
 }
 
-/* High Contrast Mode */
+/* High contrast, pure paper, pure ink, and drop the grain so the
+   texture cannot eat contrast. */
 html.high-contrast {
+  --background: 0 0% 100%;
+  --card: 0 0% 100%;
   --foreground: 0 0% 0%;
-  --muted-foreground: 0 0% 20%;
+  --muted-foreground: 0 0% 18%;
   --border: 0 0% 0%;
-}
-
-html.high-contrast.dark {
-  --foreground: 0 0% 100%;
-  --muted-foreground: 0 0% 85%;
-  --border: 0 0% 100%;
 }
 
 html.high-contrast .text-muted-foreground {
   color: hsl(var(--foreground)) !important;
 }
 
-html.high-contrast .border-border\/50,
-html.high-contrast .border-border {
-  border-color: hsl(var(--foreground) / 0.5) !important;
+html.high-contrast .ink-wash::before {
+  display: none;
 }
 
 /* Large Text Mode */
@@ -262,9 +877,8 @@ html.large-text li {
 /* Enhanced Focus Indicators */
 html.enhanced-focus *:focus,
 html.enhanced-focus *:focus-visible {
-  outline: 3px solid hsl(var(--primary)) !important;
+  outline: 3px solid hsl(var(--ring)) !important;
   outline-offset: 4px !important;
-  box-shadow: 0 0 0 6px hsl(var(--primary) / 0.3) !important;
 }
 
 html.enhanced-focus a:focus,
@@ -273,7 +887,6 @@ html.enhanced-focus input:focus,
 html.enhanced-focus textarea:focus,
 html.enhanced-focus select:focus,
 html.enhanced-focus [tabindex]:focus {
-  outline: 3px solid hsl(var(--primary)) !important;
+  outline: 3px solid hsl(var(--ring)) !important;
   outline-offset: 4px !important;
-  box-shadow: 0 0 0 6px hsl(var(--primary) / 0.3) !important;
 }

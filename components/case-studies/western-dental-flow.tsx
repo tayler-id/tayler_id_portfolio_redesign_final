@@ -22,7 +22,7 @@ const ASSETS = {
 }
 
 // ─────────────────────────────────────────────────────────────────────
-// Common chrome — merchant header (Sonrava Health logo + close, then stepper)
+// Common chrome, merchant header (Sonrava Health logo + close, then stepper)
 // Mirrors the ChromeMobile layout used by City Furniture and West Shore Home.
 // ─────────────────────────────────────────────────────────────────────
 function MerchantHeader({ activeStep }: { activeStep: 0 | 1 | 2 }) {
@@ -209,7 +209,7 @@ function ScreenMultiLender() {
             </p>
           </div>
 
-          {/* Offer card — CareCredit */}
+          {/* Offer card, CareCredit */}
           <div
             className="rounded-lg p-4"
             style={{ border: `1.5px solid ${NAVY}`, background: 'white' }}
@@ -254,7 +254,7 @@ function ScreenMultiLender() {
             </button>
           </div>
 
-          {/* Offer card — Bread Pay */}
+          {/* Offer card, Bread Pay */}
           <div
             className="rounded-lg p-4"
             style={{ border: `1.5px solid ${NAVY}`, background: 'white' }}

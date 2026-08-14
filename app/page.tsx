@@ -9,7 +9,9 @@ import { ProjectsSection } from '@/components/projects-section'
 import { ContactSection } from '@/components/contact-section'
 import { Footer } from '@/components/footer'
 // import { AIAssistant } from '@/components/ai-assistant'
-import { AnimatedBackground } from '@/components/animated-background'
+// AnimatedBackground removed: floating decorative dots are an AI-portfolio
+// tell, and it randomised positions during render, which threw a React
+// hydration mismatch on every load.
 import { ScrollProgress } from '@/components/scroll-progress'
 import { AccessibilityPanel } from '@/components/accessibility-panel'
 
@@ -21,7 +23,6 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen">
-      <AnimatedBackground />
       <ScrollProgress />
       <Header />
       

@@ -62,7 +62,7 @@ export function ThreeVerticalsFlow() {
         {...fade(0)}
         className="mx-auto w-fit border-y border-primary/30 py-2 px-6 text-center"
       >
-        <p className="text-[10px] uppercase tracking-[0.25em] font-mono text-primary">
+        <p className="text-[10px] uppercase tracking-[0.25em] text-primary">
           Versatile Apply
         </p>
         <p className="font-display text-lg sm:text-xl font-bold tracking-tight">
@@ -103,7 +103,7 @@ export function ThreeVerticalsFlow() {
 
       <motion.p
         {...fade(0.46, 0.22)}
-        className="text-[11px] text-muted-foreground mt-10 text-center max-w-md mx-auto leading-relaxed font-mono uppercase tracking-[0.2em]"
+        className="text-[11px] text-muted-foreground mt-10 text-center max-w-md mx-auto leading-relaxed uppercase tracking-[0.2em]"
       >
         The flow is the same. The stack underneath isn&apos;t.
       </motion.p>
@@ -166,7 +166,7 @@ function ForkBar({
 function BranchBody({ branch }: { branch: Branch }) {
   return (
     <>
-      <p className="text-[10px] uppercase tracking-[0.25em] font-mono font-semibold text-foreground">
+      <p className="text-[10px] uppercase tracking-[0.25em] font-semibold text-foreground">
         {branch.vertical}
       </p>
       <p className="font-display text-base sm:text-lg font-bold tracking-tight mt-2 text-foreground">
@@ -175,7 +175,7 @@ function BranchBody({ branch }: { branch: Branch }) {
       <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
         {branch.lenders}
       </p>
-      <p className="text-[10px] uppercase tracking-[0.22em] font-mono text-muted-foreground mt-3">
+      <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-3">
         {branch.merchant}
       </p>
     </>

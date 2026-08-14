@@ -81,7 +81,7 @@ export function RayniMockups() {
         <div
           role="tablist"
           aria-label="Rayni mockups"
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs uppercase tracking-[0.18em] font-mono"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem]"
         >
           {mockups.map((m) => {
             const isActive = m.id === activeId
@@ -105,7 +105,7 @@ export function RayniMockups() {
             )
           })}
         </div>
-        <span className="text-[10px] uppercase tracking-[0.22em] font-mono text-muted-foreground">
+        <span className="text-[0.875rem] text-muted-foreground">
           Mockups · pre-build
         </span>
       </div>
@@ -117,10 +117,10 @@ export function RayniMockups() {
         aria-labelledby={`rayni-mockup-tab-${active.id}`}
         aria-label={`Open enlarged view of ${active.label}`}
         onClick={() => setLightboxOpen(true)}
-        className="relative block w-full text-left rounded-lg overflow-hidden border border-border/60 shadow-sm cursor-zoom-in transition-transform hover:scale-[1.005]"
+        className="in-monitor scroll-tilt relative block w-full text-left cursor-zoom-in"
         style={{ backgroundColor: '#dddee2' }}
       >
-        <div className="relative aspect-[16/10]">
+        <div className="relative aspect-[16/10] overflow-hidden bg-black">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
@@ -146,7 +146,7 @@ export function RayniMockups() {
         id="rayni-mockups-caption"
         className="text-sm text-muted-foreground leading-relaxed max-w-2xl"
       >
-        <span className="font-mono uppercase tracking-[0.18em] text-foreground mr-2">
+        <span className=" text-foreground mr-2">
           {active.label}.
         </span>
         {active.caption}

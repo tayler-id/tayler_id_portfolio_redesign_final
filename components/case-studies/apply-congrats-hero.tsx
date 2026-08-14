@@ -235,7 +235,7 @@ export function ApplyCongratsHero({ merchant = 'layers' }: ApplyCongratsHeroProp
         </div>
 
         <div
-          className="mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10px] uppercase tracking-[0.18em] font-mono text-muted-foreground px-3"
+          className="mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground px-3"
           aria-live="polite"
         >
           <span>Approved</span>
@@ -290,7 +290,7 @@ export function ApplyCongratsHero({ merchant = 'layers' }: ApplyCongratsHeroProp
       <div className="mx-auto w-full" style={{ maxWidth: 1024 }}>
         <IPadFrame>
           <div className="flex h-full w-full flex-row bg-[var(--pad)] p-6 sm:p-7">
-            {/* Left rail — merchant identity + completed stepper */}
+            {/* Left rail, merchant identity + completed stepper */}
             <aside className="flex w-[210px] shrink-0 flex-col pt-1 pr-4">
               <div className="flex items-center justify-center gap-2 select-none">
                 {merchantMeta.logo && 'src' in merchantMeta.logo ? (
@@ -337,7 +337,7 @@ export function ApplyCongratsHero({ merchant = 'layers' }: ApplyCongratsHeroProp
               </div>
             </aside>
 
-            {/* Right card — lender-themed congrats */}
+            {/* Right card, lender-themed congrats */}
             <article className="flex min-h-0 flex-1 flex-col rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card-bg)] p-6 shadow-[var(--shadow-md)]">
               {/* Header: [lender logo] | APPLICATION DECISION (cross-fades on swap) */}
               <header className="relative flex items-center justify-center pb-2 min-h-[40px]">
@@ -377,7 +377,7 @@ export function ApplyCongratsHero({ merchant = 'layers' }: ApplyCongratsHeroProp
                 </AnimatePresence>
               </header>
 
-              {/* Body — Congratulations message + amount + card number */}
+              {/* Body, Congratulations message + amount + card number */}
               <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center px-2">
                 <h2 className="text-[44px] sm:text-[56px] font-medium tracking-tight leading-none text-[var(--text-primary)]">
                   Congratulations!
@@ -462,9 +462,9 @@ export function ApplyCongratsHero({ merchant = 'layers' }: ApplyCongratsHeroProp
         </IPadFrame>
       </div>
 
-      {/* Lender ticker — micro caption below the iPad */}
+      {/* Lender ticker, micro caption below the iPad */}
       <div
-        className="mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10.5px] uppercase tracking-[0.22em] font-mono text-muted-foreground"
+        className="mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10.5px] uppercase tracking-[0.22em] text-muted-foreground"
         aria-live="polite"
       >
         <span>Approved</span>

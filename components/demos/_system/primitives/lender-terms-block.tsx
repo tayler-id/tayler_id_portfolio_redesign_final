@@ -17,7 +17,7 @@ interface LenderTermsBlockProps {
 
 /**
  * Per-lender pre-qualification terms block. Repeats once per lender in the
- * cascade — each gets its own brand heading, consent checkbox, and body.
+ * cascade, each gets its own brand heading, consent checkbox, and body.
  *
  * Matches the WSH "Lender Pre-Qualification Terms & Conditions" section.
  */

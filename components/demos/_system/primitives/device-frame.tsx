@@ -11,7 +11,7 @@ interface DeviceFrameProps {
 /**
  * iPad Pro 11" bezel.
  *  - landscape (default): 1194:834 ≈ 1.43:1
- *  - portrait: 834:1194 ≈ 0.70:1 — taller frame for vertical form flows
+ *  - portrait: 834:1194 ≈ 0.70:1, taller frame for vertical form flows
  */
 export function IPadFrame({
   children,
@@ -38,7 +38,7 @@ export function IPadFrame({
 }
 
 /**
- * iPad Pro 11" PORTRAIT bezel — 834:1194 ≈ 1:1.43.
+ * iPad Pro 11" PORTRAIT bezel, 834:1194 ≈ 1:1.43.
  * Mirror of IPadFrame for designs authored in portrait (e.g. TD Commercial
  * Online Application). Same bezel chrome so it sits next to landscape iPads
  * in the same case-study panel without feeling like a foreign element.
@@ -63,7 +63,7 @@ export function IPadPortraitFrame({ children, className }: DeviceFrameProps) {
 }
 
 /**
- * iPhone 14-Pro-ish portrait bezel — 393:852 (19.5:9 with a 4px chin/forehead).
+ * iPhone 14-Pro-ish portrait bezel, 393:852 (19.5:9 with a 4px chin/forehead).
  * The screen has a dynamic-island slot. Inner content scrolls.
  */
 export function PhoneFrame({ children, className }: DeviceFrameProps) {

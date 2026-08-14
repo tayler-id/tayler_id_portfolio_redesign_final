@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { getLender, type LenderKey } from '@/components/demos/_system/data/lenders'
 
 /**
- * The Cascade — annotated flowchart.
+ * The Cascade, annotated flowchart.
  *
  * Two matching bordered cards side-by-side. Chart on the left, detail aside
  * on the right (sticky on desktop). Click any node to activate it; the aside
@@ -161,7 +161,7 @@ export function CascadeFlowchart() {
                       <text
                         x={CENTER + 8}
                         y={gateTop + DIAMOND_H + 16}
-                        className="fill-primary font-mono"
+                        className="fill-primary"
                         style={{
                           fontSize: 10,
                           letterSpacing: '0.2em',
@@ -195,13 +195,13 @@ export function CascadeFlowchart() {
               x={LOGGED_X - 20}
               y={GATE_START_Y + DIAMOND_H / 2 - 6}
               textAnchor="end"
-              className="fill-muted-foreground font-mono"
+              className="fill-muted-foreground"
               style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase' }}
             >
               no
             </text>
 
-            {/* Logged box — covers all four declines (single shared terminal) */}
+            {/* Logged box, covers all four declines (single shared terminal) */}
             <LoggedBox
               x={LOGGED_X}
               y={GATE_START_Y + DIAMOND_H / 2 - LOGGED_H / 2}
@@ -211,7 +211,7 @@ export function CascadeFlowchart() {
               onSelect={select}
             />
 
-            {/* Top connector lines from each decline arrow into the shared logged box — already drawn above */}
+            {/* Top connector lines from each decline arrow into the shared logged box, already drawn above */}
 
             {/* APPLY pill */}
             <Pill
@@ -255,7 +255,7 @@ export function CascadeFlowchart() {
           </svg>
         </div>
 
-        {/* ASIDE — sticky on desktop */}
+        {/* ASIDE, sticky on desktop */}
         <aside className="lg:sticky lg:top-24" onClick={(e) => e.stopPropagation()}>
           <DetailCard active={active} setActive={setActive} />
         </aside>
@@ -313,7 +313,7 @@ function Pill({
       role="button"
       tabIndex={0}
       aria-pressed={isActive}
-      aria-label={`${label} — ${sub}`}
+      aria-label={`${label}, ${sub}`}
       style={{ cursor: 'pointer' }}
     >
       <rect
@@ -344,7 +344,7 @@ function Pill({
         y={y + h / 2 + 13}
         textAnchor="middle"
         className={cn(
-          'font-mono',
+          '',
           primary ? 'fill-primary-foreground/85' : 'fill-muted-foreground'
         )}
         style={{ fontSize: 10, letterSpacing: '0.1em' }}
@@ -373,7 +373,7 @@ function ProcessNode({
       role="button"
       tabIndex={0}
       aria-pressed={isActive}
-      aria-label={`${label} — ${sub}`}
+      aria-label={`${label}, ${sub}`}
       style={{ cursor: 'pointer' }}
     >
       <rect
@@ -401,7 +401,7 @@ function ProcessNode({
         x={x + w / 2}
         y={y + h / 2 + 14}
         textAnchor="middle"
-        className="fill-muted-foreground font-mono"
+        className="fill-muted-foreground"
         style={{ fontSize: 10, letterSpacing: '0.05em' }}
       >
         {sub}
@@ -463,7 +463,7 @@ function DiamondGate({
         x={cx}
         y={cy + 12}
         textAnchor="middle"
-        className="fill-muted-foreground font-mono"
+        className="fill-muted-foreground"
         style={{ fontSize: 10, letterSpacing: '0.05em' }}
       >
         approves?
@@ -523,7 +523,7 @@ function LoggedBox({
         x={x + w / 2}
         y={y + h / 2 + 12}
         textAnchor="middle"
-        className="fill-muted-foreground font-mono"
+        className="fill-muted-foreground"
         style={{ fontSize: 9, letterSpacing: '0.15em', textTransform: 'uppercase' }}
       >
         hidden from consumer
@@ -545,7 +545,7 @@ function DetailCard({
   return (
     <div className="border border-border rounded-lg bg-card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3 mb-3">
-        <div className="text-[10px] uppercase tracking-[0.25em] font-mono text-muted-foreground">
+        <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
           {active === null ? 'Click a node →' : content.eyebrow}
         </div>
         {active !== null && (
@@ -555,7 +555,7 @@ function DetailCard({
               e.stopPropagation()
               setActive(null)
             }}
-            className="text-[10px] uppercase tracking-[0.2em] font-mono text-muted-foreground hover:text-foreground transition-colors"
+            className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Clear selection"
           >
             Clear

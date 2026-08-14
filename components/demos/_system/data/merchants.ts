@@ -1,5 +1,5 @@
 /**
- * Merchant data — used across Apply demos.
+ * Merchant data, used across Apply demos.
  *
  * "Layers" is the design-system placeholder (Versatile's default brand
  * marker for unbranded layouts). The others are real customer brands.
@@ -20,9 +20,9 @@ export interface Merchant {
   vertical: Vertical
   /**
    * Logo shown in the merchant chrome bar. Two shapes are supported:
-   *  - `{ src, width, height }` — single combined wordmark image (PNG/SVG).
+   *  - `{ src, width, height }`, single combined wordmark image (PNG/SVG).
    *    The chrome renders it at the bar's full height.
-   *  - `{ logomark, logotype }` — separate icon mark + wordmark (legacy
+   *  - `{ logomark, logotype }`, separate icon mark + wordmark (legacy
    *    pattern used by the Layers placeholder brand). The chrome renders
    *    them side-by-side.
    */
@@ -37,7 +37,7 @@ export interface Merchant {
   ctaColor?: string
   ctaHover?: string
   // Headline shown above forms (some merchants use a marketing line above
-  // each form panel — e.g. WSH "TO GET STARTED WE NEED TO LEARN MORE ABOUT YOU").
+  // each form panel, e.g. WSH "TO GET STARTED WE NEED TO LEARN MORE ABOUT YOU").
   headlineColor?: string
 }
 

@@ -14,7 +14,7 @@ export interface WalkthroughScreen {
   title: string
   /** Eyebrow (e.g. "Step 1 of 4"). */
   eyebrow?: string
-  /** Caption body — rendered as-is. */
+  /** Caption body, rendered as-is. */
   body: React.ReactNode
   /**
    * Renders the chrome + content that sits inside the device frame.
@@ -38,7 +38,7 @@ export interface WalkthroughStageProps {
   showCaption?: boolean
   /** Hide the iPad/Mobile pill (default: false). */
   hideViewportSwitcher?: boolean
-  /** Unique id for the motion layoutId on the viewport pill — must be unique per instance. */
+  /** Unique id for the motion layoutId on the viewport pill, must be unique per instance. */
   layoutGroupId?: string
   /** iPad orientation (default: 'portrait'). */
   tabletOrientation?: 'portrait' | 'landscape'
@@ -77,7 +77,7 @@ export function WalkthroughStage({
   const goNext = () => setIndex((i) => Math.min(total - 1, i + 1))
   const goTo = (i: number) => setIndex(Math.min(Math.max(0, i), total - 1))
 
-  // Force mobile on narrow viewports — iPad chrome will not fit.
+  // Force mobile on narrow viewports, iPad chrome will not fit.
   const [isNarrow, setIsNarrow] = useState(false)
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return
@@ -155,7 +155,7 @@ export function WalkthroughStage({
           <div className="flex items-center gap-2">
             <span
               className="text-[10.5px] uppercase tracking-[0.18em] text-muted-foreground"
-              style={{ fontFamily: 'var(--font-mono)' }}
+              style={{ fontFamily: 'var(--)' }}
             >
               Viewport
             </span>

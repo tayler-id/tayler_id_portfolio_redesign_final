@@ -12,7 +12,7 @@ interface ThemeProviderProps {
 /**
  * Scoped theme wrapper. Emits CSS custom properties on a single element so
  * primitives can consume them via `bg-[var(--card-bg)]` etc. Does NOT use
- * React context — pure CSS scoping is cheaper and SSR-safe.
+ * React context, pure CSS scoping is cheaper and SSR-safe.
  */
 export function ThemeProvider({ project, children, className }: ThemeProviderProps) {
   const theme = THEMES[project]
@@ -69,7 +69,7 @@ function themeToCssVars(theme: ProjectTheme): CSSProperties {
     '--shadow-lg': theme.shadowLg,
 
     '--font-family': theme.fontFamily,
-    '--font-mono': theme.fontMono,
+    '--': theme.fontMono,
 
     fontFamily: theme.fontFamily,
     color: theme.textPrimary,

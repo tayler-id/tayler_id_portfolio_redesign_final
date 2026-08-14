@@ -13,7 +13,7 @@ interface DisclosureProps {
 
 /**
  * A wall-of-text legal disclosure block with inline links (rendered as
- * `<span>`s — display only). Matches the WSH TCPA / disclosure paragraphs.
+ * `<span>`s, display only). Matches the WSH TCPA / disclosure paragraphs.
  */
 export function Disclosure({ segments, className, accentColor }: DisclosureProps) {
   return (

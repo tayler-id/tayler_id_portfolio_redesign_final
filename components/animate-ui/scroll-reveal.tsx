@@ -28,9 +28,14 @@ export function ScrollReveal({
 }: ScrollRevealProps) {
   const ref = React.useRef(null)
   const motionPref = useMotionPreference()
+  // `amount: 'some'`, fires as soon as any part of the element intersects.
+  // A fractional amount is unsafe here: several sections are taller than the
+  // viewport, and an element taller than 1/threshold viewports can never
+  // reach the fraction, so it would sit at opacity 0 permanently. That is
+  // what left whole sections blank on the deployed build.
   const isInView = useInView(ref, {
     once,
-    amount: threshold
+    amount: 'some',
   })
 
   // Always visible and in final position when motion is reduced or off
@@ -61,6 +66,29 @@ export function ScrollReveal({
       setHasBeenInView(true)
     }
   }, [isInView, hasBeenInView])
+
+  // Safety net: content is never allowed to stay invisible because an
+  // observer did not fire. A plain rect test, so anything actually on
+  // screen is readable, while content still below the fold keeps its
+  // reveal instead of being force-shown by a blind timer.
+  React.useEffect(() => {
+    if (hasBeenInView) return
+    const check = () => {
+      const el = ref.current as HTMLElement | null
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        setHasBeenInView(true)
+      }
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [hasBeenInView])
 
   const shouldShow = isInView || hasBeenInView
   const motionOff = motionPref === 'off'

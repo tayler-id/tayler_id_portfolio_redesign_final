@@ -1,16 +1,21 @@
 'use client'
 
+import { RevealLines } from './reveal-lines'
 import React from 'react'
-import Link from 'next/link'
+import { TransitionLink } from './transition-link'
+import { PinnedSequence } from './pinned-sequence'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
 import { useMotionPreference } from '@/hooks/use-reduced-motion'
+import { RayniSiteShowcase } from './rayni-site-showcase'
 import { RayniWorkspaceEvidence } from './rayni-workspace-evidence'
 import { RayniMockups } from './rayni-mockups'
 import { QualifiedEvidence } from './qualified-evidence'
 import { DocDomainEvidence } from './doc-domain-evidence'
 import { DocDomainMockups } from './doc-domain-mockups'
 import { OnboardIqEvidence } from './onboard-iq-evidence'
+import { PadLabShowcase } from './padlab-showcase'
+import { BreakpointShowcase } from './breakpoint-showcase'
+import { MindPatternShowcase } from './mindpattern-showcase'
 
 interface SupportingMetric {
   value: string
@@ -29,6 +34,7 @@ interface Project {
   tags: string[]
   externalUrl?: string
   internalHref?: string
+  externalLabel?: string
 }
 
 const versatileProjects: Project[] = [
@@ -85,22 +91,25 @@ const versatileProjects: Project[] = [
   },
 ]
 
-const otherProjects: Project[] = [
+const consultingProjects: Project[] = [
   {
     id: 'rayni',
     number: '01',
     title: 'Rayni',
     subtitle: 'AI document intelligence platform. In daily production at scientific research labs.',
-    heroStat: '60% faster',
-    heroLabel: 'document verification vs. manual PDF search.',
+    heroStat: 'Split-screen',
+    heroLabel:
+      'Every answer sits beside the page it came from. Citations deep-link to exact coordinates in the source PDF, so verifying a claim is one click, not a search.',
     body:
-      'Lab technicians couldn\'t trust AI answers without seeing the source documents. Existing tools gave answers but no verification. I built a split-screen verification interface with citation deep-linking to exact PDF coordinates so users could validate every response. The gap-detection UX uses an 85% confidence threshold: if the model isn\'t sure, it asks for the missing documents instead of guessing. The pattern was later extracted into Document Domain Agents, a domain-agnostic framework for high-stakes RAG.',
+      'I designed and built both halves of Rayni: the product, and the marketing site at rayni.ai that sells it. Lab technicians could not trust AI answers without seeing the source documents, and the tools they had gave answers with no way to check them. I designed the verification interface: the response on one side, the actual page on the other, and citations that jump to the exact coordinates they came from. The gap-detection pattern uses an 85% confidence floor, below it, the system asks for the missing document instead of guessing. That pattern was later extracted into Document Domain Agents. The design system underneath carries hierarchy through color layering and elevation rather than border lines, and is documented in Storybook.',
     metrics: [
-      { value: '92%', label: 'User compliance with upload prompts' },
-      { value: '40%', label: 'Reduction in false-positive responses' },
-      { value: '50+', label: 'Design system components' },
+      { value: '50+', label: 'Design-system components, documented in Storybook' },
+      { value: '85%', label: 'Confidence floor, below it the system asks instead of answering' },
+      { value: 'Daily use', label: 'Running in production with lab technicians and researchers' },
     ],
     tags: ['AI / RAG', 'In Production', '0-to-1'],
+    externalUrl: 'https://rayni.ai',
+    externalLabel: 'rayni.ai',
   },
   {
     id: 'doc-domain-agent',
@@ -118,38 +127,104 @@ const otherProjects: Project[] = [
     ],
     tags: ['AI Framework', 'Trust UX'],
   },
+]
+
+const independentProjects: Project[] = [
+  {
+    id: 'padlab',
+    number: '01',
+    title: 'PadLab',
+    subtitle:
+      'A sampler, beat maker and voice lab for iPhone. Designed once, built twice, native Swift and a zero-dependency PWA.',
+    heroStat: '18.4 ms',
+    heroLabel:
+      'Median trigger latency over 200 real triggers, measured at the audio graph rather than at the CSS class. p95 18.5 ms, worst 18.6 ms, reproducible to a tenth of a millisecond.',
+    body:
+      'Tap a pad, hear it instantly. Record your voice and turn it into a monster, a robot or a telephone. Chop a sample, build a beat on the step sequencer, export the result. Everything works offline, nothing is uploaded, and there is no account. One rule shaped every design decision in it: a touch reaches the audio engine before anything else happens, not quickly, first. That rule is why the iOS pad grid is a UIKit multi-touch surface instead of a SwiftUI gesture, and why the web build has no framework at all. The two implementations share a project format, so a backup written on the phone opens in the browser and back again. Where the platforms genuinely differ, background audio, haptics, crash recovery of a take, codec support, the gap is written down and the fallback is named, rather than papered over.',
+    metrics: [
+      { value: '0', label: 'Runtime dependencies in the web build; Apple frameworks only on iOS' },
+      { value: '32 voices', label: 'Preallocated, with per-pad strips and a master peak limiter' },
+      { value: 'Two builds', label: 'Swift + SwiftUI and TypeScript PWA, one shared project format' },
+    ],
+    tags: ['Audio', 'iOS + PWA', 'Latency', 'Offline-first'],
+    externalUrl: 'https://padlab-a69.pages.dev',
+    externalLabel: 'Open PadLab',
+  },
+  {
+    id: 'breakpoint',
+    number: '02',
+    title: 'Breakpoint',
+    subtitle:
+      'A 3D brick breaker in Three.js, art-directed as ink and paint on paper. A portfolio you play instead of read.',
+    heroStat: 'No audio files',
+    heroLabel:
+      'Every sound in the game, the hits, the power-ups, the jackpot bell, the adaptive music bed, is synthesised at runtime. There is not a single sample in the project.',
+    body:
+      'Black ink blobs sit on a warm paper court, an ink-drop ball splatters them, and the stains stay where they land. The murals on the walls are hand-made. Levels come out of a seeded procedural generator, so a pattern has a name and can be reproduced. The architecture is deliberately one-directional: the game module knows nothing about the DOM and reports what happened through a plain callback object, so the HUD, the screens and the audio engine are all downstream of one event contract. The only runtime dependency is Three.js; everything else is hand-rolled. It doubles as a portfolio surface, the title screen and the work drawer are part of the app rather than bolted onto it.',
+    metrics: [
+      { value: '7', label: 'Power-ups, each with its own presentation rules' },
+      { value: '1', label: 'Runtime dependency, three' },
+      { value: 'Seeded', label: 'Procedural brick patterns, reproducible by name' },
+    ],
+    tags: ['Three.js / WebGL', 'Motion', 'Runtime audio', 'Art direction'],
+    externalUrl: 'https://breakpoint.tayler.id',
+    externalLabel: 'Play Breakpoint',
+  },
   {
     id: 'qualified',
     number: '03',
     title: 'Qualified',
-    subtitle: 'AI-powered financing sidecar. A Chrome side-panel extension that surfaces multi-lender financing while you shop, with rich interactive UI rendered inline in chat.',
+    subtitle:
+      'An AI financing sidecar. A Chrome side-panel extension that surfaces multi-lender financing while you shop, with interactive UI rendered inline in chat.',
     heroStat: '5-lender waterfall · in chat',
-    heroLabel: 'Synchrony (prime), Fortiva (near-prime), Acima (lease-to-own), Affirm and Klarna BNPL. Every customer qualifies for something.',
+    heroLabel:
+      'Synchrony (prime), Fortiva (near-prime), Acima (lease-to-own), Affirm and Klarna BNPL. Every customer qualifies for something.',
     body:
-      'Qualified is a Chrome extension that lives in the browser side panel while you shop. Tell it what you want (say, "a laptop under $1,000") and it searches products, compares them side-by-side, and surfaces real financing options from five lenders the moment intent shows, not at checkout. Architecture: React side panel → Express server on Fly.io → Claude (sonnet-4-6) with eight tool definitions → tool execution → streamed back. The wedge is MCP Apps, an extension of Anthropic\'s Model Context Protocol where tools return interactive HTML UIs instead of just text. Sandboxed iframes hydrate via postMessage to render comparison tables, payment calculators, product grids, and pre-filled application forms directly inside the conversation. Same multi-lender waterfall pattern as Versatile / Synchrony, reimagined as an agentic sidecar with generative UI.',
+      'Qualified lives in the browser side panel while you shop. Tell it what you want, say, a laptop under $1,000, and it searches products, compares them side by side, and surfaces real financing options the moment intent shows rather than at checkout. The wedge is MCP Apps, where a tool returns an interactive HTML interface instead of just text: sandboxed iframes hydrate over postMessage to render comparison tables, payment calculators, product grids and pre-filled application forms directly inside the conversation. The same multi-lender waterfall pattern as Versatile, reimagined as an agentic sidecar with generative UI.',
     metrics: [
-      { value: '8 tools', label: 'Agent decides the flow, 7 return interactive MCP UI' },
-      { value: '5 lenders', label: 'Synchrony, Fortiva, Acima, Affirm, Klarna · prime to BNPL' },
+      { value: '8 tools', label: 'Agent decides the flow; 7 return interactive UI' },
+      { value: '5 lenders', label: 'Prime through BNPL' },
       { value: 'Sidecar', label: 'Sits next to any retail site, no checkout integration required' },
     ],
-    tags: ['Chrome Extension', 'AI Sidecar', 'MCP Apps', 'Embedded Fintech'],
+    tags: ['Chrome Extension', 'MCP Apps', 'Generative UI'],
   },
   {
     id: 'mindpattern',
     number: '04',
     title: 'MindPattern',
-    subtitle: 'Autonomous AI research pipeline plus an MCP-powered chat with generative UI. Personal infrastructure I run every day.',
+    subtitle:
+      'An autonomous AI research pipeline, and the public reading surface it publishes to. Personal infrastructure I run every day.',
     heroStat: '13 agents · daily',
-    heroLabel: 'Python pipeline runs autonomously every morning. Gathers ~400 items from 8 sources, dispatches 13 research agents in parallel, synthesizes a 4,500-word newsletter, and posts to social.',
+    heroLabel:
+      'A Python pipeline runs itself every morning: gathers from eight sources, dispatches thirteen specialist research agents in parallel, synthesises a newsletter, and posts it.',
     body:
-      'MindPattern is two systems wired together. The backend is a deterministic 12-phase Python pipeline that operates as a one-person media company on autopilot: preflight data collection across eight sources (RSS, Hacker News, arXiv, GitHub, Reddit, Twitter, YouTube, LinkedIn), parallel dispatch of thirteen specialist research agents, synthesis of 150+ findings, newsletter publishing, and platform-native social posting. A self-improving harness finds bugs in the pipeline, writes fixes using TDD, reviews its own PRs, and merges them. The public site is a chat interface built around generative UI. When the AI invokes MCP tools that return structured data, React components render directly inside the conversation instead of plain text: finding cards, source tables, health dashboards, pattern lists, skill cards. Wrapped in a Wire Room intelligence-dossier aesthetic: JetBrains Mono everywhere, manila palette, stamp badges, grid-paper textures.',
+      'MindPattern is two systems wired together. The backend is a deterministic twelve-phase Python pipeline that operates as a one-person media company on autopilot: preflight collection across RSS, Hacker News, arXiv, GitHub, Reddit and more; parallel dispatch of thirteen specialist research agents; synthesis; publishing; and platform-native social posting. A self-improving harness finds bugs in the pipeline, writes fixes test-first, reviews its own pull requests, and merges them. The public site is the other half: a reading surface and a chat interface built around generative UI, where a tool call renders React components inside the conversation, finding cards, source tables, health dashboards, instead of a wall of text. It is dressed as an intelligence dossier: monospace throughout, a manila palette, stamped badges and grid-paper texture.',
     metrics: [
       { value: '12 phases', label: 'Fully autonomous daily run across 8 sources' },
-      { value: '9 components', label: 'Generative UI rendered inline in chat' },
-      { value: 'Self-merging', label: 'TDD agents write, review, and ship their own PRs' },
+      { value: '20,000+', label: 'Findings indexed and connected in the public graph' },
+      { value: 'Self-merging', label: 'Test-first agents write, review and ship their own PRs' },
     ],
-    tags: ['Personal Project', 'Agentic Systems', 'MCP Generative UI'],
+    tags: ['Agentic Systems', 'MCP Generative UI', 'Editorial'],
     externalUrl: 'https://mindpattern.ai',
+    externalLabel: 'mindpattern.ai',
+  },
+  {
+    id: 'local-video-studio',
+    number: '05',
+    title: 'Local Video Studio',
+    subtitle:
+      'A native macOS front end for open-weight AI video generation that never leaves the machine. In development.',
+    heroStat: 'Nothing leaves',
+    heroLabel:
+      'Prompts, reference media, model weights and generated video all stay on the user\'s Mac. No account, no upload, no inference API.',
+    body:
+      'The workflow is still-first and shot-based: generate a master still, optionally derive reference-preserving keyframes, produce short image-to-video candidate takes, select one take per shot, then assemble hard cuts locally. The interesting design problem is honesty about time and quality. Local generation on Apple silicon takes minutes, not seconds, so the interface shows elapsed time next to a measured baseline from a real run and a clearly labelled estimate, never a fake progress bar. Generated stills carry AI disclosure and hashes-only provenance, and the exporter says it makes hard cuts rather than claiming seamless continuation. Where a model route has not been visually qualified, the app says so instead of implying it is ready.',
+    metrics: [
+      { value: 'Local only', label: 'Open-weight models running on-device via Apple silicon' },
+      { value: 'Shot-based', label: 'Multiple candidate takes per shot, one explicit selection' },
+      { value: 'Provenance', label: 'AI disclosure and hashes recorded on every generated still' },
+    ],
+    tags: ['macOS / SwiftUI', 'Local AI', 'Media Tooling', 'In development'],
   },
 ]
 
@@ -160,99 +235,133 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="py-24 sm:py-32 relative"
+      className="section-dark relative pt-28 pb-36 sm:pt-36 sm:pb-44"
       aria-labelledby="projects-heading"
     >
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        {/* Section Header */}
-        <div className="mb-20 sm:mb-28 max-w-3xl">
-          <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 font-mono">
-            Selected Work · Past 24 Months
+      <div className="shell relative z-10">
+        {/* Section head */}
+        <div className="mb-20 sm:mb-28">
+          <div className="measure-wide">
+            <RevealLines
+              as="h2"
+              lines={['Selected work']}
+              className="font-display t-display mb-6"
+            />
+            <p className="t-lead max-w-[38rem]">
+              Fintech at scale, AI in production, and things I built alone because
+              I wanted to find out whether I could. Every number below is one I can
+              show you the source of.
+            </p>
           </div>
-          <h2
-            id="projects-heading"
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold font-display tracking-tight mb-4"
-          >
-            Featured projects
-          </h2>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            Fintech at scale, AI in production, and personal infrastructure for autonomous research.
-            Numbers are real, no synthetic personas.
-          </p>
         </div>
 
-        {/* Versatile Credit parent overview — frames Apply / Transact / OnboardIQ as one platform */}
-        <div className="mb-16 sm:mb-20 max-w-3xl border-l-2 border-primary pl-6 py-2">
-          <div className="text-xs uppercase tracking-[0.25em] text-primary mb-4 font-mono">
-            Versatile Credit · part of Synchrony (NYSE: SYF)
-          </div>
-          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display tracking-tight mb-4 leading-[1.05]">
-            Versatile Credit
-          </h3>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-6">
-            One platform, three product surfaces. Lead designer across all three.
-          </p>
-          <p className="text-base sm:text-lg leading-relaxed text-foreground/90">
-            Versatile Credit is the consumer-financing platform behind $16B+ in financing annually,
-            6 million applications in 2024, and 13,000+ retail locations. The platform was recently
-            acquired by Synchrony (NYSE: SYF). I&apos;m the lead designer across all three of its
-            product surfaces: the consumer-facing applications, the merchant operator console, and
-            the internal tool Versatile uses to onboard new merchants. Three different audiences.
-            Three different design languages. Three different design systems. One designer across
-            all of them.
-          </p>
-        </div>
-
-        {/* Versatile sub-projects (Apply, OnboardIQ, future Transact) */}
-        <div className="space-y-24 sm:space-y-32">
+        {/* ── Versatile Credit ─────────────────────────────────────── */}
+        <GroupHead
+          kicker="Versatile Credit · part of Synchrony (NYSE: SYF)"
+          title="Versatile Credit"
+          lede="One platform, three product surfaces, three audiences. Lead designer across all of them."
+          body="Versatile Credit is the consumer-financing platform behind $16B+ in financing annually, 6 million applications a year, and 13,000+ retail locations, acquired by Synchrony in 2025. I design and build across all three of its surfaces: the consumer-facing applications, the merchant operator console, and the internal tool Versatile uses to onboard new merchants. Three different audiences, three different design languages, one person across all of them."
+        />
+        <PinnedSequence>
           {versatileProjects.map((project) => (
-            <ProjectEntry
-              key={project.id}
-              project={project}
-              total={versatileProjects.length}
-              noAnimation={noAnimation}
-            />
+            <div key={project.id} className="shell">
+              <ProjectEntry
+                project={project}
+                total={versatileProjects.length}
+                noAnimation={noAnimation}
+              />
+            </div>
           ))}
-        </div>
+        </PinnedSequence>
 
-        {/* Section break — separates Versatile umbrella from standalone projects */}
-        <div className="mt-24 mb-20 sm:mt-32 sm:mb-24 pt-12 border-t border-border/60 max-w-3xl">
-          <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4 font-mono">
-            Consulting · outside of Versatile
-          </div>
-          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display tracking-tight leading-[1.05]">
-            Consulting work
-          </h3>
-        </div>
-
-        {/* Standalone projects (Rayni, Doc Domain Agents, Qualified, MindPattern) */}
-        <div className="space-y-24 sm:space-y-32">
-          {otherProjects.map((project) => (
-            <ProjectEntry
-              key={project.id}
-              project={project}
-              total={otherProjects.length}
-              noAnimation={noAnimation}
-            />
+        {/* ── Consulting ───────────────────────────────────────────── */}
+        <GroupHead
+          kicker="Consulting · outside of Versatile"
+          title="Consulting work"
+          lede="Designing for systems that stream, cite their sources, and are sometimes wrong."
+        />
+        <PinnedSequence>
+          {consultingProjects.map((project) => (
+            <div key={project.id} className="shell">
+              <ProjectEntry
+                project={project}
+                total={consultingProjects.length}
+                noAnimation={noAnimation}
+              />
+            </div>
           ))}
-        </div>
+        </PinnedSequence>
 
-        {/* Footer CTA */}
-        <div className="mt-32 sm:mt-40 pt-12 border-t border-border/60 max-w-3xl">
-          <p className="text-base text-muted-foreground leading-relaxed mb-4">
-            Most of the work above isn&apos;t public. Email me and I&apos;ll walk you through it.
-            Screen recordings, codebases, or a live ticket together.
+        {/* ── Independent ──────────────────────────────────────────── */}
+        <GroupHead
+          kicker="Independent · sole designer and engineer"
+          title="Things I built alone"
+          lede="No committee, no handoff, nobody else to blame for the kerning."
+          body="These are the projects where the craft gets tested without cover. I made every call in them, the product, the type, the motion, the architecture, and the decision about when it was actually finished. Two of them you can use right here on this page."
+        />
+        <PinnedSequence>
+          {independentProjects.map((project) => (
+            <div key={project.id} className="shell">
+              <ProjectEntry
+                project={project}
+                total={independentProjects.length}
+                noAnimation={noAnimation}
+              />
+            </div>
+          ))}
+        </PinnedSequence>
+
+        {/* Footer note */}
+        <div className="measure mt-28 sm:mt-36 border-t border-foreground/25 pt-9">
+          <p className="t-body mb-4">
+            Much of the Versatile work is behind a login and cannot be shown publicly.
+            Email me and I will walk you through it, screen recordings, the codebase,
+            or a live ticket together.
           </p>
           <a
             href="mailto:ramsay.tayler@gmail.com"
-            className="inline-flex items-center gap-2 text-base text-primary hover:text-primary/80 transition-colors font-medium"
+            className="group inline-flex items-baseline gap-2 border-b border-foreground pb-1 text-base font-medium text-foreground focus-ring"
           >
             <span>ramsay.tayler@gmail.com</span>
-            <span aria-hidden="true">&rarr;</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5"
+            >
+              &rarr;
+            </span>
           </a>
         </div>
       </div>
     </section>
+  )
+}
+
+function GroupHead({
+  kicker,
+  title,
+  lede,
+  body,
+}: {
+  kicker: string
+  title: string
+  lede: string
+  body?: string
+}) {
+  return (
+    <div className="scroll-clip measure-wide mt-24 mb-16 sm:mt-32 sm:mb-20 border-t border-foreground/25 pt-8 first:mt-0">
+      <div className="mb-5 text-base text-muted-foreground">{kicker}</div>
+      <h3 className="font-display font-bold text-3xl sm:text-5xl leading-[0.98] tracking-[-0.04em] mb-4">
+        {title}
+      </h3>
+      <p className="t-meta max-w-[34rem]">
+        {lede}
+      </p>
+      {body && (
+        <p className="t-body mt-4">
+          {body}
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -263,61 +372,49 @@ interface ProjectEntryProps {
 }
 
 function ProjectEntry({ project, total, noAnimation }: ProjectEntryProps) {
-  const initial = noAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }
-  const animate = { opacity: 1, y: 0 }
+  const initial = noAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }
 
   return (
     <motion.article
       initial={initial}
-      whileInView={animate}
-      viewport={{ once: true, margin: '-80px' }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={noAnimation ? { duration: 0 } : { duration: 0.6, ease: 'easeOut' }}
-      className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-8 lg:gap-16"
+      className="grid grid-cols-1 gap-8"
     >
-      {/* Number column */}
-      <div className="font-mono text-sm text-muted-foreground tracking-wider">
-        <div className="lg:sticky lg:top-32 flex lg:flex-col items-baseline lg:items-start gap-2">
-          <span className="text-foreground font-semibold">{project.number}</span>
-          <span className="opacity-60">/ {String(total).padStart(2, '0')}</span>
-        </div>
-      </div>
-
-      {/* Content column */}
-      <div className="space-y-10 max-w-3xl">
+      <div className="space-y-10">
         {/* Title block */}
-        <div className="space-y-3">
-          <h3 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-display tracking-tight leading-[1.05]">
+        <div className="measure-wide space-y-3">
+          <h3 className="font-display t-section">
             {project.title}
           </h3>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+          <p className="t-meta max-w-[34rem]">
             {project.subtitle}
           </p>
         </div>
 
-        {/* Hero stat */}
-        <motion.div
-          initial={noAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={noAnimation ? { duration: 0 } : { duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-          className="border-l-2 border-primary pl-6 py-2"
-        >
-          <div className="text-4xl sm:text-5xl lg:text-6xl font-bold font-display tracking-tight text-primary leading-none">
+        {/* The one number that matters */}
+        <div className="scroll-clip measure border-t border-foreground/25 pt-6">
+          <div className="font-display font-bold tabular text-4xl sm:text-6xl leading-none">
             {project.heroStat}
           </div>
-          <div className="text-sm sm:text-base text-muted-foreground leading-relaxed mt-3 max-w-md">
+          <p className="t-meta mt-3 max-w-[30rem]">
             {project.heroLabel}
-          </div>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Body */}
-        <p className="text-base sm:text-lg leading-relaxed text-foreground/90">
+        <p className="t-body measure">
           {project.body}
         </p>
 
-        {/* Inline evidence */}
+        {/* Evidence */}
+        {project.id === 'padlab' && <PadLabShowcase />}
+        {project.id === 'breakpoint' && <BreakpointShowcase />}
+        {project.id === 'mindpattern' && <MindPatternShowcase />}
         {project.id === 'rayni' && (
           <>
+            <RayniSiteShowcase />
             <RayniWorkspaceEvidence />
             <RayniMockups />
           </>
@@ -331,50 +428,61 @@ function ProjectEntry({ project, total, noAnimation }: ProjectEntryProps) {
         {project.id === 'qualified' && <QualifiedEvidence />}
         {project.id === 'onboard-iq' && <OnboardIqEvidence />}
 
-        {/* Supporting metrics */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 py-6 border-y border-border/50">
+        {/* Supporting numbers */}
+        {/* A compact inline run, not the same three-up module repeated under
+            every project. Repetition of one module is the template tell. */}
+        <dl className="scroll-rows measure border-t border-border pt-5">
           {project.metrics.map((metric) => (
-            <div key={metric.label} className="space-y-2">
-              <div className="text-2xl font-bold font-display tracking-tight leading-none whitespace-nowrap">
+            <div
+              key={metric.label}
+              className="flex flex-col gap-x-5 gap-y-1 py-2 sm:flex-row sm:items-baseline"
+            >
+              <dd className="font-display font-bold tabular w-44 shrink-0 text-lg leading-tight tracking-[-0.02em]">
                 {metric.value}
-              </div>
-              <div className="text-xs sm:text-sm text-muted-foreground leading-snug">
+              </dd>
+              <dt className="text-base leading-snug text-muted-foreground">
                 {metric.label}
-              </div>
+              </dt>
             </div>
           ))}
-        </div>
+        </dl>
 
-        {/* Tags + optional external link */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs uppercase tracking-wider font-mono text-muted-foreground">
+        {/* Tags + links */}
+        <div className="measure-wide flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground">
             {project.tags.map((tag, idx) => (
               <React.Fragment key={tag}>
-                {idx > 0 && <span aria-hidden="true">·</span>}
+                {idx > 0 && <span aria-hidden="true" className="text-border">·</span>}
                 <span>{tag}</span>
               </React.Fragment>
             ))}
           </div>
-          {project.internalHref && (
-            <Link
-              href={project.internalHref}
-              className="ml-auto inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-mono text-primary hover:text-primary/80 transition-colors group"
-            >
-              <span>Read the case study</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
-          )}
-          {project.externalUrl && (
-            <a
-              href={project.externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${project.internalHref ? '' : 'ml-auto '}inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-mono text-primary hover:text-primary/80 transition-colors group`}
-            >
-              <span>Visit live</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-          )}
+          <div className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+            {project.internalHref && (
+              <TransitionLink
+                href={project.internalHref}
+                className="group label border-b border-border pb-0.5 text-foreground hover:border-foreground transition-colors focus-ring"
+              >
+                Read the case study{' '}
+                <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
+                  &rarr;
+                </span>
+              </TransitionLink>
+            )}
+            {project.externalUrl && (
+              <a
+                href={project.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group label border-b border-border pb-0.5 text-foreground hover:border-foreground transition-colors focus-ring"
+              >
+                {project.externalLabel ?? 'Visit live'}{' '}
+                <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
+                  ↗
+                </span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </motion.article>

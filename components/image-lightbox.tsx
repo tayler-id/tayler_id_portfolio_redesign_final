@@ -132,7 +132,7 @@ export function ImageLightbox({
               className="max-w-3xl text-center space-y-1"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="font-mono uppercase tracking-[0.18em] text-xs text-foreground">
+              <div className=" text-xs text-foreground">
                 {item.label}
                 {total > 1 && (
                   <span className="ml-3 text-muted-foreground">

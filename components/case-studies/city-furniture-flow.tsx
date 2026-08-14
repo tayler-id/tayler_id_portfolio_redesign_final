@@ -70,7 +70,7 @@ function renderChrome({
 }
 
 /* ───────────────────────────────────────────────────────────────
- * SCREEN 2 — Email / phone + SYNCB prequal disclosures
+ * SCREEN 2, Email / phone + SYNCB prequal disclosures
  * Figma: landscape board with Fortiva header, body lead paragraph,
  * 2-col Email + Phone, "no email" checkbox, terms block.
  * ─────────────────────────────────────────────────────────────── */
@@ -116,7 +116,7 @@ function StepEmailDisclosures({ compact = false }: { compact?: boolean }) {
 }
 
 /* ───────────────────────────────────────────────────────────────
- * SCREEN 3 — Income + Credit Authorization
+ * SCREEN 3, Income + Credit Authorization
  * ─────────────────────────────────────────────────────────────── */
 function StepIncome({ compact = false }: { compact?: boolean }) {
   return (
@@ -158,7 +158,7 @@ function StepIncome({ compact = false }: { compact?: boolean }) {
 }
 
 /* ───────────────────────────────────────────────────────────────
- * SCREEN 4 — Pre-qualified + amount stepper + offer card
+ * SCREEN 4, Pre-qualified + amount stepper + offer card
  * ─────────────────────────────────────────────────────────────── */
 function StepPrequalifiedWithCalculator({ compact = false }: { compact?: boolean }) {
   return (
@@ -299,7 +299,7 @@ function OfferCard({
 }
 
 /* ───────────────────────────────────────────────────────────────
- * SCREEN 5 — Review selected offer + payment breakdown table
+ * SCREEN 5, Review selected offer + payment breakdown table
  * ─────────────────────────────────────────────────────────────── */
 function StepReviewSelection({ compact = false }: { compact?: boolean }) {
   const rows = [

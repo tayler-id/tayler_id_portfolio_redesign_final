@@ -14,12 +14,12 @@ import {
 } from '@/components/demos/_system/primitives'
 
 /**
- * TD Bank Commercial — white-label spotlight.
+ * TD Bank Commercial, white-label spotlight.
  *
  * Same primitives as the Apply demo (Card, Button, StepperVertical, FormSection,
  * ShowInput, Checkbox), but wrapped in `<ThemeProvider project="tdbank">` so the
  * tokens resolve to TD's palette (green accent, orange CTA pill). The only
- * bespoke piece is <GreenWave/> — that's TD's signature brand mark, not a
+ * bespoke piece is <GreenWave/>, that's TD's signature brand mark, not a
  * generic UI primitive.
  *
  * Four screens, identical structural skeleton: header → body → footer row.
@@ -55,7 +55,7 @@ export function TDBankCommercialFlow() {
                 <ScreenShell>{s.render()}</ScreenShell>
               </IPadFrame>
             </div>
-            <figcaption className="text-[11px] uppercase tracking-[0.25em] font-mono text-muted-foreground leading-snug text-center max-w-xs">
+            <figcaption className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground leading-snug text-center max-w-xs">
               {s.caption}
             </figcaption>
           </figure>
@@ -66,7 +66,7 @@ export function TDBankCommercialFlow() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Shared screen skeleton — fixed header / body / footer slots so the */
+/* Shared screen skeleton, fixed header / body / footer slots so the */
 /* CTA always lands in the same place across all four screens         */
 /* ------------------------------------------------------------------ */
 
@@ -108,7 +108,7 @@ function ScreenFooter({ children }: { children?: React.ReactNode }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* TD brand mark — signature two-tone green wave                       */
+/* TD brand mark, signature two-tone green wave                       */
 /* ------------------------------------------------------------------ */
 
 function GreenWave() {
@@ -126,7 +126,7 @@ function GreenWave() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 1 — Consent gate (Frame 2)                                          */
+/* 1, Consent gate (Frame 2)                                          */
 /* ------------------------------------------------------------------ */
 
 function ConsentGateScreen() {
@@ -145,7 +145,7 @@ function ConsentGateScreen() {
           <BinaryChoiceCard variant="yes" />
         </div>
       </ScreenBody>
-      <ScreenFooter>{/* intentional empty — the choice cards are the action */}</ScreenFooter>
+      <ScreenFooter>{/* intentional empty, the choice cards are the action */}</ScreenFooter>
     </>
   )
 }
@@ -186,7 +186,7 @@ function BinaryChoiceCard({ variant }: { variant: 'yes' | 'no' }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 2 — Section overview / stepper (Frame 3)                            */
+/* 2, Section overview / stepper (Frame 3)                            */
 /* ------------------------------------------------------------------ */
 
 function StepperScreen() {
@@ -200,7 +200,7 @@ function StepperScreen() {
   return (
     <>
       <ScreenHeading
-        eyebrow="Let’s get started"
+        eyebrow="Let's get started"
         sub="Each section must be completed before submitting the application"
       />
       <ScreenBody className="flex items-center justify-center">
@@ -217,7 +217,7 @@ function StepperScreen() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 3 — Business Information form with inline tooltip (Frame 4_d)       */
+/* 3, Business Information form with inline tooltip (Frame 4_d)       */
 /* ------------------------------------------------------------------ */
 
 function BusinessFormScreen() {
@@ -235,7 +235,7 @@ function BusinessFormScreen() {
         </FormSection>
       </ScreenBody>
       <ScreenFooter>
-        <Button className="rounded-full px-6">Let’s Go!</Button>
+        <Button className="rounded-full px-6">Let's Go!</Button>
       </ScreenFooter>
     </>
   )
@@ -265,7 +265,7 @@ function Tooltip() {
       role="tooltip"
     >
       Use your 6-digit NAICS code from your most recent Federal Tax Return.{' '}
-      <span style={{ color: '#A6D9A4' }}>Visit the Government’s NAICS page</span> and search 2022 codes.
+      <span style={{ color: '#A6D9A4' }}>Visit the Government's NAICS page</span> and search 2022 codes.
       <span
         aria-hidden
         className="absolute left-[35%] -bottom-1 w-2 h-2 rotate-45 bg-[#1A1A1A]"
@@ -275,7 +275,7 @@ function Tooltip() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 4 — Account Terms & Conditions (Frame 33)                           */
+/* 4, Account Terms & Conditions (Frame 33)                           */
 /* ------------------------------------------------------------------ */
 
 function TermsScreen() {

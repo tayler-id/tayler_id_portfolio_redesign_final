@@ -1,18 +1,21 @@
 import './globals.css'
-import { Instrument_Sans, Space_Grotesk, JetBrains_Mono, Poppins } from 'next/font/google'
+import { Archivo, JetBrains_Mono, Poppins } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { PasswordProtection } from '@/components/password-protection'
 import { Metadata, Viewport } from 'next'
 
-const instrumentSans = Instrument_Sans({
+// One neo-grotesque for everything. Helvetica Neue leads the stack: it is on
+// every Mac, it is the family Neue Haas Grotesk belongs to (the most-used
+// typeface on Typewolf), and it costs zero bytes. Archivo is the webfont
+// fallback so Windows gets a real grotesque instead of Arial.
+//
+// No serif, and no warm canvas. A serif display face over a cream background
+// is Claude's exact signature (Copernicus over #faf9f5), which is precisely
+// what this site must not look like.
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-body',
-  display: 'swap',
-})
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-display',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-grotesque',
   display: 'swap',
 })
 
@@ -22,7 +25,7 @@ const jetBrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
-// Used by interactive product demos (Apply, etc.) — matches the actual product UI.
+// Used by interactive product demos (Apply, etc.), matches the actual product UI.
 const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
@@ -61,11 +64,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} ${poppins.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${jetBrainsMono.variable} ${poppins.variable}`} suppressHydrationWarning>
       <body className="font-body antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
+          forcedTheme="dark"
           enableSystem={false}
           storageKey="tayler-id-theme-v3"
           disableTransitionOnChange

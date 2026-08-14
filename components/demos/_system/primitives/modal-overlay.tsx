@@ -9,7 +9,7 @@ interface ModalOverlayProps {
   header: React.ReactNode
   /** Bold sub-title bar under the header (centered, accent-colored). */
   subTitle?: string
-  /** Body content — long disclosure text typically. */
+  /** Body content, long disclosure text typically. */
   children: React.ReactNode
   /** Footer action label (defaults to "Download"). */
   actionLabel?: string
@@ -19,7 +19,7 @@ interface ModalOverlayProps {
 }
 
 /**
- * Centered modal overlay — used for lender Privacy Policy / Terms screens
+ * Centered modal overlay, used for lender Privacy Policy / Terms screens
  * that float over the application form. Display-only; no real dismiss
  * behavior because demos walk through fixed states.
  */

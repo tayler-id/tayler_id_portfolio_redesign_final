@@ -101,7 +101,7 @@ export function OnboardIqEvidence() {
       <div
         role="tablist"
         aria-label="OnboardIQ states"
-        className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs uppercase tracking-[0.18em] font-mono border-b border-border/60 pb-3"
+        className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] border-b border-border/60 pb-3"
       >
         {shots.map((shot) => {
           const isActive = shot.id === activeId
@@ -133,9 +133,9 @@ export function OnboardIqEvidence() {
         aria-labelledby={`onboard-iq-mode-tab-${active.id}`}
         aria-label={`Open enlarged view of ${active.label}`}
         onClick={() => setLightboxOpen(true)}
-        className="relative block w-full text-left rounded-lg overflow-hidden border border-border/60 bg-card/40 shadow-sm cursor-zoom-in transition-transform hover:scale-[1.005]"
+        className="in-monitor scroll-tilt relative block w-full text-left cursor-zoom-in"
       >
-        <div className="relative aspect-[3456/2160]">
+        <div className="relative aspect-[3456/2160] overflow-hidden bg-black">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
@@ -162,7 +162,7 @@ export function OnboardIqEvidence() {
         id="onboard-iq-tabs-caption"
         className="text-sm text-muted-foreground leading-relaxed max-w-2xl"
       >
-        <span className="font-mono uppercase tracking-[0.18em] text-foreground mr-2">
+        <span className=" text-foreground mr-2">
           {active.label}.
         </span>
         {active.caption}

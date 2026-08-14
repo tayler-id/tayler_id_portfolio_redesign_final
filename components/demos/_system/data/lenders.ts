@@ -1,5 +1,5 @@
 /**
- * Lender data — used across Apply demos.
+ * Lender data, used across Apply demos.
  *
  * Order in the array == default Cascade priority for retail.
  * For other verticals (home improvement, elective medical), Cascade order
@@ -28,7 +28,7 @@ export interface Lender {
   logo: { src: string; width: number; height: number } | null
   declineCopy: string
   approveSubtitle?: string // shown when this lender is the active form
-  positionLabel?: string // "Primary", "Secondary", "Tertiary" — informational
+  positionLabel?: string // "Primary", "Secondary", "Tertiary", informational
 }
 
 export const LENDERS: Lender[] = [
@@ -142,7 +142,7 @@ export function getLender(key: LenderKey): Lender {
  * Per-vertical cascade order. The first key is the Primary; subsequent keys
  * are presented in fall-through order when the primary declines.
  *
- * Real-world this is configured at the merchant level — same vertical can
+ * Real-world this is configured at the merchant level, same vertical can
  * still differ from merchant to merchant. These are sensible demo defaults.
  */
 export const VERTICAL_CASCADE: Record<

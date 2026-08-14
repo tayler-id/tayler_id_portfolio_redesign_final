@@ -11,6 +11,7 @@ import { ApplyDemo } from '@/components/demos/apply'
 import { ApplyCongratsHero } from '@/components/case-studies/apply-congrats-hero'
 import { getMerchant, type MerchantKey } from '@/components/demos/_system/data/merchants'
 import { TDBankCommercialFlow } from '@/components/case-studies/tdbank-commercial-flow'
+import { DesignSystemGuide } from '@/components/design-system-guide'
 import { WesternDentalFlow } from '@/components/case-studies/western-dental-flow'
 import { WestShoreHomeFlow } from '@/components/case-studies/west-shore-home-flow'
 import { CityFurnitureFlow } from '@/components/case-studies/city-furniture-flow'
@@ -59,19 +60,19 @@ export function VersatileApplyCaseStudy() {
       <div className="container mx-auto px-4 sm:px-6 pt-24 sm:pt-32">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] font-mono text-muted-foreground hover:text-foreground transition-colors group"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-muted-foreground hover:text-foreground transition-colors group"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
           <span>Back to portfolio</span>
         </Link>
       </div>
 
-      {/* PANEL 1 — Title + Cascade diagram */}
+      {/* PANEL 1, Title + Cascade diagram */}
       <section className="py-16 sm:py-20" aria-labelledby="apply-title">
         <div className="container mx-auto px-4 sm:px-6">
           <ScrollReveal>
             <div className="max-w-3xl mb-10 sm:mb-14">
-              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5">
                 01 / Versatile Apply · Consumer Financing
               </div>
               <h1
@@ -103,10 +104,10 @@ export function VersatileApplyCaseStudy() {
             </div>
           </ScrollReveal>
 
-          {/* Cascade — no card wrapper, editorial. Full-width to give the split layout room. */}
+          {/* Cascade, no card wrapper, editorial. Full-width to give the split layout room. */}
           <ScrollReveal delay={0.15}>
             <div className="max-w-3xl mb-8">
-              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
                 The Cascade
               </div>
             </div>
@@ -115,7 +116,7 @@ export function VersatileApplyCaseStudy() {
         </div>
       </section>
 
-      {/* PANEL 2 — Live congrats hero, cycles through 4 lenders */}
+      {/* PANEL 2, Live congrats hero, cycles through 4 lenders */}
       <section className="py-16 sm:py-20" aria-labelledby="apply-hero">
         <div className="container mx-auto px-4 sm:px-6">
           <ScrollReveal>
@@ -131,7 +132,7 @@ export function VersatileApplyCaseStudy() {
                 &ldquo;Congratulations, you&apos;re approved. That anxiety meter goes down,
                 and now you&apos;re in the green.&rdquo;
               </blockquote>
-              <figcaption className="mt-4 text-sm text-muted-foreground font-mono">
+              <figcaption className="mt-4 text-sm text-muted-foreground">
                 Shawn Roberts · VP Retail Financing, Ashley Furniture &nbsp;·&nbsp;{' '}
                 <a
                   href="https://www.versatilecredit.com/blog/the-engagement-gap-why-your-credit-strategy-is-only-as-strong-as-your-consumer-connection"
@@ -147,11 +148,11 @@ export function VersatileApplyCaseStudy() {
         </div>
       </section>
 
-      {/* PANEL 3 — Problem & approach */}
+      {/* PANEL 3, Problem & approach */}
       <section className="py-16 sm:py-20" aria-labelledby="apply-problem">
         <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
           <ScrollReveal>
-            <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 font-mono">
+            <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5">
               03 / Problem &amp; approach
             </div>
             <h2
@@ -191,12 +192,12 @@ export function VersatileApplyCaseStudy() {
         </div>
       </section>
 
-      {/* PANEL 4 — One product, three verticals */}
+      {/* PANEL 4, One product, three verticals */}
       <section className="py-16 sm:py-20" aria-labelledby="apply-verticals">
         <div className="container mx-auto px-4 sm:px-6">
           <ScrollReveal>
             <div className="max-w-3xl mb-10">
-              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5">
                 04 / Verticals
               </div>
               <h2
@@ -218,13 +219,13 @@ export function VersatileApplyCaseStudy() {
             </div>
           </ScrollReveal>
 
-          {/* Row 1 — Retail (landscape iPad, constrained to hero congrats width) */}
+          {/* Row 1, Retail (landscape iPad, constrained to hero congrats width) */}
           <ScrollReveal delay={0.05}>
             <div className="mb-16 mx-auto w-full" style={{ maxWidth: 1024 }}>
               <figure className="flex flex-col">
                 <CityFurnitureFlow showCaption={false} />
                 <figcaption className="mt-5 border-t border-border/60 pt-5">
-                  <div className="text-[10px] uppercase tracking-[0.25em] font-mono text-muted-foreground">
+                  <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                     {verticals[0].label}
                   </div>
                   <div className="text-xl font-display font-bold tracking-tight text-foreground mt-2">
@@ -238,13 +239,13 @@ export function VersatileApplyCaseStudy() {
             </div>
           </ScrollReveal>
 
-          {/* Row 2 — Home Improvement + Elective Medical walkthroughs */}
+          {/* Row 2, Home Improvement + Elective Medical walkthroughs */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-16">
             <ScrollReveal delay={0.1}>
               <figure className="flex flex-col">
                 <WestShoreHomeFlow showCaption={false} />
                 <figcaption className="mt-5 border-t border-border/60 pt-5">
-                  <div className="text-[10px] uppercase tracking-[0.25em] font-mono text-muted-foreground">
+                  <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                     {verticals[1].label}
                   </div>
                   <div className="text-xl font-display font-bold tracking-tight text-foreground mt-2">
@@ -260,7 +261,7 @@ export function VersatileApplyCaseStudy() {
               <figure className="flex flex-col">
                 <WesternDentalFlow showCaption={false} />
                 <figcaption className="mt-5 border-t border-border/60 pt-5">
-                  <div className="text-[10px] uppercase tracking-[0.25em] font-mono text-muted-foreground">
+                  <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
                     {verticals[2].label}
                   </div>
                   <div className="text-xl font-display font-bold tracking-tight text-foreground mt-2">
@@ -284,12 +285,12 @@ export function VersatileApplyCaseStudy() {
         </div>
       </section>
 
-      {/* PANEL 5 — One template, every lender */}
+      {/* PANEL 5, One template, every lender */}
       <section className="py-16 sm:py-20" aria-labelledby="apply-lenders">
         <div className="container mx-auto px-4 sm:px-6">
           <ScrollReveal>
             <div className="max-w-3xl mb-10">
-              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5">
                 05 / Lender theming
               </div>
               <h2
@@ -308,6 +309,10 @@ export function VersatileApplyCaseStudy() {
 
           <ScrollReveal delay={0.1}>
             <ApplyDemo defaultLender="fortiva" lockMerchant="layers" />
+
+            <div className="mt-14">
+              <DesignSystemGuide project="apply" label="Versatile Apply" />
+            </div>
           </ScrollReveal>
 
           <ScrollReveal delay={0.3}>
@@ -319,12 +324,12 @@ export function VersatileApplyCaseStudy() {
         </div>
       </section>
 
-      {/* PANEL 5b — Mobile peer surface */}
+      {/* PANEL 5b, Mobile peer surface */}
       <section className="py-16 sm:py-20" aria-labelledby="apply-mobile">
         <div className="container mx-auto px-4 sm:px-6">
           <ScrollReveal>
             <div className="max-w-3xl mb-10">
-              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5">
                 05b / Mobile peer surface
               </div>
               <h2
@@ -340,7 +345,7 @@ export function VersatileApplyCaseStudy() {
             </div>
           </ScrollReveal>
 
-          {/* Mobile strip — live ApplyDemo per vertical, mobile viewport, all in one row */}
+          {/* Mobile strip, live ApplyDemo per vertical, mobile viewport, all in one row */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-12">
             {verticals.map((v, i) => (
               <ScrollReveal key={`mobile-${v.merchant}`} delay={0.05 + i * 0.05}>
@@ -349,10 +354,10 @@ export function VersatileApplyCaseStudy() {
             ))}
           </div>
 
-          {/* Patent — left-border note, no card box */}
+          {/* Patent, left-border note, no card box */}
           <ScrollReveal delay={0.2}>
             <aside className="mt-10 max-w-2xl border-l-2 border-primary pl-6 py-1">
-              <div className="text-[11px] uppercase tracking-[0.25em] font-mono text-primary mb-2">
+              <div className="text-[11px] uppercase tracking-[0.25em] text-primary mb-2">
                 Patent
               </div>
               <p className="text-sm leading-relaxed text-foreground/80">
@@ -365,12 +370,12 @@ export function VersatileApplyCaseStudy() {
         </div>
       </section>
 
-      {/* PANEL 5c — TD Bank Commercial · custom design system */}
+      {/* PANEL 5c, TD Bank Commercial · custom design system */}
       <section className="py-16 sm:py-20" aria-labelledby="apply-tdcomplete">
         <div className="container mx-auto px-4 sm:px-6">
           <ScrollReveal>
             <div className="max-w-3xl mb-10">
-              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5">
                 05c / White label spotlight · TD Bank Commercial
               </div>
               <h2
@@ -393,6 +398,12 @@ export function VersatileApplyCaseStudy() {
             <TDBankCommercialFlow />
           </ScrollReveal>
 
+          <ScrollReveal delay={0.15}>
+            <div className="mt-14">
+              <DesignSystemGuide project="tdbank" label="TD Bank" />
+            </div>
+          </ScrollReveal>
+
           <ScrollReveal delay={0.3}>
             <p className="mt-10 text-sm text-muted-foreground italic max-w-2xl leading-relaxed">
               Same gateway, same compliance harness, same cascade underneath. What changes at the surface
@@ -403,12 +414,12 @@ export function VersatileApplyCaseStudy() {
         </div>
       </section>
 
-      {/* PANEL 6 — Outcome & learnings */}
+      {/* PANEL 6, Outcome & learnings */}
       <section className="py-16 sm:py-24" aria-labelledby="apply-outcome">
         <div className="container mx-auto px-4 sm:px-6">
           <ScrollReveal>
             <div className="max-w-3xl mb-12">
-              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5 font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-5">
                 06 / Outcome
               </div>
               <h2
@@ -428,10 +439,10 @@ export function VersatileApplyCaseStudy() {
             </div>
           </ScrollReveal>
 
-          {/* Platform results — left-border accent, no card box */}
+          {/* Platform results, left-border accent, no card box */}
           <ScrollReveal delay={0.1}>
             <div className="border-l-2 border-primary pl-6 py-2 mb-12 max-w-3xl">
-              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4 font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4">
                 Versatile cascade · platform-wide results
               </div>
               <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
@@ -439,7 +450,7 @@ export function VersatileApplyCaseStudy() {
                 <MetricRow label="Near-prime approvals" value="+157%" />
                 <MetricRow label="Time-to-decision" value="3 min" sub="vs. 10–15 min traditional" />
               </dl>
-              <p className="text-xs text-muted-foreground font-mono mt-6">
+              <p className="text-xs text-muted-foreground mt-6">
                 Footnoted &ldquo;Data Reflects Merchants with High Platform Adoption.&rdquo; Source:{' '}
                 <a
                   href="https://www.versatilecredit.com/blog/the-engagement-gap-why-your-credit-strategy-is-only-as-strong-as-your-consumer-connection"
@@ -459,7 +470,7 @@ export function VersatileApplyCaseStudy() {
             </h3>
           </ScrollReveal>
 
-          {/* Learning entries — top-border, no card boxes */}
+          {/* Learning entries, top-border, no card boxes */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-10 mb-16">
             <ScrollReveal delay={0.05}>
               <Learning
@@ -488,10 +499,10 @@ export function VersatileApplyCaseStudy() {
             </ScrollReveal>
           </div>
 
-          {/* How it shipped — left-border accent, no card box */}
+          {/* How it shipped, left-border accent, no card box */}
           <ScrollReveal delay={0.05}>
             <div className="border-l-2 border-primary pl-6 py-2 max-w-3xl">
-              <div className="text-xs uppercase tracking-[0.25em] text-primary mb-4 font-mono">
+              <div className="text-xs uppercase tracking-[0.25em] text-primary mb-4">
                 How it shipped · engineering sidenote
               </div>
               <p className="text-base sm:text-lg leading-relaxed text-foreground/90">
@@ -510,7 +521,7 @@ export function VersatileApplyCaseStudy() {
   )
 }
 
-/* ---------- Sub-components (editorial style — no boxed cards) ---------- */
+/* ---------- Sub-components (editorial style, no boxed cards) ---------- */
 
 function StatBlock({ value, label }: { value: string; label: string }) {
   return (
@@ -526,13 +537,13 @@ function StatBlock({ value, label }: { value: string; label: string }) {
 function MetricRow({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-[0.2em] font-mono text-muted-foreground mb-2">
+      <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
         {label}
       </dt>
       <dd className="text-3xl sm:text-4xl font-bold font-display tracking-tight text-foreground leading-none">
         {value}
       </dd>
-      {sub && <div className="text-xs text-muted-foreground mt-2 font-mono">{sub}</div>}
+      {sub && <div className="text-xs text-muted-foreground mt-2">{sub}</div>}
     </div>
   )
 }
@@ -540,7 +551,7 @@ function MetricRow({ label, value, sub }: { label: string; value: string; sub?: 
 function Learning({ eyebrow, body }: { eyebrow: string; body: React.ReactNode }) {
   return (
     <div className="border-t border-border/60 pt-5">
-      <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-3 font-mono">
+      <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-3">
         {eyebrow}
       </div>
       <p className="text-base leading-relaxed text-foreground/90">{body}</p>
@@ -548,7 +559,7 @@ function Learning({ eyebrow, body }: { eyebrow: string; body: React.ReactNode })
   )
 }
 
-/* Reusable iPad landscape device frame (16:10 — matches modern iPad Pro) — padding bezel, object-cover so image fills */
+/* Reusable iPad landscape device frame (16:10, matches modern iPad Pro), padding bezel, object-cover so image fills */
 function IPadLandscape({
   src,
   alt,
@@ -580,7 +591,7 @@ function IPadLandscape({
   )
 }
 
-/* Hero — iPad landscape framing + caption below */
+/* Hero, iPad landscape framing + caption below */
 function ImagePlate({
   src,
   alt,
@@ -598,14 +609,14 @@ function ImagePlate({
     <figure>
       <IPadLandscape src={src} alt={alt} priority={priority} />
       <figcaption
-        className="text-[11px] uppercase tracking-[0.25em] font-mono text-muted-foreground mt-4"
+        className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground mt-4"
         dangerouslySetInnerHTML={{ __html: caption }}
       />
     </figure>
   )
 }
 
-/* Lender tile — iPad landscape framing, label below */
+/* Lender tile, iPad landscape framing, label below */
 function LenderImageTile({ src, alt, label }: { src: string; alt: string; label: string }) {
   return (
     <figure className="group">
@@ -614,7 +625,7 @@ function LenderImageTile({ src, alt, label }: { src: string; alt: string; label:
         alt={alt}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       />
-      <figcaption className="text-[11px] uppercase tracking-[0.25em] font-mono text-muted-foreground mt-4">
+      <figcaption className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground mt-4">
         {label}
       </figcaption>
     </figure>
@@ -659,7 +670,7 @@ function MobileVerticalTile({
         )}
       </div>
       <figcaption className="mt-5 border-t border-border/60 pt-5">
-        <div className="text-[10px] uppercase tracking-[0.25em] font-mono text-muted-foreground">
+        <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
           {vertical.label} · Mobile
         </div>
         <div className="text-base font-display font-bold tracking-tight text-foreground mt-2">

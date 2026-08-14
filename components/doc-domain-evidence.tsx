@@ -46,6 +46,22 @@ const shots: ModeShot[] = [
     dark: '/assets/doc-domain/gap-detection.png',
   },
   {
+    id: 'items-empty',
+    label: 'Items, empty',
+    caption:
+      'The item list before anything is ingested. The empty state names what to do next rather than showing a decorative illustration.',
+    dark: '/assets/doc-domain/items-empty.png',
+    light: '/assets/doc-domain/items-empty-light.png',
+  },
+  {
+    id: 'item-details',
+    label: 'Item details',
+    caption:
+      'One item in full: its documents, its extracted metadata, and the trail of what the agent has read about it.',
+    dark: '/assets/doc-domain/item-details.png',
+    light: '/assets/doc-domain/item-details-light.png',
+  },
+  {
     id: 'verify',
     label: 'Verify',
     caption:
@@ -88,7 +104,12 @@ const shots: ModeShot[] = [
 export function DocDomainEvidence() {
   const motionPref = useMotionPreference()
   const noAnimation = motionPref !== 'regular'
-  const [activeId, setActiveId] = React.useState(shots[0].id)
+  // Default to a view that has both a dark and a light capture, so the colour
+  // toggle is visible and functional on load rather than hidden until you
+  // happen to pick the right tab.
+  const [activeId, setActiveId] = React.useState(
+    (shots.find((s) => s.dark && s.light) ?? shots[0]).id
+  )
   const [theme, setTheme] = React.useState<Theme>('dark')
   const [lightboxOpen, setLightboxOpen] = React.useState(false)
   const active = shots.find((s) => s.id === activeId) ?? shots[0]
@@ -114,7 +135,7 @@ export function DocDomainEvidence() {
         <div
           role="tablist"
           aria-label="Document Domain Agents states"
-          className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs uppercase tracking-[0.14em] font-mono"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem]"
         >
           {shots.map((shot) => {
             const isActive = shot.id === activeId
@@ -139,36 +160,28 @@ export function DocDomainEvidence() {
           })}
         </div>
 
-        <div
-          role="group"
-          aria-label="Theme"
-          className="flex items-center gap-1 text-[10px] uppercase tracking-[0.22em] font-mono p-1 border border-border/60 rounded-full"
-        >
-          {(['dark', 'light'] as Theme[]).map((t) => {
-            const disabled = (t === 'light' && !hasLight) || (t === 'dark' && !hasDark)
-            const pressed = effectiveTheme === t
-            return (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={pressed}
-                aria-disabled={disabled}
-                disabled={disabled}
-                title={disabled ? 'Capture not available for this view' : undefined}
-                onClick={() => !disabled && setTheme(t)}
-                className={`px-3 py-1 rounded-full transition-colors ${
-                  pressed
-                    ? 'bg-primary text-primary-foreground'
-                    : disabled
-                      ? 'text-muted-foreground/40 cursor-not-allowed'
-                      : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {t}
-              </button>
-            )
-          })}
-        </div>
+        {hasDark && hasLight && (
+          <div role="group" aria-label="Colour mode" className="flex items-center gap-4">
+            {(['dark', 'light'] as Theme[]).map((t) => {
+              const pressed = effectiveTheme === t
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => setTheme(t)}
+                  className={
+                    pressed
+                      ? 'border-b border-foreground pb-0.5 text-base font-medium text-foreground'
+                      : 'border-b border-transparent pb-0.5 text-base text-muted-foreground hover:text-foreground transition-colors'
+                  }
+                >
+                  {t === 'dark' ? 'Dark' : 'Light'}
+                </button>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       <button
@@ -178,9 +191,9 @@ export function DocDomainEvidence() {
         aria-labelledby={`doc-domain-mode-tab-${active.id}`}
         aria-label={`Open enlarged view of ${active.label}`}
         onClick={() => setLightboxOpen(true)}
-        className="relative block w-full text-left rounded-lg overflow-hidden border border-border/60 bg-card/40 shadow-sm cursor-zoom-in transition-transform hover:scale-[1.005]"
+        className="in-monitor scroll-tilt relative block w-full text-left cursor-zoom-in"
       >
-        <div className="relative aspect-[16/10]">
+        <div className="relative aspect-[16/10] overflow-hidden bg-black">
           <AnimatePresence mode="wait">
             <motion.div
               key={`${active.id}-${effectiveTheme}`}
@@ -207,7 +220,7 @@ export function DocDomainEvidence() {
         id="doc-domain-evidence-caption"
         className="text-sm text-muted-foreground leading-relaxed max-w-2xl"
       >
-        <span className="font-mono uppercase tracking-[0.18em] text-foreground mr-2">
+        <span className=" text-foreground mr-2">
           {active.label}.
         </span>
         {active.caption}

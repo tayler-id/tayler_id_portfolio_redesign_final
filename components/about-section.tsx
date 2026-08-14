@@ -1,282 +1,153 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
-import { User, Briefcase, Code, CheckCircle } from 'lucide-react'
-import { ScrollReveal } from './animate-ui/scroll-reveal'
-import { FloatingCard } from './animate-ui/floating-card'
+import React from 'react'
 import Image from 'next/image'
-import { useMotionPreference } from '@/hooks/use-reduced-motion'
+import { ScrollReveal } from './animate-ui/scroll-reveal'
+import { RevealLines } from './reveal-lines'
+
+// The record: year in mono at the left, role in the display face, the
+// substance in body copy. Hairline dividers, no cards, no icon tiles.
+const record = [
+  {
+    year: '2019 to now',
+    role: 'Senior Product Designer and Engineer',
+    org: 'Versatile Credit / Synchrony Bank',
+    body:
+      "Design and build the platform's product surfaces: consumer application flows, the merchant operator console, and the internal tooling Versatile onboards merchants with. 12% completion lift across 6M applications a year. The design system underneath it, 85+ form templates and a four-level cascading configuration UI, is used by three product teams.",
+  },
+  {
+    year: '2024 to now',
+    role: 'Consulting Product Designer',
+    org: 'Rayni and independent clients',
+    body:
+      'Three products taken from nothing to production: Rayni, an AI document platform in daily use at scientific research labs; Document Domain Agents, the retrieval framework extracted from it; and Goldlink, a WebRTC telehealth platform built for elderly patients.',
+  },
+  {
+    year: '2023 to now',
+    role: 'Independent product work',
+    org: 'PadLab, Breakpoint, Qualified, MindPattern',
+    body:
+      'Products where I am the only designer, the only engineer, and the person who decides when it is good enough. This is where the craft gets tested without a committee to hide behind.',
+  },
+  {
+    year: '2010 to 2019',
+    role: 'Designer, then designer who writes code',
+    org: 'Pavone, Glatfelter, Menasha, Quad/Graphics',
+    body:
+      'Brand and identity systems, illustration and art direction, client web applications, and a multilingual intranet portal. The visual training that everything since is built on.',
+  },
+]
 
 export function AboutSection() {
-  const motionPref = useMotionPreference()
-  const motionOff = motionPref === 'off'
-  const noAnimation = motionPref !== 'regular'
-  const [isPhotoSticky, setIsPhotoSticky] = useState(false)
-  const timelineRef = useRef<HTMLDivElement>(null)
-  const skillsRef = useRef<HTMLDivElement>(null)
-  const photoRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!timelineRef.current || !skillsRef.current || !photoRef.current) return
-
-      const timelineRect = timelineRef.current.getBoundingClientRect()
-      const skillsRect = skillsRef.current.getBoundingClientRect()
-
-      // Make photo sticky when timeline is in view and before skills section
-      const timelineInView = timelineRect.top < window.innerHeight && timelineRect.bottom > 0
-      const skillsAboveViewport = skillsRect.top > window.innerHeight * 0.3
-
-      setIsPhotoSticky(timelineInView && skillsAboveViewport)
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const timelineItems = [
-    {
-      year: '2024 - Present',
-      role: 'Consulting Senior Product Designer · Rayni',
-      company: 'Three 0-to-1 products: Rayni (scientific lab RAG), Document Domain Agents framework, Qualified financing sidecar',
-      icon: Code,
-      color: 'bg-primary'
-    },
-    {
-      year: '2019 - Present',
-      role: 'Senior UX Engineer · Versatile Credit → Synchrony Bank',
-      company: '$16B+ fintech platform. 12% conversion lift on 6M annual applications. OnboardIQ: 30,000+ merchants across 3 verticals.',
-      icon: Briefcase,
-      color: 'bg-primary'
-    },
-    {
-      year: '2017 - 2019',
-      role: 'Frontend Developer · Pavone Marketing Group',
-      company: 'Interactive web components and CI/CD workflows for regulated industries',
-      icon: Code,
-      color: 'bg-primary'
-    },
-    {
-      year: '2010 - 2017',
-      role: 'Designer / Developer · Agency + Brand work',
-      company: 'Quad Graphics, Menasha, Lebo Skin Care · print, digital, and web systems',
-      icon: Briefcase,
-      color: 'bg-primary'
-    }
-  ]
-
-  const skills = [
-    { name: 'Product Design (0-to-1)', level: 95 },
-    { name: 'Design Systems', level: 95 },
-    { name: 'Agent-Orchestrated Engineering', level: 92 },
-    { name: 'React / Next.js', level: 92 },
-    { name: 'Vue.js', level: 92 },
-    { name: 'TypeScript', level: 90 },
-    { name: 'Kotlin / Spring Boot', level: 85 },
-    { name: 'Python (RAG, LangGraph, MCP)', level: 85 },
-    { name: 'PostgreSQL / pgvector / Neo4j', level: 85 },
-    { name: 'Figma', level: 98 },
-    { name: 'Accessibility (WCAG)', level: 92 }
-  ]
-
-  const achievements = [
-    '$16B+ annual financing platform (Synchrony Bank)',
-    '12% conversion lift on 6M annual applications',
-    '30,000+ merchants onboarded across 3 verticals',
-    'Three 0-to-1 products shipped in the past 24 months',
-    'Two RAG architectures in production (pgvector + Neo4j GraphRAG)'
-  ]
-
   return (
-    <section id="about" className="py-24 bg-muted/30 relative overflow-hidden">
-
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
+    <section
+      id="about"
+      className="section-dark relative pt-24 pb-28 sm:pt-28 sm:pb-32"
+      aria-labelledby="about-heading"
+    >
+      <div className="shell relative z-10">
+        {/* Section head, a numbered plate, the way a chapter opens */}
         <ScrollReveal>
-          <div className="text-center mb-16">
-            <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-medium text-sm mb-4"
-              whileHover={noAnimation ? {} : { scale: 1.05 }}
-            >
-              <User className="w-4 h-4" />
-              About Me
-            </motion.div>
-            <h2 className="text-4xl lg:text-6xl font-bold font-display mb-4 tracking-tight leading-[1.05]">
-              I design the system and<br className="hidden sm:inline" /> write the code.
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Most product designers stop at handoff. Most engineers don&apos;t read the research.
-              I do both, on the same project, for the same team.
-            </p>
+          <div className="mb-16 sm:mb-24">
+            <div className="measure-wide">
+              <RevealLines
+                as="h2"
+                lines={['Most designers stop at handoff.', 'Most engineers never read the research.']}
+                className="font-display t-section mb-5"
+              />
+              <p className="t-body max-w-[38rem]">
+                I do both halves, on the same project, for the same team, which
+                means the design is shaped by what the technology can actually do,
+                and the thing that ships still has the intent in it.
+              </p>
+            </div>
           </div>
         </ScrollReveal>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left Content */}
-          <div className="space-y-8">
-            <ScrollReveal direction="left">
-              <div className="space-y-6">
-                <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
-                  <p>
-                    I'm a Senior Product Designer who codes at production scale. I don't hand off
-                    designs to engineers; I orchestrate coding agents to ship them, from stakeholder
-                    research through production deployment.
-                  </p>
-                  <p>
-                    Currently at Synchrony Bank (acquired Versatile Credit in 2025), I lead UX
-                    design for a $16B+ fintech platform serving 30,000+ merchants across retail,
-                    elective medical, and home improvement. Because I&apos;m full-stack, I ship
-                    the code myself. I drove a 12% conversion lift on 6M annual applications and
-                    built OnboardIQ, the workflow product that reduced merchant onboarding from
-                    5 days of cross-team meetings to 2 hours.
-                  </p>
-                  <p>
-                    I run an agent-orchestrated, spec-driven, TDD-first practice. In the past 24 months
-                    I shipped three 0-to-1 products: Rayni (a RAG platform in daily use at scientific
-                    labs), Document Domain Agents (a domain-agnostic RAG framework), and Qualified
-                    (a financing sidecar built on MCP generative UI).
-                    LangGraph agents, RAG pipelines with pgvector, and intelligent document processing.
-                    I leverage Claude Code and systematic AI workflows to ship enterprise-scale projects
-                    that would otherwise require full teams.
-                  </p>
-                </div>
+        <div className="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20 items-start">
+          {/* Prose */}
+          <ScrollReveal direction="fade">
+            <div className="scroll-rows t-body measure space-y-5">
+              <p>
+                I started in print and identity work with a B.A. in Visual
+                Communications, and I have been writing production JavaScript for
+                twelve years. That order matters: the typography and the colour
+                judgement came first, and the engineering arrived to serve it.
+              </p>
+              <p>
+                At Versatile Credit, now part of Synchrony, I own the interaction
+                design, the visual design, and the TypeScript, Vue and Tailwind that
+                ships, along with the PostgreSQL models and Kotlin APIs behind it.
+                Three very different audiences read the same platform, so the design
+                system has to hold consumer, merchant and internal operator without
+                any of them feeling like an afterthought.
+              </p>
+              <p>
+                For about three years my practice has been agent-orchestrated:
+                research the current pattern, write the failing test, direct the
+                agent at it, and keep the tree working at every commit. Agents make
+                the throughput. The taste and the verification are mine, and that
+                division is the whole point.
+              </p>
+              <p>
+                Most of what I design now is AI-native and developer-facing, which
+                is a specific design problem rather than a general one. The system
+                streams instead of resolving. It is confidently wrong sometimes.
+                The interface has to make that legible: citations you can open,
+                a verdict before the evidence, a threshold where the honest move is
+                to ask rather than answer.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          {/* Portrait. Square corners, one hairline, a mono caption. No
+              floating badges orbiting it. */}
+          <ScrollReveal direction="fade" delay={0.15}>
+            <figure className="lg:sticky lg:top-28">
+              <div className="scroll-right relative aspect-[4/5] w-full max-w-xs border border-border bg-card">
+                <Image
+                  src="/assets/images/headshot.png"
+                  alt="Tayler Ramsay"
+                  fill
+                  sizes="(min-width: 1024px) 20rem, 100vw"
+                  className="object-cover object-top"
+                />
               </div>
-            </ScrollReveal>
-
-            {/* Achievements */}
-            <ScrollReveal direction="left" delay={0.2}>
-              <div className="space-y-4">
-                <h4 className="text-xl font-semibold font-display">Key Achievements</h4>
-                <div className="grid grid-cols-1 gap-3">
-                  {achievements.map((achievement, index) => (
-                    <motion.div
-                      key={achievement}
-                      initial={noAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={noAnimation ? { duration: 0 } : { delay: index * 0.1, duration: 0.5 }}
-                      className="flex items-center gap-3 p-3 rounded-lg bg-background/50 backdrop-blur-sm border border-border/50"
-                    >
-                      <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
-                      <span className="font-medium">{achievement}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Timeline */}
-            <ScrollReveal direction="left" delay={0.4}>
-              <div ref={timelineRef} className="space-y-6">
-                <h4 className="text-xl font-semibold font-display">Experience Timeline</h4>
-                <div className="space-y-4">
-                  {timelineItems.map((item, index) => (
-                    <motion.div
-                      key={item.year}
-                      initial={noAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={noAnimation ? { duration: 0 } : { delay: index * 0.2, duration: 0.6 }}
-                      className="flex gap-4 p-4 rounded-xl bg-background/50 backdrop-blur-sm border border-border/50 hover:border-primary/30 transition-colors"
-                    >
-                      <div className={`w-12 h-12 rounded-lg ${item.color} flex items-center justify-center flex-shrink-0`}>
-                        <item.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <div className="text-sm text-primary font-semibold mb-1">{item.year}</div>
-                        <h5 className="font-semibold text-lg mb-1">{item.role}</h5>
-                        <p className="text-muted-foreground">{item.company}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-
-          {/* Right Visual */}
-          <div className="relative">
-            {/* Main Image Card */}
-            <motion.div
-              ref={photoRef}
-              initial={noAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={noAnimation ? { duration: 0 } : { duration: 0.6, delay: 0.3 }}
-              className="relative overflow-hidden aspect-[4/5] max-w-md mx-auto rounded-2xl border border-border shadow-xl bg-muted"
-            >
-              <Image
-                src="/assets/images/headshot.png"
-                alt="Tayler Ramsay - Senior UX Designer"
-                fill
-                className="object-cover object-top"
-              />
-            </motion.div>
-
-              {/* Floating Skill Cards */}
-              <div className={`absolute inset-0 pointer-events-none ${isPhotoSticky ? 'hidden' : ''}`}>
-                {/* Top Right */}
-                <FloatingCard
-                  className="absolute -top-4 -right-4 p-4 pointer-events-auto"
-                  direction="right"
-                  distance={15}
-                  duration={4}
-                  delay={1}
-                >
-                  <div className="text-center text-foreground">
-                    <div className={`w-2 h-2 bg-primary rounded-full mx-auto mb-2 ${!noAnimation ? 'animate-pulse' : ''}`} />
-                    <div className="text-xs font-semibold">Available</div>
-                  </div>
-                </FloatingCard>
-
-                {/* Bottom Left */}
-                <FloatingCard
-                  className="absolute -bottom-4 -left-4 p-4 pointer-events-auto"
-                  direction="left"
-                  distance={12}
-                  duration={5}
-                  delay={1.5}
-                >
-                  <div className="text-center text-foreground">
-                    <div className="font-bold text-lg gradient-text">20+</div>
-                    <div className="text-xs text-muted-foreground">Years Experience</div>
-                  </div>
-                </FloatingCard>
-
-                {/* Top Left - Skills Badge */}
-                <FloatingCard
-                  className="absolute top-1/4 -left-8 p-3 pointer-events-auto"
-                  direction="up"
-                  distance={10}
-                  duration={6}
-                  delay={2}
-                >
-                  <div className="flex items-center gap-2 text-foreground">
-                    <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
-                      <Code className="w-4 h-4 text-primary-foreground" />
-                    </div>
-                    <span className="text-sm font-medium">Modern Frontend</span>
-                  </div>
-                </FloatingCard>
-              </div>
-          </div>
+              <figcaption className="label mt-4 max-w-xs leading-relaxed">
+                Tayler Ramsay. York County, Pennsylvania. Remote, with a passport
+                and no objection to using it.
+              </figcaption>
+            </figure>
+          </ScrollReveal>
         </div>
 
-        {/* Skills */}
-        <ScrollReveal delay={0.6}>
-          <div ref={skillsRef} className="mt-20">
-            <h4 className="text-2xl font-bold font-display text-center mb-10">
-              Core Skills
-            </h4>
-            <div className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
-              {skills.map((skill) => (
-                <span
-                  key={skill.name}
-                  className="px-4 py-2 rounded-full bg-background/60 backdrop-blur-sm border border-border/60 text-sm font-medium text-foreground/90"
+        {/* The record */}
+        <ScrollReveal direction="fade">
+          <div className="mt-24 sm:mt-32">
+            <h3 className="font-display t-sub border-b border-foreground/25 pb-3">
+              The record
+            </h3>
+            <dl>
+              {record.map((item) => (
+                <div
+                  key={item.year + item.role}
+                  className="grid gap-x-10 gap-y-2 border-b border-border py-7 lg:grid-cols-[1fr_1fr]"
                 >
-                  {skill.name}
-                </span>
+                  
+                  <dd className="lg:pr-10">
+                    <div className="font-display t-sub">
+                      {item.role}
+                    </div>
+                    <div className="t-meta mt-1">
+                      {item.org} &middot; {item.year}
+                    </div>
+                  </dd>
+                  <dd className="t-body">
+                    {item.body}
+                  </dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
         </ScrollReveal>
       </div>

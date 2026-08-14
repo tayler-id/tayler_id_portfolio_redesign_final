@@ -19,7 +19,7 @@ export function DeclineCard({ lender }: DeclineCardProps) {
         <div className="flex items-center gap-2">
           <span
             className="text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]"
-            style={{ fontFamily: 'var(--font-mono)' }}
+            style={{ fontFamily: 'var(--)' }}
           >
             Primary declined
           </span>

@@ -8,7 +8,7 @@ import { MERCHANTS, type MerchantKey, type Vertical } from '../data/merchants'
 interface MerchantSwitcherProps {
   active: MerchantKey
   onChange: (key: MerchantKey) => void
-  /** Optional filter — e.g. only show home-improvement merchants. */
+  /** Optional filter, e.g. only show home-improvement merchants. */
   verticals?: Vertical[]
   className?: string
 }
@@ -46,7 +46,7 @@ export function MerchantSwitcher({
         <div key={vertical} className="flex items-center gap-2">
           <span
             className="text-[10.5px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]"
-            style={{ fontFamily: 'var(--font-mono)' }}
+            style={{ fontFamily: 'var(--)' }}
           >
             {VERTICAL_LABEL[vertical]}
           </span>

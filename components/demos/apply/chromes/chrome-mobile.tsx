@@ -122,7 +122,7 @@ export function ChromeMobile({
         </article>
       </main>
 
-      {/* Sticky bottom bar — matches iPad chrome footer (Back link + CTA pill). */}
+      {/* Sticky bottom bar, matches iPad chrome footer (Back link + CTA pill). */}
       <footer className="flex items-center justify-between gap-3 border-t border-[var(--border)] bg-[var(--card-bg)] px-4 py-3">
         <button
           type="button"

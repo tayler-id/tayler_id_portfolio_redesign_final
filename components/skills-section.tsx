@@ -1,85 +1,106 @@
 'use client'
 
 import React from 'react'
+import { SectionStage } from './section-stage'
 
 const skillGroups = [
   {
-    title: 'UX Design',
+    title: 'Design',
     skills: [
-      'User research & testing',
-      'Information architecture',
-      'Interaction design',
-      'Prototyping (Figma)',
-      'Usability analysis',
+      'Visual and interaction design',
+      'Design systems and tokens',
+      'Figma, low fidelity to build-ready',
+      'Component API design',
+      'Typography, colour, elevation',
+      'Motion and micro-interaction',
+      'Illustration and art direction',
       'Accessibility (WCAG)',
-      'Design systems',
-      'User journey mapping'
     ],
-    proof: 'Three design systems in production across the Versatile platform — consumer, operator, and internal.'
+    proof:
+      'Three design systems in production across the Versatile platform: consumer, operator, and internal.',
   },
   {
-    title: 'Front-end engineering',
+    title: 'Front end',
     skills: [
-      'React / Next.js',
       'TypeScript',
-      'Vue.js',
+      'React / Next.js',
+      'Vue',
       'CSS / Tailwind',
-      'Responsive & progressive web apps',
-      'Performance optimization',
-      'A/B testing',
-      'CI/CD workflows'
+      'Three.js and WebGL',
+      'GSAP, Web Audio, WebRTC',
+      'Storybook',
+      'Progressive and offline-first web apps',
     ],
-    proof: 'I ship the code for the flows I design — 12% conversion lift on 6M annual applications.'
+    proof:
+      'I ship the code for the flows I design. 12% conversion lift on 6M annual applications.',
   },
   {
-    title: 'AI integration',
+    title: 'Back end',
     skills: [
-      'LangGraph agents',
-      'RAG pipelines (pgvector, Neo4j)',
-      'MCP generative UI',
-      'Conversational interfaces',
-      'Trust & verification UX',
-      'Agent-orchestrated development',
-      'Intelligent document processing'
+      'Kotlin / Spring Boot',
+      'Node.js',
+      'Python / Django / FastAPI',
+      'REST API design',
+      'PostgreSQL and schema design',
+      'pgvector, Neo4j, Redis',
+      'Docker, Cloud Run, Fly.io',
+      'Flyway migrations',
     ],
-    proof: 'Two RAG architectures in production; three 0-to-1 AI products shipped in the past 24 months.'
-  }
+    proof:
+      'At Versatile I design the PostgreSQL models and write the Kotlin APIs under my own interfaces: 120+ endpoints, 49+ migrations.',
+  },
+  {
+    title: 'AI',
+    skills: [
+      'LangGraph agent workflows',
+      'RAG on pgvector and Neo4j',
+      'Model Context Protocol',
+      'Streaming and tool-calling interfaces',
+      'Generative UI in chat',
+      'Trust, citation and verification UX',
+      'Agent-orchestrated development',
+      'Spec-driven, test-first delivery',
+    ],
+    proof:
+      'Two retrieval architectures in production, and three AI products taken 0-to-1 in the past two years.',
+  },
 ]
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="py-24 sm:py-32 bg-muted/30">
-      <div className="container mx-auto px-6">
-        <div className="mb-16 max-w-3xl">
-          <h2 className="text-4xl lg:text-6xl font-bold font-display mb-4 tracking-tight leading-[1.05]">
+    <SectionStage>
+      <section id="skills" className="shell">
+        <div className="measure-wide mb-12">
+          <h2 className="font-display t-section mb-4">
             What I work in
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            The tools change per project. The constant is one person carrying research,
-            design, and the front-end build.
+          <p className="t-body max-w-[36rem]">
+            The tools change per project. The constant is one person carrying the
+            research, the design, the front end, and the services and schema
+            underneath it.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-x-12 gap-y-12">
+        <div className="scroll-rows measure-media grid gap-x-12 gap-y-12 sm:grid-cols-2">
           {skillGroups.map((group) => (
-            <div key={group.title} className="border-t-2 border-primary pt-6">
-              <h3 className="text-xl font-bold font-display text-foreground mb-5">
+            <div key={group.title} className="border-t border-border pt-5">
+              <h3 className="font-display t-sub text-foreground mb-4">
                 {group.title}
               </h3>
               <ul className="space-y-2 mb-6">
                 {group.skills.map((skill) => (
-                  <li key={skill} className="text-foreground/80 leading-relaxed">
+                  <li key={skill} className="t-body">
                     {skill}
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-muted-foreground leading-relaxed border-t border-border pt-4">
+              <p className="t-meta border-t border-border pt-4">
                 {group.proof}
               </p>
             </div>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </SectionStage>
   )
 }

@@ -80,7 +80,7 @@ export function QualifiedEvidence() {
       <div
         role="tablist"
         aria-label="Qualified extension states"
-        className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs uppercase tracking-[0.22em] font-mono border-b border-border/60 pb-3"
+        className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9375rem] border-b border-border/60 pb-3"
       >
         {shots.map((shot) => {
           const isActive = shot.id === activeId
@@ -112,9 +112,9 @@ export function QualifiedEvidence() {
         aria-labelledby={`qualified-mode-tab-${active.id}`}
         aria-label={`Open enlarged view of ${active.label}`}
         onClick={() => setLightboxOpen(true)}
-        className="relative block w-full text-left rounded-lg overflow-hidden border border-border/60 bg-card/40 shadow-sm cursor-zoom-in transition-transform hover:scale-[1.005]"
+        className="in-monitor scroll-tilt relative block w-full text-left cursor-zoom-in"
       >
-        <div className="relative aspect-[3456/2234]">
+        <div className="relative aspect-[3456/2234] overflow-hidden bg-black">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
@@ -141,7 +141,7 @@ export function QualifiedEvidence() {
         id="qualified-tabs-caption"
         className="text-sm text-muted-foreground leading-relaxed max-w-2xl"
       >
-        <span className="font-mono uppercase tracking-[0.18em] text-foreground mr-2">
+        <span className=" text-foreground mr-2">
           {active.label}.
         </span>
         {active.caption}

@@ -77,7 +77,7 @@ interface ApplyDemoProps {
   /** Hide the viewport (iPad / Mobile) switcher. */
   hideViewportSwitcher?: boolean
   hideDecline?: boolean
-  /** Tablet orientation — landscape (default) or portrait. */
+  /** Tablet orientation, landscape (default) or portrait. */
   tabletOrientation?: 'landscape' | 'portrait'
 }
 
@@ -102,7 +102,7 @@ export function ApplyDemo({
   const primaryKey = cascade[0]
   const cascadeLenders = useMemo(() => cascade.map(getLender), [cascade])
 
-  // Active lender state — defaults to the secondary in retail (so decline notice
+  // Active lender state, defaults to the secondary in retail (so decline notice
   // is visible by default) and to the primary in non-retail.
   const startingLender =
     defaultLender ?? (vertical === 'retail' ? (cascade[1] ?? cascade[0]) : primaryKey)
@@ -110,7 +110,7 @@ export function ApplyDemo({
   const [viewport, setViewport] = useState<Viewport>(defaultViewport)
   const [stepIndex, setStepIndex] = useState(0)
 
-  // Force mobile viewport on small screens — an iPad chrome doesn't fit.
+  // Force mobile viewport on small screens, an iPad chrome doesn't fit.
   const [isNarrow, setIsNarrow] = useState(false)
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return
@@ -197,7 +197,7 @@ export function ApplyDemo({
   const declineSlot = showDecline ? <DeclineCard lender={primaryLender} /> : null
   const stepLabels = stepDefs.map((s) => s.tabletLabel)
 
-  // Merchant CTA color override — flows into `--cta` / `--cta-hover` on the
+  // Merchant CTA color override, flows into `--cta` / `--cta-hover` on the
   // stage wrapper so both chromes pick up the merchant's brand button colour.
   const merchantCtaStyle: CSSProperties = useMemo(() => {
     const style: CSSProperties = {}
@@ -222,7 +222,7 @@ export function ApplyDemo({
 
   return (
     <ThemeProvider project="apply" className="flex flex-col gap-6">
-      {/* Toolbar — merchant switcher */}
+      {/* Toolbar, merchant switcher */}
       {!lockMerchant && (
         <MerchantSwitcher
           active={activeMerchant}
@@ -230,7 +230,7 @@ export function ApplyDemo({
         />
       )}
 
-      {/* Toolbar — lender switcher. Pulled in with `flex-wrap` so the
+      {/* Toolbar, lender switcher. Pulled in with `flex-wrap` so the
           lender pills sit next to the heading instead of getting pushed
           to the far right and "hanging" off the column. */}
       {!hideLenderSwitcher && (
@@ -238,7 +238,7 @@ export function ApplyDemo({
           <div className="flex flex-col gap-1">
             <span
               className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
-              style={{ fontFamily: 'var(--font-mono)' }}
+              style={{ fontFamily: 'var(--)' }}
             >
               Interactive · {effectiveViewport === 'tablet' ? 'iPad' : 'Mobile'} · {currentStep.title}
             </span>
@@ -255,12 +255,12 @@ export function ApplyDemo({
         </div>
       )}
 
-      {/* Viewport switcher — hidden on mobile where only the phone chrome fits. */}
+      {/* Viewport switcher, hidden on mobile where only the phone chrome fits. */}
       {!hideViewportSwitcher && !isNarrow && (
         <div className="flex items-center gap-2">
           <span
             className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
-            style={{ fontFamily: 'var(--font-mono)' }}
+            style={{ fontFamily: 'var(--)' }}
           >
             Viewport
           </span>
@@ -301,7 +301,7 @@ export function ApplyDemo({
         </div>
       )}
 
-      {/* Stage — device frame. merchantCtaStyle threads --cta / --cta-hover
+      {/* Stage, device frame. merchantCtaStyle threads --cta / --cta-hover
           so the chrome's CTA button uses the merchant brand colour. */}
       <div
         className="relative p-6 sm:p-10"
