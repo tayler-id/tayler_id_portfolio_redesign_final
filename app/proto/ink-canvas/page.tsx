@@ -172,7 +172,7 @@ export default function InkCanvas() {
             // The home each mark is tethered to MOVES outward as the flip runs.
             // This is what makes the mass grow: the cloud disperses while every
             // mark keeps roughly its own size, so the boundary stays lumpy.
-            const spread = 1 + Math.pow(p, 1.35) * 5.4
+            const spread = 1 + Math.pow(p, 1.3) * 7.2
             const thx = ix + (a.hx - ix) * spread
             const thy = iy + (a.hy - iy) * spread
             a.vx += (thx - a.x) * 0.55 * dt
@@ -200,10 +200,10 @@ export default function InkCanvas() {
           fc.globalCompositeOperation = 'source-over'
           fc.clearRect(0, 0, W, H)
 
-          fc.filter = `blur(${(S * 0.0125).toFixed(1)}px)`
+          fc.filter = `blur(${(S * 0.0125 * Math.min(3.2, 1 + (swell - 1) * 0.26)).toFixed(1)}px)`
           fc.fillStyle = '#fff'
           // radius barely changes; the field covers by pushing marks apart
-          const swell = 1 + Math.pow(Math.max(0, p - 0.05) / 0.95, 1.4) * 0.9
+          const swell = 1 + Math.pow(Math.max(0, p - 0.42) / 0.58, 1.8) * 9.5
           for (const a of parts) {
             if (p < a.born) continue
             const rad = a.base * S * swell
