@@ -107,23 +107,24 @@ export default function InkCanvas() {
         const push = (fx: number, fy: number, fr: number, born: number) =>
           parts.push({ x: fx, y: fy, vx: 0, vy: 0, r: fr, base: fr, born, hx: fx, hy: fy })
 
-        push(ix, iy, 0.1, 0)
-        push(ix + 0.085, iy - 0.075, 0.078, 0.08)
-        push(ix - 0.08, iy - 0.09, 0.066, 0.16)
-        push(ix + 0.03, iy + 0.085, 0.07, 0.12)
-        push(ix - 0.06, iy + 0.06, 0.055, 0.22)
-        for (let i = 0; i < 40; i++) {
+        // A splatter is MANY marks, not a few big ones. Inflating a handful of
+        // discs gives you a circle no matter how you tune it — the outline has to
+        // be built from lots of small bumps or it can never be irregular.
+        const N = 150
+        for (let i = 0; i < N; i++) {
           const a = rand() * Math.PI * 2
-          const d = 0.05 + Math.pow(rand(), 1.7) * 0.3
-          const big = rand() > 0.84
+          // lobed cluster: the radius of the cloud itself varies with angle, so
+          // the mass is asymmetric from the first frame
+          const lobe = 0.55 + 0.45 * Math.abs(Math.sin(a * 2.3 + scene.seed))
+          const d = Math.pow(rand(), 0.62) * 0.3 * lobe
+          const core = d < 0.09
           push(
-            ix + Math.cos(a) * d * 0.62,
+            ix + Math.cos(a) * d * 0.66,
             iy + Math.sin(a) * d,
-            big ? 0.034 + rand() * 0.026 : 0.011 + rand() * 0.021,
-            rand() * 0.6,
+            core ? 0.028 + rand() * 0.018 : 0.012 + rand() * 0.02,
+            core ? rand() * 0.12 : 0.05 + Math.pow(rand(), 1.4) * 0.62,
           )
         }
-
         const state = { p: 0 }
         let raf = 0
         let t0 = performance.now()
@@ -159,18 +160,23 @@ export default function InkCanvas() {
               if (p < b.born) continue
               const ox = b.x - a.x, oy = b.y - a.y
               const d2 = ox * ox + oy * oy
-              if (d2 > 0.09 || d2 < 1e-6) continue
+              if (d2 > 0.012 || d2 < 1e-6) continue
               const d = Math.sqrt(d2)
-              const pull = (0.3 - d) * 0.35 * dt
+              const pull = (0.11 - d) * 0.09 * dt
               const ux = ox / d, uy = oy / d
               const wa = b.base / (a.base + b.base), wb = 1 - wa
               a.vx += ux * pull * wa; a.vy += uy * pull * wa
               b.vx -= ux * pull * wb; b.vy -= uy * pull * wb
             }
 
-            // gentle tether so the field cannot wander off screen
-            a.vx += (a.hx - a.x) * 0.22 * dt
-            a.vy += (a.hy - a.y) * 0.22 * dt
+            // The home each mark is tethered to MOVES outward as the flip runs.
+            // This is what makes the mass grow: the cloud disperses while every
+            // mark keeps roughly its own size, so the boundary stays lumpy.
+            const spread = 1 + Math.pow(p, 1.35) * 5.4
+            const thx = ix + (a.hx - ix) * spread
+            const thy = iy + (a.hy - iy) * spread
+            a.vx += (thx - a.x) * 0.55 * dt
+            a.vy += (thy - a.y) * 0.55 * dt
 
             a.vx *= 0.965; a.vy *= 0.965
             a.x += a.vx * dt; a.y += a.vy * dt
@@ -194,9 +200,10 @@ export default function InkCanvas() {
           fc.globalCompositeOperation = 'source-over'
           fc.clearRect(0, 0, W, H)
 
-          fc.filter = `blur(${(S * 0.021).toFixed(1)}px)`
+          fc.filter = `blur(${(S * 0.0125).toFixed(1)}px)`
           fc.fillStyle = '#fff'
-          const swell = 1 + Math.pow(Math.max(0, p - 0.08) / 0.92, 2.2) * 11
+          // radius barely changes; the field covers by pushing marks apart
+          const swell = 1 + Math.pow(Math.max(0, p - 0.05) / 0.95, 1.4) * 0.9
           for (const a of parts) {
             if (p < a.born) continue
             const rad = a.base * S * swell
