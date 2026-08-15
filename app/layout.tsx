@@ -2,6 +2,7 @@ import './globals.css'
 import { Archivo, JetBrains_Mono, Poppins } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { PasswordProtection } from '@/components/password-protection'
+import { ScrollProvider } from '@/components/motion/scroll-provider'
 import { Metadata, Viewport } from 'next'
 
 // One neo-grotesque for everything. Helvetica Neue leads the stack: it is on
@@ -74,13 +75,15 @@ export default function RootLayout({
           storageKey="tayler-id-theme-v3"
           disableTransitionOnChange
         >
-          {process.env.NEXT_PUBLIC_PASSWORD_PROTECT === 'true' ? (
-            <PasswordProtection>
-              {children}
-            </PasswordProtection>
-          ) : (
-            children
-          )}
+          <ScrollProvider>
+            {process.env.NEXT_PUBLIC_PASSWORD_PROTECT === 'true' ? (
+              <PasswordProtection>
+                {children}
+              </PasswordProtection>
+            ) : (
+              children
+            )}
+          </ScrollProvider>
         </ThemeProvider>
         
         <script dangerouslySetInnerHTML={{

@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react'
 import { Button } from './ui/button'
 import { cn } from '@/lib/utils'
 import { useMotionPreference } from '@/hooks/use-reduced-motion'
+import { scrollTo } from '@/components/motion/scroll-provider'
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -46,7 +47,7 @@ export function Header() {
       return
     }
     const element = document.querySelector(href)
-    element?.scrollIntoView({ behavior: noAnimation ? 'auto' : 'smooth' })
+    scrollTo(element as HTMLElement)
   }
 
   return (

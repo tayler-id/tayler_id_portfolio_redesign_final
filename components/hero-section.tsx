@@ -21,6 +21,7 @@ import {
   type MotionValue,
 } from 'framer-motion'
 import { useMotionPreference } from '@/hooks/use-reduced-motion'
+import { scrollTo } from '@/components/motion/scroll-provider'
 
 const LINE_ONE = ['I', 'design', 'products,']
 const LINE_TWO = ['then', 'I', 'build', 'products.']
@@ -102,7 +103,7 @@ export function HeroSection() {
 
   const handleScrollToSection = (sectionId: string) => {
     const element = document.querySelector(sectionId)
-    element?.scrollIntoView({ behavior: noAnimation ? 'auto' : 'smooth' })
+    if (element) scrollTo(element as HTMLElement)
   }
 
   const meta = (

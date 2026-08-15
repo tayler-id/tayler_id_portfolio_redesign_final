@@ -726,9 +726,8 @@ html.reduce-motion .draw-underline::after {
           mask: url('/assets/images/logo.png') no-repeat center / contain;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Scroll smoothing is owned by components/motion/scroll-provider.tsx (Lenis).
+   A native smooth-scroll here would be a second scroll owner. Answer key 24. */
 
 .scrollbar-hide {
   -ms-overflow-style: none;
