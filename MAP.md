@@ -2,6 +2,8 @@
 
 ## Destination
 
+This is a rebuild, not a refactor. The old homepage is replaced, not improved.
+
 A shipped, individually art-directed portfolio that passes Round 7 of the Gauntlet: no automatic rejection condition remains, every rubric category scores at least 4/5, and typography, motion coherence, selected work, and originality each score at least 4.5/5.
 
 Reaching the destination requires the recorded evidence the brief demands. Pages existing and animations running is not the destination.
@@ -22,7 +24,7 @@ Reaching the destination requires the recorded evidence the brief demands. Pages
 
 ## Answers
 
-See [ANSWERS.md](ANSWERS.md). 77 settled, 3 unknown.
+See [ANSWERS.md](ANSWERS.md). 85 settled, 4 unknown.
 
 ## Not yet specified
 

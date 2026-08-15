@@ -31,7 +31,7 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 
 15: The particle logo resolves from the real logo geometry; zero letterform or shape approximations are used.
 16: The particle system runs in its own scene only and is absent from every other section.
-17: The 3D device is an authored render whose frame position is driven by scroll rather than played at a fixed speed.
+17: The 3D device is an authored animation designed for scrubbing, with scroll controlling playback position rather than a fixed speed.
 18: The device screen displays real project UI captured from shipped work.
 19: The type-to-color transition ends with the letterform's fill color filling the viewport as the next section's background.
 
@@ -81,7 +81,7 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 
 ### Typography
 
-43: The audition tests exactly 3 candidates — Zodiak, Gambetta and Sentient variable italics — in the same compositions, all 3 free for commercial use and self-hostable.
+43: The audition tests exactly 3 candidates — Romie, Ogg and IvyPresto Display italics — in the same compositions, per Tayler's spec 14.2.
 44: The audition sets these 7 exact strings: "I design the system", "front end", "WORK", "Versatile Apply", "OnboardIQ", "Rayni", "MindPattern".
 45: Each candidate is judged on a colored field in all 5 of magenta, cyan, hot green, black and white.
 46: Hero display size is `clamp(72px, 10–16vw, 250px)` and display leading sits between 0.82 and 0.98.
@@ -100,9 +100,9 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 
 54: The particle logo renders in Canvas 2D, WebGL, or Three.js; exactly 0 DOM particles exist.
 55: Visible particle points stay within 700–1,400 on desktop, 400–800 on tablet, and 0 or 200–350 on mobile.
-56: The device sequence is produced by the generate pipeline — a still from Higgsfield, animated to a 5-second Seedance clip, extracted with ffmpeg; 0 Blender or Cinema 4D work is required.
+56: The device animation has a clear start pose, controlled rotation, a readable hold, and a clear transition pose, with no rapid motion that becomes incoherent when scrubbed backward.
 57: The clip is prompted as one continuous constant-rate camera move that starts near edge-on and settles front-readable, with 0 cuts and 0 baked easing.
-58: The device sequence ships as an image sequence drawn to Canvas; video is the fallback, not the primary.
+58: The device sequence ships at sufficient resolution for large screens, with a poster image, a loading state, and a mobile fallback.
 59: The hero renders before the full device sequence downloads; 0 hero paints are blocked on 3D assets.
 60: The screen runs at most 1 short UI sequence, and never while scroll is driving device rotation.
 
@@ -131,10 +131,20 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 76: Each display face ships as 1 variable italic file at or under 104KB.
 77: The audition reference is `references/type/serif-italic-audition.html`, a self-contained file that opens with 0 servers running.
 
+78: The homepage is built new, not refactored; 0 of the 31 top-level section components from the old site survive into it.
+79: `components/demos/` is preserved as-is — it is the real shipped UI rows 67, 68, 29 and 30 depend on.
+80: The old site's type stack (Helvetica Neue / Archivo grotesque) is not carried forward; the display voice is a serif italic.
+81: Every new scene is proven in `/proto/*` and only promoted into the site after the motion proof is approved.
+
+82: The device animation is produced by the generate pipeline — a still, animated into a short clip whose footage contains the 3D camera move, extracted to frames. It is authored through prompt direction, not through a DCC tool.
+83: The clip is prompted as one continuous constant-rate camera move with 0 cuts and 0 baked easing, so it stays coherent when scrubbed backward.
+84: The sequence ships as frames drawn to Canvas, under the brief's own clause that video falls back to an image sequence when scrub testing fails.
+85: The extracted sequence is frames of identical dimensions, WebP quality 80, with a poster image, a loading state, and a lower-resolution mobile sequence.
+
 ## Unknown
 
-U1: Which of Zodiak, Gambetta or Sentient carries the display voice — the audition is built and rendering at `references/type/serif-italic-audition.html`, awaiting Tayler's judgement.
-U14: ~~Which audition candidate has a usable licence today?~~ → settled as 43, 74, 75; all 4 faces are free for commercial use, licence retained at `public/fonts/licenses/`
+U1: Which of Romie, Ogg or IvyPresto carries the display voice. Blocked on U14. The site renders a plain placeholder until then — no free face stands in.
+U14: All 3 named candidates are paid and none is licensed. Romie via Claude Type / margotleveque.com, Ogg via MyFonts, IvyPresto via Ivy Foundry. Which does Tayler license?
 U2: ~~What is the hero statement, verbatim, drawn from existing site copy?~~ → settled as 38, 39
 U13: Do the 3 hero figures (20 years of craft / 12 shipping JS-TS / 3 orchestrating agents) survive into the new hero, and does the "Open to 2026 work" availability line?
 U3: ~~Which 2 words carry the remaining chapter boundaries?~~ → settled as 69
@@ -146,7 +156,8 @@ U7: ~~What tool authors the 3D device render, and who operates it?~~ → tool se
 U8: ~~Versatile Apply on iPhone or OnboardIQ on iPad?~~ → settled as 67, 68; OnboardIQ has 0 mobile captures, Versatile has 7
 U9: ~~What is the performance floor?~~ → settled as 70, 71; numbers chosen by Claude, not by either document
 U15: ~~Who authors the Blender/C4D device render, and does that person or budget exist?~~ → moot; settled as 56, the pipeline replaces the 3D tool
-U17: ~~Does the brief get amended on video-vs-sequence?~~ → yes; brief amended 2026-08-14 to match 58 and 66
+U17: ~~Video or image sequence?~~ → settled as 84; the brief's own fallback clause fires because scrub testing fails on video
+U18: ~~What produces the device animation?~~ → settled as 82, 83; the generated clip is the render, authored by prompt direction
 U16: ~~Can 5 projects each hold readable inside one Independent chapter's 40–72% hold window?~~ → settled as 64, 65
 U10: ~~Are case-study routes in scope for this effort, or does it end at the homepage plus one project route?~~ → settled as 29, 30, 31
 U11: ~~How much art direction may the case study carry?~~ → settled as 72, 73
