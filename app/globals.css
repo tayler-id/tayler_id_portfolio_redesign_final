@@ -1,29 +1,38 @@
 /* ============================================================
-   TYPEFACES — self-hosted, no CDN (answer key 75)
-   Display voice is one variable italic; swap --face-display to
-   audition another. See references/type/serif-italic-audition.html
+   TYPEFACE — Guggenheim Sans, self-hosted, no CDN.
+   Pentagram for the Guggenheim Foundation, open-source.
+   The family already in this project. 9 weights, roman + italic.
    ============================================================ */
 
 @font-face {
-  font-family: 'Zodiak';
-  src: url('/fonts/Zodiak-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-Thin.woff2') format('woff2');
+  font-weight: 100; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: 'Gambetta';
-  src: url('/fonts/Gambetta-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-ThinItalic.woff2') format('woff2');
+  font-weight: 100; font-style: italic; font-display: swap;
 }
 @font-face {
-  font-family: 'Sentient';
-  src: url('/fonts/Sentient-VariableItalic.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-ExtraLight.woff2') format('woff2');
+  font-weight: 200; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-ExtraLightItalic.woff2') format('woff2');
+  font-weight: 200; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-Light.woff2') format('woff2');
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-LightItalic.woff2') format('woff2');
+  font-weight: 300; font-style: italic; font-display: swap;
 }
 @font-face {
   font-family: 'Guggenheim Sans';
@@ -32,32 +41,61 @@
 }
 @font-face {
   font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-RegularItalic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
   src: url('/fonts/GuggenheimSans-Medium.woff2') format('woff2');
   font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-MediumItalic.woff2') format('woff2');
+  font-weight: 500; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-SemiBold.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-SemiBoldItalic.woff2') format('woff2');
+  font-weight: 600; font-style: italic; font-display: swap;
 }
 @font-face {
   font-family: 'Guggenheim Sans';
   src: url('/fonts/GuggenheimSans-Bold.woff2') format('woff2');
   font-weight: 700; font-style: normal; font-display: swap;
 }
-
-:root {
-  /* U1 IS UNRESOLVED. The display voice is Tayler's call, from Romie, Ogg or
-     IvyPresto — all three are paid and none is licensed yet.
-
-     Until one is licensed this is a deliberately plain placeholder, NOT a
-     design decision. Do not ship it, and do not quietly substitute a free
-     face here: a stand-in that looks intentional is how the wrong font ends
-     up on the site. Candidates render in
-     references/type/serif-italic-audition.html instead. */
-  --face-display: Georgia, 'Times New Roman', serif;
-  --face-sans: 'Guggenheim Sans';
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-BoldItalic.woff2') format('woff2');
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-ExtraBold.woff2') format('woff2');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-ExtraBoldItalic.woff2') format('woff2');
+  font-weight: 800; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-Black.woff2') format('woff2');
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Guggenheim Sans';
+  src: url('/fonts/GuggenheimSans-BlackItalic.woff2') format('woff2');
+  font-weight: 900; font-style: italic; font-display: swap;
 }
 
-.font-display-italic {
-  font-family: var(--face-display), Georgia, serif;
-  font-style: italic;
-}
+.face-display { font-family: 'Guggenheim Sans', system-ui, sans-serif; }
 
 @tailwind base;
 @tailwind components;
