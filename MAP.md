@@ -22,7 +22,7 @@ Reaching the destination requires the recorded evidence the brief demands. Pages
 
 ## Answers
 
-See [ANSWERS.md](ANSWERS.md). 73 settled, 4 unknown.
+See [ANSWERS.md](ANSWERS.md). 77 settled, 3 unknown.
 
 ## Not yet specified
 

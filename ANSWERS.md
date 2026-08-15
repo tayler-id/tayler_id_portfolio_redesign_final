@@ -81,7 +81,7 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 
 ### Typography
 
-43: The audition tests exactly 3 candidates — Romie Medium Italic, Ogg Medium Italic, IvyPresto Display Italic — in the same 3 full-viewport compositions.
+43: The audition tests exactly 3 candidates — Zodiak, Gambetta and Sentient variable italics — in the same compositions, all 3 free for commercial use and self-hostable.
 44: The audition sets these 7 exact strings: "I design the system", "front end", "WORK", "Versatile Apply", "OnboardIQ", "Rayni", "MindPattern".
 45: Each candidate is judged on a colored field in all 5 of magenta, cyan, hot green, black and white.
 46: Hero display size is `clamp(72px, 10–16vw, 250px)` and display leading sits between 0.82 and 0.98.
@@ -126,10 +126,15 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 72: The case study introduces 0 new transition types and 0 new colors; it inherits the grammar and takes magenta as its dominant color.
 73: The case study may differ from the homepage in layout and pacing only.
 
+74: The supporting sans is Guggenheim Sans, open-sourced by the Guggenheim Foundation, already in `public/fonts/`.
+75: Every shipped face is self-hosted from `public/fonts/`; 0 requests go to a font CDN.
+76: Each display face ships as 1 variable italic file at or under 104KB.
+77: The audition reference is `references/type/serif-italic-audition.html`, a self-contained file that opens with 0 servers running.
+
 ## Unknown
 
-U1: Which of the 3 audition candidates carries the display voice — the audition has not been run. Working assumption is Ogg Medium Italic, unproven.
-U14: Which audition candidate has a usable licence today — IvyPresto is on Adobe Fonts, Ogg is Monotype, Romie's distributor is unconfirmed.
+U1: Which of Zodiak, Gambetta or Sentient carries the display voice — the audition is built and rendering at `references/type/serif-italic-audition.html`, awaiting Tayler's judgement.
+U14: ~~Which audition candidate has a usable licence today?~~ → settled as 43, 74, 75; all 4 faces are free for commercial use, licence retained at `public/fonts/licenses/`
 U2: ~~What is the hero statement, verbatim, drawn from existing site copy?~~ → settled as 38, 39
 U13: Do the 3 hero figures (20 years of craft / 12 shipping JS-TS / 3 orchestrating agents) survive into the new hero, and does the "Open to 2026 work" availability line?
 U3: ~~Which 2 words carry the remaining chapter boundaries?~~ → settled as 69
