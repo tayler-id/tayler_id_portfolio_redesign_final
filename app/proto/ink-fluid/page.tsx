@@ -133,6 +133,8 @@ export default function InkFluid() {
       grid.height = NY + 2
       const gctx = grid.getContext('2d')!
       const img = gctx.createImageData(NX + 2, NY + 2)
+      const scene = document.createElement('canvas')
+      const sctx = scene.getContext('2d')!
 
       const u = new Float32Array(SIZE), v = new Float32Array(SIZE)
       const u0 = new Float32Array(SIZE), v0 = new Float32Array(SIZE)
@@ -143,6 +145,8 @@ export default function InkFluid() {
         const d = Math.min(2, window.devicePixelRatio || 1)
         view.width = Math.round(view.clientWidth * d)
         view.height = Math.round(view.clientHeight * d)
+        scene.width = view.width
+        scene.height = view.height
       }
       resize()
       window.addEventListener('resize', resize)
@@ -162,7 +166,7 @@ export default function InkFluid() {
         const added = Math.max(0, sp - prev)
         prev = sp
         const ci = Math.round(NX * 0.44), cj = Math.round(NY * 0.52)
-        const rate = added * 1400 + (sp > 0 && sp < 1 ? 1.6 : 0)
+        const rate = sp < 0.015 ? 0 : added * 1400 + (sp < 1 ? 1.6 : 0)
         if (rate > 0) {
           for (let dj = -4; dj <= 4; dj++) {
             for (let di = -5; di <= 5; di++) {
@@ -182,7 +186,7 @@ export default function InkFluid() {
         // A standing outward pressure across the whole field, growing with the
         // flip. Injection alone only ever fed the centre; this is what carries the
         // dye out to the frame edges.
-        if (sp > 0.02) {
+        if (sp > 0.03) {
           const spread = Math.pow(sp, 1.3) * 0.5
           for (let j = 1; j <= NY; j += 2) {
             for (let i = 1; i <= NX; i += 2) {
@@ -228,17 +232,48 @@ export default function InkFluid() {
         for (let k = 0, q = 0; k < SIZE; k++, q += 4) {
           // a soft threshold: dense core goes solid, the tail stays wispy, which
           // is exactly how ink reads in water
-          const a = Math.min(1, dens[k] * 1.35)
-          const s = a * a * (3 - 2 * a) // smoothstep
+          // narrow smoothstep around the ink threshold: everything below 0.36
+          // is nothing, everything above 0.46 is solid, and the band between is
+          // one cell wide so the upscale cannot smear it into fog
+          const a = dens[k]
+          const s = a <= 0.36 ? 0 : a >= 0.46 ? 1 : (() => { const x = (a - 0.36) / 0.1; return x * x * (3 - 2 * x) })()
           d[q] = 10; d[q + 1] = 10; d[q + 2] = 10
-          d[q + 3] = Math.round(Math.min(1, s * 1.15) * 255)
+          d[q + 3] = Math.round(s * 255)
         }
         gctx.putImageData(img, 0, 0)
-        vctx.clearRect(0, 0, view.width, view.height)
-        vctx.imageSmoothingEnabled = true
-        vctx.imageSmoothingQuality = 'high'
-        // the upscale interpolation is what gives the soft organic edge for free
-        vctx.drawImage(grid, 1, 1, NX, NY, 0, 0, view.width, view.height)
+
+        // scene B is composited first, then cut to the ink
+        const w = view.width, h = view.height
+        sctx.setTransform(1, 0, 0, 1, 0, 0)
+        sctx.globalCompositeOperation = 'source-over'
+        sctx.clearRect(0, 0, w, h)
+        sctx.fillStyle = '#0A0A0A'
+        sctx.fillRect(0, 0, w, h)
+
+        const sc = w / 1440
+        const pad = Math.max(28 * sc, w * 0.055)
+        sctx.fillStyle = '#F7F7F3'
+        sctx.textBaseline = 'alphabetic'
+        sctx.globalAlpha = 0.6
+        sctx.font = `500 ${Math.round(13 * sc)}px ${SANS}`
+        sctx.fillText('01 — VERSATILE', pad, h * 0.41)
+        sctx.globalAlpha = 1
+        sctx.font = `italic 500 ${Math.round(84 * sc)}px ${SANS}`
+        sctx.fillText('Then I ship it.', pad, h * 0.55)
+        sctx.globalAlpha = 0.75
+        sctx.font = `400 ${Math.round(19 * sc)}px ${SANS}`
+        sctx.fillText('Financing software used at scale. 6M applications a year.', pad, h * 0.63)
+        sctx.globalAlpha = 1
+
+        // keep only what the ink has reached
+        sctx.globalCompositeOperation = 'destination-in'
+        sctx.imageSmoothingEnabled = true
+        sctx.imageSmoothingQuality = 'high'
+        sctx.drawImage(grid, 1, 1, NX, NY, 0, 0, w, h)
+
+        vctx.setTransform(1, 0, 0, 1, 0, 0)
+        vctx.clearRect(0, 0, w, h)
+        vctx.drawImage(scene, 0, 0)
       }
 
       const loop = () => {
@@ -277,13 +312,13 @@ export default function InkFluid() {
 
       <section id="stage" style={{ height: '320vh' }}>
         <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden', background: PAPER }}>
-          <canvas data-view style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
+          <canvas data-view style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 2 }} />
 
           {/* difference blending inverts the type against paper or ink, so it is
               always legible and needs no mask */}
           <div style={{
-            position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none',
-            mixBlendMode: 'difference', color: '#fff',
+            position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
+            color: '#0A0A0A',
             padding: '0 clamp(24px,5.5vw,96px)',
             display: 'flex', flexDirection: 'column', justifyContent: 'center',
           }}>
