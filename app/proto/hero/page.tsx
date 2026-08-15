@@ -94,10 +94,12 @@ const LINE_TWO: Array<[string, Entrance]> = [
 ]
 const EMPHASIS = new Set(['system.', 'ship'])
 
+// Words are uncovered from behind their own clipping box — the box reveals, the
+// word itself never travels away from where it will finally sit.
 const FROM: Record<Entrance, gsap.TweenVars> = {
-  rise: { yPercent: 118, opacity: 0 },
-  lateral: { x: '14vw', opacity: 0 },
-  settle: { opacity: 0, scale: 0.95 },
+  rise: { yPercent: 108 },
+  lateral: { yPercent: 108 },
+  settle: { yPercent: 108 },
 }
 
 export default function Prototype() {
@@ -120,8 +122,8 @@ export default function Prototype() {
           hero.fromTo(el, { fontWeight: 400 }, { fontWeight: 600, duration: 0.16, ease: 'expo.out' }, at)
         }
       })
-      hero.from('[data-eyebrow]', { y: 10, duration: 0.12, ease: 'expo.out' }, 0)
-      hero.from('[data-lede]', { opacity: 0, y: 20, duration: 0.12, ease: 'expo.out' }, 0.3)
+      hero.from('[data-eyebrow]', { opacity: 0, duration: 0.1, ease: 'none' }, 0)
+      hero.from('[data-lede]', { opacity: 0, duration: 0.12, ease: 'none' }, 0.3)
       hero.to({}, { duration: 0.34 }, 0.4)
       hero.from('[data-cue]', { opacity: 0, duration: 0.1 }, 0.8)
 
@@ -152,14 +154,10 @@ export default function Prototype() {
         // already covers the screen, so this is a swap nobody can see, not a fade
         tl.set(ground, { background: to }, 0.6)
         tl.set(word, { opacity: 0 }, 0.62)
-        // and the content SLIDES IN on the new ground. The visitor has not moved
-        // to a new section; the section arrived.
-        tl.from(content, { yPercent: 12, opacity: 0, duration: 0.16, ease: 'expo.out' }, 0.62)
-        tl.from(
-          content.querySelectorAll('[data-slide-item]'),
-          { yPercent: 30, opacity: 0, duration: 0.14, stagger: 0.04, ease: 'expo.out' },
-          0.66,
-        )
+        // The content is REVEALED on the new ground. It does not move — type sits
+        // on its anchor and stays there. Scenes come and go by reveal, never by
+        // translating copy the visitor is trying to read.
+        tl.from(content, { opacity: 0, duration: 0.14, ease: 'none' }, 0.62)
         tl.to({}, { duration: 0.2 }, 0.84)
       })
 

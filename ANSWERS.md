@@ -142,6 +142,10 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 85: The extracted sequence is frames of identical dimensions, WebP quality 80, with a poster image, a loading state, and a lower-resolution mobile sequence.
 86: 0 sections hold a saturated colour as their background; the only full-viewport colour is the transition letterform's own fill, and it resolves back to paper or black.
 87: Selected work presents the real interface running live inside the iPad or phone bezel it was built in; 0 project scenes use a flat screenshot where a live demo exists.
+88: Type never translates. Copy sits on its anchor and is revealed or concealed by the ink mask; 0 scenes slide settled text into or out of position.
+89: Scene transitions are ink: an irregular mass grows under a turbulence displacement with a hard alpha threshold, and that one mask both paints the next ground and uncovers its type.
+90: The ink edge is hard, not blurred; 0 transitions read as smoke or cloud.
+91: Ink transitions are driven by scroll position only, so scrubbing backward reverses them exactly.
 
 ## Unknown
 
