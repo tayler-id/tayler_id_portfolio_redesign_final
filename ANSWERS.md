@@ -66,7 +66,7 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 
 32: All 10 projects appear in selected work; 0 are demoted to an index, grid, or overflow list.
 33: Selected work runs as 3 chapters across 4 pinned scenes — Versatile (3), Consulting (2), Independent (3 then 2) — not 10 standalone pinned scenes.
-34: Each chapter carries exactly 1 dominant signal color: Versatile magenta, Consulting hot green, Independent cyan.
+34: Each chapter is assigned exactly 1 signal colour — Versatile magenta, Consulting hot green, Independent cyan — spent on lines, figures and the transition letterform only. Ground stays white, warm white or black.
 35: Within a chapter, projects advance right-to-left; entry into a new chapter moves bottom-to-top.
 36: Each of the 3 chapter boundaries is a type-to-color transition whose word names the chapter that follows.
 37: Every one of the 10 projects holds readable for at least 1 second of scroll travel with its title, one problem sentence, one outcome, and one UI visual on screen.
@@ -140,6 +140,8 @@ Graded by a critic loop. Verdict grammar: [.claude/skills/wayfinder/ANSWER-KEY.m
 83: The clip is prompted as one continuous constant-rate camera move with 0 cuts and 0 baked easing, so it stays coherent when scrubbed backward.
 84: The sequence ships as frames drawn to Canvas, under the brief's own clause that video falls back to an image sequence when scrub testing fails.
 85: The extracted sequence is frames of identical dimensions, WebP quality 80, with a poster image, a loading state, and a lower-resolution mobile sequence.
+86: 0 sections hold a saturated colour as their background; the only full-viewport colour is the transition letterform's own fill, and it resolves back to paper or black.
+87: Selected work presents the real interface running live inside the iPad or phone bezel it was built in; 0 project scenes use a flat screenshot where a live demo exists.
 
 ## Unknown
 

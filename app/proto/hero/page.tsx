@@ -3,30 +3,80 @@
 /**
  * PROTOTYPE — Round 3 motion proof.  Route: /proto/hero
  *
- * Shares nothing with the old site. Scenes are proven here, then promoted.
+ * THE SYSTEM
+ * The page alternates black and white grounds. The transition word is always
+ * reversed out of its ground — white type on black, black type on white. Scroll
+ * scales that word until its own fill owns the viewport, and that fill IS the next
+ * ground. Then the content slides in on top of it, reversed again.
  *
- * Scene 1  hero typography
- * Scene 3  type-to-color — WORK becomes the magenta ground
- * Scene 4  Versatile chapter — 3 projects advancing right-to-left in one pin
+ *   black ground, white word  ->  white fills  ->  content slides in black-on-white
+ *   white ground, black word  ->  black fills  ->  content slides in white-on-black
  *
- * TYPE: Guggenheim Sans throughout — the family already in the project.
+ * The flip happens in place inside one pinned scene. The visitor never scrolls down
+ * to find the next section — the section arrives.
+ *
+ * Colour (magenta / cyan / hot green) is never a ground. It is a hint: a line, a
+ * figure, a marker. Grounds are black and white only.
  */
 
 import React from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { ApplyDemo } from '@/components/demos/apply/apply-demo'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-// Guggenheim Sans — the family already in the project. Display uses its italic.
-const DISPLAY = `'Guggenheim Sans', system-ui, sans-serif`
-const DISPLAY_STYLE = 'italic' as const
 const SANS = `'Guggenheim Sans', system-ui, sans-serif`
-
-const PAPER = '#F7F7F3'
-const INK = '#090909'
+const WHITE = '#F7F7F3'
+const BLACK = '#090909'
 const MAGENTA = '#FF2DAA'
+const CYAN = '#00D5F5'
+
+/**
+ * Find the most solid ink point of a word so a scale can be driven THROUGH a
+ * stroke rather than through a counter. Scaling from a counter fills the viewport
+ * with the ground colour instead of the letter's colour, which breaks the whole
+ * mechanic. Measured, never guessed.
+ */
+function inkOrigin(word: string, weight: number, italic: boolean): string {
+  if (typeof document === 'undefined') return '50% 50%'
+  const W = 260
+  const H = 90
+  const c = document.createElement('canvas')
+  c.width = W
+  c.height = H
+  const ctx = c.getContext('2d')
+  if (!ctx) return '50% 50%'
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(0, 0, W, H)
+  ctx.fillStyle = '#000'
+  ctx.font = `${italic ? 'italic ' : ''}${weight} ${H * 0.8}px "Guggenheim Sans"`
+  const m = ctx.measureText(word)
+  const scale = Math.min(1, (W * 0.98) / m.width)
+  ctx.save()
+  ctx.scale(scale, 1)
+  ctx.textBaseline = 'alphabetic'
+  ctx.fillText(word, 0, H * 0.82)
+  ctx.restore()
+  const d = ctx.getImageData(0, 0, W, H).data
+  let best: { x: number; y: number } | null = null
+  let bestScore = -1
+  const R = 5
+  for (let y = R; y < H - R; y += 2) {
+    for (let x = R; x < W - R; x += 2) {
+      if (d[(y * W + x) * 4] > 40) continue
+      let s = 0
+      for (let dy = -R; dy <= R; dy += 2)
+        for (let dx = -R; dx <= R; dx += 2) if (d[((y + dy) * W + (x + dx)) * 4] < 40) s++
+      if (s > bestScore) {
+        bestScore = s
+        best = { x, y }
+      }
+    }
+  }
+  return best ? `${((best.x / W) * 100).toFixed(1)}% ${((best.y / H) * 100).toFixed(1)}%` : '50% 50%'
+}
 
 type Entrance = 'rise' | 'lateral' | 'settle'
 
@@ -42,7 +92,6 @@ const LINE_TWO: Array<[string, Entrance]> = [
   ['ship', 'rise'],
   ['it.', 'settle'],
 ]
-
 const EMPHASIS = new Set(['system.', 'ship'])
 
 const FROM: Record<Entrance, gsap.TweenVars> = {
@@ -51,36 +100,6 @@ const FROM: Record<Entrance, gsap.TweenVars> = {
   settle: { opacity: 0, scale: 0.95 },
 }
 
-const VERSATILE = [
-  {
-    n: '01',
-    title: 'Versatile Apply',
-    problem:
-      'One consumer application has to reach 35+ lenders without 35 forms, 35 redirects and 35 compliance gauntlets.',
-    stat: '+157%',
-    statLabel: 'near-prime approvals at high-adoption merchants',
-    img: '/assets/versatile/apply/retail-mobile/mobile-synchrony-decision.png',
-  },
-  {
-    n: '02',
-    title: 'Versatile Transact',
-    problem:
-      'Apply is the surface a consumer sees once. Transact is the surface the merchant lives in every day.',
-    stat: '$43M+',
-    statLabel: 'financing managed in a single 7-day window',
-    img: '/assets/versatile/apply/retail-mobile/mobile-td-welcome.png',
-  },
-  {
-    n: '03',
-    title: 'OnboardIQ',
-    problem:
-      'Merchant onboarding ate a cross-functional team: five days of meetings per partner, configs drifting over Slack.',
-    stat: '5 days → 2 hours',
-    statLabel: '500 locations onboarded in one session',
-    img: '/assets/versatile/apply/retail-mobile/mobile-synchrony-welcome.png',
-  },
-]
-
 export default function Prototype() {
   const root = React.useRef<HTMLDivElement>(null)
 
@@ -88,7 +107,7 @@ export default function Prototype() {
     () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-      /* ---------- Scene 1 — hero ---------- */
+      /* ---------- Scene 1 — hero, black on white ---------- */
       const words = gsap.utils.toArray<HTMLElement>('[data-word]')
       const hero = gsap.timeline({
         scrollTrigger: { trigger: '#s1', start: 'top top', end: 'bottom bottom', scrub: 0.5 },
@@ -98,300 +117,290 @@ export default function Prototype() {
         const at = (i / words.length) * 0.34
         hero.from(el, { ...FROM[kind], duration: 0.16, ease: 'expo.out' }, at)
         if (EMPHASIS.has(el.dataset.word ?? '')) {
-          hero.fromTo(
-            el,
-            { fontWeight: 400 },
-            { fontWeight: 600, duration: 0.16, ease: 'expo.out' },
-            at,
-          )
+          hero.fromTo(el, { fontWeight: 400 }, { fontWeight: 600, duration: 0.16, ease: 'expo.out' }, at)
         }
       })
       hero.from('[data-eyebrow]', { y: 10, duration: 0.12, ease: 'expo.out' }, 0)
       hero.from('[data-lede]', { opacity: 0, y: 20, duration: 0.12, ease: 'expo.out' }, 0.3)
-      hero.to({}, { duration: 0.32 }, 0.4) // HOLD — nothing moves
-      hero.from('[data-cue]', { opacity: 0, duration: 0.1 }, 0.78)
+      hero.to({}, { duration: 0.34 }, 0.4)
+      hero.from('[data-cue]', { opacity: 0, duration: 0.1 }, 0.8)
 
-      /* ---------- Scene 3 — WORK becomes the magenta ground ---------- */
-      const t2c = gsap.timeline({
-        scrollTrigger: { trigger: '#s3', start: 'top top', end: 'bottom bottom', scrub: 0.5 },
-      })
-      // The word rises, then scales through the viewport. The magenta field is the
-      // letter's own fill growing — not a panel fading in underneath it.
-      // 1. the word rises in ink and is read
-      t2c.from('[data-work]', { yPercent: 120, opacity: 0, duration: 0.18, ease: 'expo.out' }, 0)
-      t2c.to({}, { duration: 0.14 }, 0.18)
-      // 2. it takes the chapter's colour
-      t2c.to('[data-work]', { color: MAGENTA, duration: 0.12, ease: 'none' }, 0.3)
-      // 3. the camera moves INTO a stroke. The origin sits on the thick downstroke
-      //    of the K, so what fills the viewport is the letterform's own fill —
-      //    there is no background swap and no panel underneath.
-      t2c.to(
-        '[data-work]',
-        { scale: 90, transformOrigin: '15.8% 29.3%', ease: 'power2.in', duration: 0.52 },
-        0.34,
-      )
-      // Safety net: by 0.9 the letterform already fills the viewport in magenta,
-      // so painting the ground behind it cannot read as a panel appearing — it just
-      // guarantees no paper shows through if a counter crosses the viewport centre.
-      t2c.set('#s3-ground', { background: MAGENTA }, 0.9)
-      // 4. only once magenta owns the viewport does the chapter resolve on it
-      t2c.to('[data-chapter]', { opacity: 1, y: 0, duration: 0.12, ease: 'expo.out' }, 0.84)
+      /* ---------- The flips ---------- */
+      gsap.utils.toArray<HTMLElement>('[data-flip]').forEach((section) => {
+        const word = section.querySelector<HTMLElement>('[data-flipword]')!
+        const ground = section.querySelector<HTMLElement>('[data-ground]')!
+        const content = section.querySelector<HTMLElement>('[data-slide]')!
+        const to = section.dataset.to === 'black' ? BLACK : WHITE
 
-      /* ---------- Scene 4 — Versatile chapter, one pin, lateral advance ---------- */
-      const cards = gsap.utils.toArray<HTMLElement>('[data-project]')
-      const chapter = gsap.timeline({
-        scrollTrigger: { trigger: '#s4', start: 'top top', end: 'bottom bottom', scrub: 0.5 },
+        // measure this word's own densest stroke
+        const cs = getComputedStyle(word)
+        word.style.transformOrigin = inkOrigin(
+          word.textContent ?? '',
+          Number(cs.fontWeight) || 500,
+          cs.fontStyle === 'italic',
+        )
+
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.5 },
+        })
+        // the word arrives and is read
+        tl.from(word, { yPercent: 110, opacity: 0, duration: 0.14, ease: 'expo.out' }, 0)
+        tl.to({}, { duration: 0.12 }, 0.14)
+        // it scales until its own fill owns the viewport
+        tl.to(word, { scale: 110, ease: 'power2.in', duration: 0.34 }, 0.28)
+        // the ground becomes the word's colour underneath it — by now the letter
+        // already covers the screen, so this is a swap nobody can see, not a fade
+        tl.set(ground, { background: to }, 0.6)
+        tl.set(word, { opacity: 0 }, 0.62)
+        // and the content SLIDES IN on the new ground. The visitor has not moved
+        // to a new section; the section arrived.
+        tl.from(content, { yPercent: 12, opacity: 0, duration: 0.16, ease: 'expo.out' }, 0.62)
+        tl.from(
+          content.querySelectorAll('[data-slide-item]'),
+          { yPercent: 30, opacity: 0, duration: 0.14, stagger: 0.04, ease: 'expo.out' },
+          0.66,
+        )
+        tl.to({}, { duration: 0.2 }, 0.84)
       })
-      cards.forEach((card, i) => {
-        const slot = 1 / cards.length
-        const at = i * slot
-        // Right-to-left is the brief's assigned direction for advancing projects.
-        if (i > 0) chapter.from(card, { xPercent: 60, opacity: 0, duration: slot * 0.3, ease: 'expo.out' }, at)
-        // readable hold
-        chapter.to({}, { duration: slot * 0.45 }, at + slot * 0.3)
-        if (i < cards.length - 1)
-          chapter.to(card, { xPercent: -55, opacity: 0, duration: slot * 0.25, ease: 'power2.in' }, at + slot * 0.75)
-      })
-      if (document.fonts?.ready) {
-        document.fonts.ready.then(() => ScrollTrigger.refresh())
-      }
+
+      if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh())
     },
     { scope: root },
   )
 
   return (
-    <div ref={root} style={{ background: PAPER, color: INK, fontFamily: SANS }}>
+    <div ref={root} style={{ fontFamily: SANS }}>
       <Badge />
 
-      {/* ================= SCENE 1 ================= */}
-      <section id="s1" style={{ height: '240vh' }}>
-        <Pinned>
-          <p
-            data-eyebrow
-            style={{
-              font: `500 clamp(10px,.78vw,13px)/1.75 ${SANS}`,
-              letterSpacing: '.19em',
-              textTransform: 'uppercase',
-              opacity: 0.55,
-              margin: '0 0 clamp(20px,2.4vw,34px)',
-            }}
-          >
-            Tayler Ramsay
-            <br />
-            Product Design · Front-End · Applied AI
-          </p>
-
-          <h1
-            style={{
-              fontFamily: DISPLAY,
-              fontStyle: DISPLAY_STYLE,
-              fontWeight: 400,
-              fontSize: 'min(clamp(64px, 9.4vw, 230px), 9cqw)',
-              lineHeight: 0.9,
-              letterSpacing: '-0.028em',
-              margin: '0 0 clamp(24px,3vw,44px)',
-            }}
-          >
-            <Line words={LINE_ONE} />
-            <Line words={LINE_TWO} />
-          </h1>
-
-          <p
-            data-lede
-            style={{
-              font: `400 clamp(15px,1.15vw,19px)/1.55 ${SANS}`,
-              maxWidth: '34rem',
-              margin: 0,
-              opacity: 0.8,
-            }}
-          >
-            I work on complex products where the workflow, interface, and production
-            code have to agree. At Synchrony, that means financing software used at
-            scale. Outside work, I build AI products and the systems behind them.
-          </p>
-
-          <p
-            data-cue
-            style={{
-              font: `500 11px/1 ${SANS}`,
-              letterSpacing: '.16em',
-              textTransform: 'uppercase',
-              opacity: 0.45,
-              marginTop: 'clamp(28px,4vw,60px)',
-            }}
-          >
-            Scroll ↓
-          </p>
-        </Pinned>
-      </section>
-
-      {/* ================= SCENE 3 ================= */}
-      <section id="s3" style={{ height: '280vh' }}>
+      {/* ============ SCENE 1 — white ground, black type ============ */}
+      <section id="s1" style={{ height: '240vh', background: WHITE, color: BLACK }}>
         <div
-          id="s3-ground"
           style={{
             position: 'sticky',
             top: 0,
             height: '100vh',
-            background: PAPER,
-            display: 'grid',
-            placeItems: 'center',
+            display: 'flex',
+            alignItems: 'center',
             overflow: 'hidden',
             containerType: 'inline-size',
           }}
         >
-          <span
-            data-work
-            style={{
-              fontFamily: DISPLAY,
-              fontStyle: DISPLAY_STYLE,
-              fontWeight: 500,
-              fontSize: 'min(24vw, 22cqw)',
-              letterSpacing: '-0.05em',
-              lineHeight: 1,
-              color: INK,
-              willChange: 'transform',
-              gridArea: '1 / 1',
-            }}
-          >
-            WORK
-          </span>
-
-          <div
-            data-chapter
-            style={{
-              gridArea: '1 / 1',
-              textAlign: 'center',
-              color: PAPER,
-              zIndex: 2,
-              opacity: 0,
-              transform: 'translateY(30px)',
-            }}
-          >
+          <div style={{ width: '100%', padding: '0 clamp(24px,5vw,96px)' }}>
             <p
+              data-eyebrow
               style={{
-                font: `600 clamp(11px,.9vw,14px)/1 ${SANS}`,
-                letterSpacing: '.2em',
+                font: `500 clamp(10px,.78vw,13px)/1.75 ${SANS}`,
+                letterSpacing: '.19em',
                 textTransform: 'uppercase',
-                margin: '0 0 14px',
-                opacity: 0.7,
+                opacity: 0.55,
+                margin: '0 0 clamp(20px,2.4vw,34px)',
               }}
             >
-              Chapter one
+              Tayler Ramsay
+              <br />
+              Product Design · Front-End · Applied AI
             </p>
-            <p style={{ fontFamily: DISPLAY, fontStyle: DISPLAY_STYLE, fontWeight: 400, fontSize: 'clamp(28px,4vw,72px)', lineHeight: 1.05, letterSpacing: '-0.03em', margin: 0 }}>
-              Versatile
+
+            <h1
+              style={{
+                fontStyle: 'italic',
+                fontWeight: 400,
+                fontSize: 'min(clamp(64px, 9.4vw, 230px), 9cqw)',
+                lineHeight: 0.9,
+                letterSpacing: '-0.028em',
+                margin: '0 0 clamp(24px,3vw,44px)',
+              }}
+            >
+              <Line words={LINE_ONE} />
+              <Line words={LINE_TWO} />
+            </h1>
+
+            <p data-lede style={{ font: `400 clamp(15px,1.15vw,19px)/1.55 ${SANS}`, maxWidth: '34rem', margin: 0, opacity: 0.78 }}>
+              I work on complex products where the workflow, interface, and production
+              code have to agree. At Synchrony, that means financing software used at
+              scale. Outside work, I build AI products and the systems behind them.
+            </p>
+
+            <p
+              data-cue
+              style={{
+                font: `500 11px/1 ${SANS}`,
+                letterSpacing: '.16em',
+                textTransform: 'uppercase',
+                opacity: 0.4,
+                marginTop: 'clamp(28px,4vw,60px)',
+              }}
+            >
+              Scroll ↓
             </p>
           </div>
         </div>
       </section>
 
-      {/* ================= SCENE 4 ================= */}
-      <section id="s4" style={{ height: `${VERSATILE.length * 150}vh`, background: MAGENTA }}>
-        <div
-          style={{
-            position: 'sticky',
-            top: 0,
-            height: '100vh',
-            overflow: 'hidden',
-            containerType: 'inline-size',
-          }}
-        >
-          {VERSATILE.map((p) => (
-            <article
-              key={p.n}
-              data-project
-              style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'grid',
-                gridTemplateColumns: 'minmax(0,1.15fr) minmax(0,.85fr)',
-                alignItems: 'center',
-                gap: 'clamp(24px,5vw,90px)',
-                padding: '0 clamp(24px,5vw,96px)',
-                color: INK,
-              }}
-            >
-              <div>
-                <p
-                  style={{
-                    font: `600 clamp(10px,.78vw,13px)/1 ${SANS}`,
-                    letterSpacing: '.2em',
-                    opacity: 0.65,
-                    margin: '0 0 20px',
-                  }}
-                >
-                  {p.n} — VERSATILE
-                </p>
-                <h2
-                  style={{
-                    fontFamily: DISPLAY, fontStyle: DISPLAY_STYLE, fontWeight: 400, fontSize: 'min(clamp(40px,5.6vw,110px), 5.4cqw)', lineHeight: 0.98,
-                    letterSpacing: '-0.035em',
-                    margin: '0 0 22px',
-                  }}
-                >
-                  {p.title}
-                </h2>
-                <p style={{ font: `400 clamp(15px,1.1vw,19px)/1.5 ${SANS}`, maxWidth: '32rem', margin: '0 0 30px' }}>
-                  {p.problem}
-                </p>
-                <p style={{ font: `700 clamp(30px,3.4vw,60px)/1 ${SANS}`, letterSpacing: '-0.03em', margin: '0 0 8px' }}>
-                  {p.stat}
-                </p>
-                <p style={{ font: `400 clamp(12px,.9vw,15px)/1.4 ${SANS}`, opacity: 0.72, margin: 0, maxWidth: '24rem' }}>
-                  {p.statLabel}
-                </p>
-              </div>
-
-              <div style={{ display: 'grid', placeItems: 'center' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={p.img}
-                  alt={`${p.title} interface`}
-                  style={{
-                    maxHeight: '72vh',
-                    maxWidth: '100%',
-                    objectFit: 'contain',
-                    boxShadow: '0 30px 80px -30px rgba(9,9,9,.45)',
-                  }}
-                />
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
-        style={{
-          height: '60vh',
-          display: 'grid',
-          placeItems: 'center',
-          background: INK,
-          color: PAPER,
-        }}
+      {/* ============ FLIP 1 — WORK, black on white, flips TO BLACK ============ */}
+      <Flip
+        id="f1"
+        to="black"
+        from={WHITE}
+        word="WORK"
+        wordColor={BLACK}
+        contentColor={WHITE}
+        accent={MAGENTA}
       >
-        <p style={{ font: `500 11px/1 ${SANS}`, letterSpacing: '.18em', textTransform: 'uppercase', opacity: 0.5 }}>
-          Scene 2 — particle logo — blocked on the logo SVG
-        </p>
-      </section>
+        <ProjectScene />
+      </Flip>
+
+      {/* ============ FLIP 2 — EVIDENCE, white on black, flips TO WHITE ============ */}
+      <Flip
+        id="f2"
+        to="white"
+        from={BLACK}
+        word="EVIDENCE"
+        wordColor={WHITE}
+        contentColor={BLACK}
+        accent={CYAN}
+      >
+        <ChapterScene accent={CYAN} />
+      </Flip>
     </div>
   )
 }
 
-function Pinned({ children }: { children: React.ReactNode }) {
+function Flip({
+  id,
+  to,
+  from,
+  word,
+  wordColor,
+  contentColor,
+  children,
+}: {
+  id: string
+  to: 'black' | 'white'
+  from: string
+  word: string
+  wordColor: string
+  contentColor: string
+  accent: string
+  children: React.ReactNode
+}) {
+  return (
+    <section id={id} data-flip data-to={to} style={{ height: '300vh' }}>
+      <div
+        data-ground
+        style={{
+          position: 'sticky',
+          top: 0,
+          height: '100vh',
+          background: from,
+          color: contentColor,
+          overflow: 'hidden',
+          containerType: 'inline-size',
+          display: 'grid',
+        }}
+      >
+        <span
+          data-flipword
+          style={{
+            gridArea: '1 / 1',
+            alignSelf: 'center',
+            justifySelf: 'center',
+            fontStyle: 'italic',
+            fontWeight: 500,
+            fontSize: 'min(20vw, 19cqw)',
+            lineHeight: 1,
+            letterSpacing: '-0.045em',
+            color: wordColor,
+            willChange: 'transform',
+          }}
+        >
+          {word}
+        </span>
+
+        <div data-slide style={{ gridArea: '1 / 1', display: 'grid', alignItems: 'center', minWidth: 0 }}>
+          {children}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ProjectScene() {
   return (
     <div
       style={{
-        position: 'sticky',
-        top: 0,
-        height: '100vh',
-        display: 'flex',
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0,0.86fr) minmax(0,1.14fr)',
         alignItems: 'center',
-        overflow: 'hidden',
-        containerType: 'inline-size',
+        gap: 'clamp(24px,4vw,72px)',
+        padding: '0 clamp(24px,5vw,96px)',
+        width: '100%',
       }}
     >
-      <div style={{ width: '100%', padding: '0 clamp(24px,5vw,96px)' }}>{children}</div>
+      <div>
+        <p data-slide-item style={{ font: `600 clamp(10px,.72vw,12px)/1 ${SANS}`, letterSpacing: '.22em', margin: '0 0 16px', opacity: 0.5 }}>
+          01 — VERSATILE
+        </p>
+        <h2
+          data-slide-item
+          style={{
+            fontStyle: 'italic',
+            fontWeight: 500,
+            fontSize: 'min(clamp(32px,4.2vw,80px), 4.4cqw)',
+            lineHeight: 0.98,
+            letterSpacing: '-0.035em',
+            margin: '0 0 16px',
+          }}
+        >
+          Versatile Apply
+        </h2>
+        <div data-slide-item style={{ height: 2, width: 72, background: MAGENTA, margin: '0 0 20px' }} />
+        <p data-slide-item style={{ font: `400 clamp(13px,.98vw,17px)/1.5 ${SANS}`, maxWidth: '28rem', margin: '0 0 24px', opacity: 0.78 }}>
+          One consumer application has to reach 35+ lenders without 35 forms, 35
+          redirects and 35 different compliance gauntlets.
+        </p>
+        <p data-slide-item style={{ fontStyle: 'italic', fontWeight: 700, fontSize: 'clamp(28px,3vw,54px)', lineHeight: 1, letterSpacing: '-0.03em', color: MAGENTA, margin: '0 0 6px' }}>
+          +157%
+        </p>
+        <p data-slide-item style={{ font: `400 clamp(11px,.82vw,13px)/1.4 ${SANS}`, opacity: 0.55, margin: 0, maxWidth: '20rem' }}>
+          near-prime approvals at Versatile merchants with high platform adoption
+        </p>
+      </div>
+
+      <div data-slide-item style={{ display: 'grid', placeItems: 'center', minWidth: 0 }}>
+        <div style={{ width: '100%', maxWidth: 'min(100%, 56cqw)' }}>
+          <ApplyDemo lockMerchant="city-furniture" defaultViewport="tablet" hideLenderSwitcher hideViewportSwitcher />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ChapterScene({ accent }: { accent: string }) {
+  return (
+    <div style={{ padding: '0 clamp(24px,5vw,96px)', width: '100%' }}>
+      <p data-slide-item style={{ font: `600 clamp(10px,.72vw,12px)/1 ${SANS}`, letterSpacing: '.22em', margin: '0 0 18px', opacity: 0.5 }}>
+        CHAPTER TWO
+      </p>
+      <h2
+        data-slide-item
+        style={{
+          fontStyle: 'italic',
+          fontWeight: 500,
+          fontSize: 'min(clamp(40px,6vw,120px), 6cqw)',
+          lineHeight: 0.96,
+          letterSpacing: '-0.035em',
+          margin: '0 0 20px',
+          maxWidth: '18ch',
+        }}
+      >
+        Answers you can check against the page they came from.
+      </h2>
+      <div data-slide-item style={{ height: 2, width: 96, background: accent, margin: '0 0 22px' }} />
+      <p data-slide-item style={{ font: `400 clamp(13px,1vw,18px)/1.5 ${SANS}`, maxWidth: '34rem', margin: 0, opacity: 0.75 }}>
+        Rayni and Document Domain Agents. An 85% confidence floor — below it the
+        system asks for the missing document instead of guessing.
+      </p>
     </div>
   )
 }
@@ -399,26 +408,13 @@ function Pinned({ children }: { children: React.ReactNode }) {
 function Line({ words }: { words: Array<[string, Entrance]> }) {
   return (
     <span style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'flex-end', whiteSpace: 'nowrap' }}>
-      {words.map(([word, kind], i) => {
-        return (
-          <span
-            key={i}
-            style={{
-              display: 'block',
-              overflow: 'hidden',
-              marginRight: i === words.length - 1 ? 0 : '0.2em',
-            }}
-          >
-            <span
-              data-word={word}
-              data-entrance={kind}
-              style={{ display: 'inline-block', willChange: 'transform' }}
-            >
-              {word}
-            </span>
+      {words.map(([word, kind], i) => (
+        <span key={i} style={{ display: 'block', overflow: 'hidden', marginRight: i === words.length - 1 ? 0 : '0.2em' }}>
+          <span data-word={word} data-entrance={kind} style={{ display: 'inline-block', willChange: 'transform' }}>
+            {word}
           </span>
-        )
-      })}
+        </span>
+      ))}
     </span>
   )
 }
