@@ -369,7 +369,7 @@ export default function InkPrototype() {
             tl.fromTo(lobe, { attr: { rx: 0, ry: 0 } },
               { attr: { rx: r, ry: r * ratio }, ease: ez, duration: slot * 0.18 }, start)
             tl.to(lobe, { attr: { rx: r * 1.9, ry: r * ratio * 1.9 }, ease: ez, duration: slot * 0.42 }, start + slot * 0.2)
-            tl.to(lobe, { attr: { rx: r * 5.4, ry: r * ratio * 5.4 }, ease: 'power2.in', duration: slot * 0.3 }, at + slot * 0.66)
+            tl.to(lobe, { attr: { rx: r * 9.5, ry: r * ratio * 9.5 }, ease: 'power2.in', duration: slot * 0.34 }, at + slot * 0.62)
           }
 
           tl.to(lobe, { attr: { cx: cx + dx }, ease: 'sine.inOut', duration: slot * 0.72 }, start)
@@ -384,7 +384,7 @@ export default function InkPrototype() {
           tl.fromTo(arm, { attr: { rx: 0, ry: ry * 0.35 } },
             { attr: { rx, ry }, ease: 'power2.out', duration: slot * 0.3 }, start)
           // then the pool floods along them
-          tl.to(arm, { attr: { ry: ry * 4.5 }, ease: 'sine.in', duration: slot * 0.34 }, at + slot * 0.62)
+          tl.to(arm, { attr: { rx: 120, ry: ry * 9 }, ease: 'sine.in', duration: slot * 0.36 }, at + slot * 0.6)
         })
 
         // The field itself turns slightly through the flip. A few degrees is enough
