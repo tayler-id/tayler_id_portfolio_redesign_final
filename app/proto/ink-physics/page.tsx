@@ -117,8 +117,8 @@ export default function InkPhysics() {
         const marks: Mark[] = []
         const add = (x: number, y: number, rad: number, born: number, heavy: boolean) => {
           const body = Matter.Bodies.circle(x, y, rad, {
-            restitution: heavy ? 0.18 : 0.55,
-            frictionAir: heavy ? 0.16 : 0.055,
+            restitution: heavy ? 0.22 : 0.6,
+            frictionAir: heavy ? 0.045 : 0.022,
             density: heavy ? 0.008 : 0.0011,
             slop: 0.02,
           })
@@ -131,15 +131,15 @@ export default function InkPhysics() {
         add(scene.impact.x + 14, scene.impact.y - 11, 5.4, 0.14, true)
         add(scene.impact.x - 13, scene.impact.y - 14, 4.2, 0.26, true)
 
-        for (let i = 0; i < 26; i++) {
+        for (let i = 0; i < 40; i++) {
           const a = r() * Math.PI * 2
           const d = 5 + r() * 7
           const big = r() > 0.85
           add(
             scene.impact.x + Math.cos(a) * d,
             scene.impact.y + Math.sin(a) * d,
-            big ? 1.5 + r() * 1.2 : 0.32 + r() * 0.8,
-            r() * 0.5,
+            big ? 3.4 + r() * 2.6 : 1.1 + r() * 1.9,
+            r() * 0.72,
             false,
           )
         }
@@ -155,7 +155,19 @@ export default function InkPhysics() {
           last = now
           Matter.Engine.update(engine, dt)
 
-          const swell = 1 + Math.pow(Math.max(0, state.p - 0.55) / 0.45, 1.7) * 9
+          // curl-ish agitation — the field never settles
+          const tsec = now / 1000
+          marks.forEach((m, idx) => {
+            if (m.body.isStatic) return
+            const px = m.body.position.x * 0.055
+            const py = m.body.position.y * 0.055
+            const fx = Math.sin(py + tsec * 0.42 + idx * 0.7) * Math.cos(px * 0.7 - tsec * 0.31)
+            const fy = Math.cos(px + tsec * 0.37 + idx * 0.4) * Math.sin(py * 0.7 + tsec * 0.29)
+            const amp = 0.0000085 * m.body.mass
+            Matter.Body.applyForce(m.body, m.body.position, { x: fx * amp, y: fy * amp })
+          })
+
+          const swell = 1 + Math.pow(Math.max(0, state.p - 0.12) / 0.88, 2.1) * 13
           marks.forEach((m, i) => {
             const alive = state.p >= m.born
             if (alive && m.body.isStatic) {
@@ -263,7 +275,7 @@ function Layer({ scene, maskId }: { scene: SceneDef; maskId?: string }) {
 
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
             <g filter={`url(#${fid})`}>
-              {Array.from({ length: 29 }).map((_, k) => (
+              {Array.from({ length: 43 }).map((_, k) => (
                 <circle key={k} data-body cx="50" cy="50" r="0" fill="#fff" />
               ))}
             </g>
