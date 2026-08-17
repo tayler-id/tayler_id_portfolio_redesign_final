@@ -235,44 +235,17 @@
 /* ============================================================
    SCREENS IN HARDWARE
    Product screenshots are never bare rectangles on the page. A
-   desktop capture sits in a monitor: bezel, chin, neck, base, all
-   drawn in CSS so it scales and weighs nothing.
+   desktop capture sits on a plain neutral surface behind one hairline.
+   There is deliberately no drawn monitor here. A CSS neck and base is
+   decoration rather than evidence, and because those were pseudo-elements
+   hanging below the box they painted straight over the caption underneath.
    ============================================================ */
 .in-monitor {
   position: relative;
-  margin-bottom: 4.75rem;
-  padding: 0.85% 0.85% 3.2%;
-  background: linear-gradient(hsl(0 0% 17%), hsl(0 0% 11%));
-  border-radius: 12px 12px 5px 5px;
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.14),
-    0 26px 50px -30px hsl(0 0% 0% / 0.5);
-}
-
-/* Neck */
-.in-monitor::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -1.85rem;
-  width: 16%;
-  height: 1.9rem;
-  background: linear-gradient(hsl(0 0% 20%), hsl(0 0% 14%));
-  clip-path: polygon(38% 0, 62% 0, 72% 100%, 28% 100%);
-  transform: translateX(-50%);
-}
-
-/* Base */
-.in-monitor::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -2.15rem;
-  width: 30%;
-  height: 0.42rem;
-  background: linear-gradient(hsl(0 0% 24%), hsl(0 0% 15%));
-  border-radius: 0 0 4px 4px;
-  transform: translateX(-50%);
+  display: block;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  overflow: hidden;
 }
 
 /* ============================================================
@@ -449,88 +422,72 @@ html.reduce-motion .sweep-layer {
 
 @keyframes s-tilt {
   from {
-    opacity: 0;
     transform: perspective(1400px) rotateX(9deg) translateY(3.5rem) scale(0.955);
   }
   to {
-    opacity: 1;
     transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1);
   }
 }
 
 @keyframes s-zoom {
   from {
-    opacity: 0;
     transform: scale(0.9);
   }
   to {
-    opacity: 1;
     transform: scale(1);
   }
 }
 
 @keyframes s-left {
   from {
-    opacity: 0;
     transform: translateX(-3.5rem) rotate(-1.4deg);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
 @keyframes s-right {
   from {
-    opacity: 0;
     transform: translateX(3.5rem) rotate(1.4deg);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
 @keyframes s-clip {
   from {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 0 0 0);
   }
   to {
-    opacity: 1;
     clip-path: inset(0 0 0 0);
   }
 }
 
 @keyframes s-rise {
   from {
-    opacity: 0;
     transform: translateY(2.25rem);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
 @keyframes s-settle {
   from {
-    opacity: 0;
     transform: translateY(1.5rem) scale(0.988);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
 @keyframes s-row {
   from {
-    opacity: 0;
     transform: translateX(-1.25rem);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -568,22 +525,21 @@ html.reduce-motion .scroll-rows > * {
   clip-path: none !important;
 }
 
-/* Route transitions. The incoming page rises and resolves; where the View
-   Transitions API is available the outgoing page is crossfaded underneath it,
-   and the header morphs across routes instead of blinking. */
-@keyframes route-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
+/* Route transitions.
+ *
+ * The page wrapper deliberately does NOT animate a transform. A transform on
+ * this element — including an identity one retained by animation-fill-mode —
+ * makes it the containing block for every `position: fixed` descendant on the
+ * site. That is exactly what happened: the accessibility drawer, declared
+ * `fixed top-0 bottom-0`, sized itself to the 26,000px page instead of the
+ * viewport and opened as a tall empty white column.
+ *
+ * Route motion now lives entirely in the View Transitions sweep below, which
+ * runs on the pseudo-elements and cannot leak a containing block into the
+ * document. The header still morphs across routes.
+ */
 .route-enter {
-  animation: route-in var(--dur-3) var(--ease-out-quint) both;
+  animation: none;
 }
 
 /* The case study is revealed by a sweep, not a crossfade. An ellipse anchored

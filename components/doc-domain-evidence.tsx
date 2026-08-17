@@ -191,7 +191,7 @@ export function DocDomainEvidence() {
         aria-labelledby={`doc-domain-mode-tab-${active.id}`}
         aria-label={`Open enlarged view of ${active.label}`}
         onClick={() => setLightboxOpen(true)}
-        className="in-monitor scroll-tilt relative block w-full text-left cursor-zoom-in"
+        className="in-monitor relative block w-full text-left cursor-zoom-in"
       >
         <div className="relative aspect-[16/10] overflow-hidden bg-black">
           <AnimatePresence mode="wait">

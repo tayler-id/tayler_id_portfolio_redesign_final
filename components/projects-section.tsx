@@ -3,7 +3,6 @@
 import { RevealLines } from './reveal-lines'
 import React from 'react'
 import { TransitionLink } from './transition-link'
-import { PinnedSequence } from './pinned-sequence'
 import { motion } from 'framer-motion'
 import { useMotionPreference } from '@/hooks/use-reduced-motion'
 import { RayniSiteShowcase } from './rayni-site-showcase'
@@ -262,17 +261,16 @@ export function ProjectsSection() {
           lede="One platform, three product surfaces, three audiences. Lead designer across all of them."
           body="Versatile Credit is the consumer-financing platform behind $16B+ in financing annually, 6 million applications a year, and 13,000+ retail locations, acquired by Synchrony in 2025. I design and build across all three of its surfaces: the consumer-facing applications, the merchant operator console, and the internal tool Versatile uses to onboard new merchants. Three different audiences, three different design languages, one person across all of them."
         />
-        <PinnedSequence>
+        <div className="space-y-28 sm:space-y-36">
           {versatileProjects.map((project) => (
-            <div key={project.id} className="shell">
-              <ProjectEntry
-                project={project}
-                total={versatileProjects.length}
-                noAnimation={noAnimation}
-              />
-            </div>
+            <ProjectEntry
+              key={project.id}
+              project={project}
+              total={versatileProjects.length}
+              noAnimation={noAnimation}
+            />
           ))}
-        </PinnedSequence>
+        </div>
 
         {/* ── Consulting ───────────────────────────────────────────── */}
         <GroupHead
@@ -280,17 +278,16 @@ export function ProjectsSection() {
           title="Consulting work"
           lede="Designing for systems that stream, cite their sources, and are sometimes wrong."
         />
-        <PinnedSequence>
+        <div className="space-y-28 sm:space-y-36">
           {consultingProjects.map((project) => (
-            <div key={project.id} className="shell">
-              <ProjectEntry
-                project={project}
-                total={consultingProjects.length}
-                noAnimation={noAnimation}
-              />
-            </div>
+            <ProjectEntry
+              key={project.id}
+              project={project}
+              total={consultingProjects.length}
+              noAnimation={noAnimation}
+            />
           ))}
-        </PinnedSequence>
+        </div>
 
         {/* ── Independent ──────────────────────────────────────────── */}
         <GroupHead
@@ -299,17 +296,16 @@ export function ProjectsSection() {
           lede="No committee, no handoff, nobody else to blame for the kerning."
           body="These are the projects where the craft gets tested without cover. I made every call in them, the product, the type, the motion, the architecture, and the decision about when it was actually finished. Two of them you can use right here on this page."
         />
-        <PinnedSequence>
+        <div className="space-y-28 sm:space-y-36">
           {independentProjects.map((project) => (
-            <div key={project.id} className="shell">
-              <ProjectEntry
-                project={project}
-                total={independentProjects.length}
-                noAnimation={noAnimation}
-              />
-            </div>
+            <ProjectEntry
+              key={project.id}
+              project={project}
+              total={independentProjects.length}
+              noAnimation={noAnimation}
+            />
           ))}
-        </PinnedSequence>
+        </div>
 
         {/* Footer note */}
         <div className="measure mt-28 sm:mt-36 border-t border-foreground/25 pt-9">
@@ -372,16 +368,12 @@ interface ProjectEntryProps {
 }
 
 function ProjectEntry({ project, total, noAnimation }: ProjectEntryProps) {
-  const initial = noAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }
-
+  // No entry animation on the work itself. An entry that starts at opacity 0
+  // means every bug in the trigger costs the reader the actual portfolio, and
+  // it has done exactly that twice. The work is visible; motion is for
+  // secondary detail only.
   return (
-    <motion.article
-      initial={initial}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 'some' }}
-      transition={noAnimation ? { duration: 0 } : { duration: 0.6, ease: 'easeOut' }}
-      className="grid grid-cols-1 gap-8"
-    >
+    <article className="grid grid-cols-1 gap-8">
       <div className="space-y-10">
         {/* Title block */}
         <div className="measure-wide space-y-3">
@@ -485,6 +477,6 @@ function ProjectEntry({ project, total, noAnimation }: ProjectEntryProps) {
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }

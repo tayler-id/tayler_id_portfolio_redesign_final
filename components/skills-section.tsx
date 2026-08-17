@@ -1,7 +1,6 @@
 'use client'
 
 import React from 'react'
-import { SectionStage } from './section-stage'
 
 const skillGroups = [
   {
@@ -68,8 +67,7 @@ const skillGroups = [
 
 export function SkillsSection() {
   return (
-    <SectionStage>
-      <section id="skills" className="shell">
+      <section id="skills" className="shell py-28 sm:py-36">
         <div className="measure-wide mb-12">
           <h2 className="font-display t-section mb-4">
             What I work in
@@ -101,6 +99,5 @@ export function SkillsSection() {
           ))}
         </div>
       </section>
-    </SectionStage>
   )
 }

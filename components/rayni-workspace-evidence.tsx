@@ -168,7 +168,7 @@ export function RayniWorkspaceEvidence() {
         aria-labelledby={`rayni-mode-tab-${active.id}`}
         aria-label={`Open enlarged view of ${active.label}`}
         onClick={() => setLightboxOpen(true)}
-        className="in-monitor scroll-tilt relative block w-full text-left cursor-zoom-in"
+        className="in-monitor relative block w-full text-left cursor-zoom-in"
       >
         <div className="relative aspect-[3456/2160] overflow-hidden bg-black">
           <AnimatePresence mode="wait">

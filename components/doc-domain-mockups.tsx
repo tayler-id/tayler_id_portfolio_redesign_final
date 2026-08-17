@@ -131,7 +131,7 @@ export function DocDomainMockups() {
         aria-labelledby={`doc-domain-mockup-tab-${active.id}`}
         aria-label={`Open enlarged view of ${active.label}`}
         onClick={() => setLightboxOpen(true)}
-        className="in-monitor scroll-tilt relative block w-full text-left cursor-zoom-in"
+        className="in-monitor relative block w-full text-left cursor-zoom-in"
         style={{ backgroundColor: '#f6f8f7' }}
       >
         <div className="relative aspect-[917/512] overflow-hidden bg-black">
