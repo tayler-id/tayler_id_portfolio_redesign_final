@@ -18,7 +18,9 @@ export function Header() {
   const pathname = usePathname()
   const router = useRouter()
 
-  const headerOpacity = useTransform(scrollY, [0, 100], [0.8, 0.95])
+  // Reaches a FULLY opaque 1, not 0.95. At 0.95 body copy passing underneath
+  // was still legible through the bar and collided with the nav labels.
+  const headerOpacity = useTransform(scrollY, [0, 80], [0.92, 1])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,7 +70,7 @@ export function Header() {
         role="banner"
       >
         <motion.div
-          className="absolute inset-0 bg-background border-b border-border"
+          className="absolute inset-0 bg-background border-b border-border backdrop-blur-md"
           style={{ opacity: headerOpacity }}
         />
 

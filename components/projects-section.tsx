@@ -2,6 +2,7 @@
 
 import { RevealLines } from './reveal-lines'
 import React from 'react'
+import { cn } from '@/lib/utils'
 import { TransitionLink } from './transition-link'
 import { motion } from 'framer-motion'
 import { useMotionPreference } from '@/hooks/use-reduced-motion'
@@ -261,7 +262,7 @@ export function ProjectsSection() {
           lede="One platform, three product surfaces, three audiences. Lead designer across all of them."
           body="Versatile Credit is the consumer-financing platform behind $16B+ in financing annually, 6 million applications a year, and 13,000+ retail locations, acquired by Synchrony in 2025. I design and build across all three of its surfaces: the consumer-facing applications, the merchant operator console, and the internal tool Versatile uses to onboard new merchants. Three different audiences, three different design languages, one person across all of them."
         />
-        <div className="space-y-28 sm:space-y-36">
+        <div className="space-y-20 sm:space-y-24">
           {versatileProjects.map((project) => (
             <ProjectEntry
               key={project.id}
@@ -278,7 +279,7 @@ export function ProjectsSection() {
           title="Consulting work"
           lede="Designing for systems that stream, cite their sources, and are sometimes wrong."
         />
-        <div className="space-y-28 sm:space-y-36">
+        <div className="space-y-20 sm:space-y-24">
           {consultingProjects.map((project) => (
             <ProjectEntry
               key={project.id}
@@ -296,7 +297,7 @@ export function ProjectsSection() {
           lede="No committee, no handoff, nobody else to blame for the kerning."
           body="These are the projects where the craft gets tested without cover. I made every call in them, the product, the type, the motion, the architecture, and the decision about when it was actually finished. Two of them you can use right here on this page."
         />
-        <div className="space-y-28 sm:space-y-36">
+        <div className="space-y-20 sm:space-y-24">
           {independentProjects.map((project) => (
             <ProjectEntry
               key={project.id}
@@ -368,35 +369,93 @@ interface ProjectEntryProps {
 }
 
 function ProjectEntry({ project, total, noAnimation }: ProjectEntryProps) {
-  // No entry animation on the work itself. An entry that starts at opacity 0
-  // means every bug in the trigger costs the reader the actual portfolio, and
-  // it has done exactly that twice. The work is visible; motion is for
-  // secondary detail only.
+  // Two columns, not a stack. The identity rail on the left stays with you while
+  // the evidence scrolls past it, so a long project reads as one thing rather
+  // than as five unrelated blocks. That asymmetry is also what stops ten
+  // projects in a row from reading as the same module repeated — which is the
+  // template tell.
+  //
+  // The rail is `sticky`, never `pinned`: it scrolls normally inside its own
+  // column, clips nothing, and hides nothing.
   return (
-    <article className="grid grid-cols-1 gap-8">
-      <div className="space-y-10">
-        {/* Title block */}
-        <div className="measure-wide space-y-3">
-          <h3 className="font-display t-section">
+    <article className="border-t border-foreground/25 pt-8 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-16">
+      {/* Identity rail */}
+      <div className="lg:sticky lg:top-28 lg:self-start lg:pb-6">
+        <div className="scroll-rise">
+          <div className="label tabular mb-4 text-muted-foreground">
+            {project.number} / {String(total).padStart(2, '0')}
+          </div>
+          <h3 className="font-display t-sub mb-3 leading-[1.05]">
             {project.title}
           </h3>
-          <p className="t-meta max-w-[34rem]">
+          <p className="t-meta mb-6 max-w-[22rem] lg:max-w-none">
             {project.subtitle}
           </p>
-        </div>
 
-        {/* The one number that matters */}
-        <div className="scroll-clip measure border-t border-foreground/25 pt-6">
-          <div className="font-display font-bold tabular text-4xl sm:text-6xl leading-none">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+            {project.tags.map((tag, idx) => (
+              <React.Fragment key={tag}>
+                {idx > 0 && <span aria-hidden="true" className="text-border">·</span>}
+                <span>{tag}</span>
+              </React.Fragment>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col items-start gap-3">
+            {project.internalHref && (
+              <TransitionLink
+                href={project.internalHref}
+                className="group label border-b border-border pb-0.5 text-foreground hover:border-foreground transition-colors focus-ring"
+              >
+                Read the case study{' '}
+                <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
+                  &rarr;
+                </span>
+              </TransitionLink>
+            )}
+            {project.externalUrl && (
+              <a
+                href={project.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group label border-b border-border pb-0.5 text-foreground hover:border-foreground transition-colors focus-ring"
+              >
+                {project.externalLabel ?? 'Open it'}{' '}
+                <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
+                  &#8599;
+                </span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Evidence column */}
+      <div className="mt-10 space-y-12 lg:mt-0">
+        {/* The lead number, given the presence of a headline rather than
+            sitting in a metrics row like every other figure. */}
+        <div className="scroll-clip">
+          {/* Sized to the content. "+157%" carries a 7rem setting; a phrase like
+              "5 days -> 2 hours" at that size wraps badly and shouts over the
+              evidence it is supposed to introduce. */}
+          <div
+            className={cn(
+              'font-display tabular font-bold leading-[0.92] tracking-[-0.035em]',
+              project.heroStat.length <= 8
+                ? 'text-[clamp(3.25rem,7vw,6rem)]'
+                : project.heroStat.length <= 16
+                  ? 'text-[clamp(2.25rem,4.4vw,3.5rem)]'
+                  : 'text-[clamp(1.9rem,3.2vw,2.6rem)]',
+            )}
+          >
             {project.heroStat}
           </div>
-          <p className="t-meta mt-3 max-w-[30rem]">
+          <p className="t-meta mt-4 max-w-[32rem]">
             {project.heroLabel}
           </p>
         </div>
 
-        {/* Body */}
-        <p className="t-body measure">
+        <p className="t-body measure scroll-rise">
           {project.body}
         </p>
 
@@ -439,43 +498,6 @@ function ProjectEntry({ project, total, noAnimation }: ProjectEntryProps) {
           ))}
         </dl>
 
-        {/* Tags + links */}
-        <div className="measure-wide flex flex-wrap items-center gap-x-5 gap-y-2">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground">
-            {project.tags.map((tag, idx) => (
-              <React.Fragment key={tag}>
-                {idx > 0 && <span aria-hidden="true" className="text-border">·</span>}
-                <span>{tag}</span>
-              </React.Fragment>
-            ))}
-          </div>
-          <div className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2">
-            {project.internalHref && (
-              <TransitionLink
-                href={project.internalHref}
-                className="group label border-b border-border pb-0.5 text-foreground hover:border-foreground transition-colors focus-ring"
-              >
-                Read the case study{' '}
-                <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
-                  &rarr;
-                </span>
-              </TransitionLink>
-            )}
-            {project.externalUrl && (
-              <a
-                href={project.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group label border-b border-border pb-0.5 text-foreground hover:border-foreground transition-colors focus-ring"
-              >
-                {project.externalLabel ?? 'Visit live'}{' '}
-                <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
-                  ↗
-                </span>
-              </a>
-            )}
-          </div>
-        </div>
       </div>
     </article>
   )

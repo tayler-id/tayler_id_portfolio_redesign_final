@@ -19,7 +19,7 @@ type SwatchGroup = {
 const GROUPS: SwatchGroup[] = [
   {
     title: 'Surfaces',
-    note: 'A tinted pad behind white cards. The tint is what separates the application from the page it is embedded in.',
+    note: 'A tinted pad behind white cards. The tint is what separates the application from the page it is embedded in. Card and raised card share a value in most themes; elevation is carried by the border and shadow, not by the fill.',
     items: [
       { name: 'Pad', token: 'pad' },
       { name: 'Card', token: 'cardBg' },
@@ -39,7 +39,7 @@ const GROUPS: SwatchGroup[] = [
   },
   {
     title: 'Action and brand',
-    note: 'The call to action is deliberately not the brand green. Green carries meaning in this flow, so it cannot also mean "press me".',
+    note: 'Where the action colour and the brand accent resolve to the same value, that is one decision, not two — and it is marked as such below rather than drawn twice.',
     items: [
       { name: 'CTA', token: 'cta' },
       { name: 'CTA, hover', token: 'ctaHover' },
@@ -104,19 +104,42 @@ export function DesignSystemGuide({
             <h5 className="mb-1 text-base font-semibold">{group.title}</h5>
             <p className="t-meta mb-4 max-w-[30rem]">{group.note}</p>
             <dl className="divide-y divide-border border-t border-border">
-              {group.items.map((item) => {
+              {group.items.map((item, i) => {
                 const value = theme[item.token] as string
+                // If an earlier token in this group already resolved to this
+                // exact value, this is an alias, not a separate decision.
+                // Drawing a second identical chip would claim otherwise, which
+                // is how the guide ended up showing three of the same colour.
+                const aliasOf = group.items
+                  .slice(0, i)
+                  .find((prev) => (theme[prev.token] as string).toLowerCase() === value.toLowerCase())
                 return (
                   <div
                     key={item.name}
                     className="flex items-center gap-4 py-2.5"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="h-8 w-8 shrink-0 border border-border"
-                      style={{ background: value }}
-                    />
-                    <dt className="flex-1 text-base">{item.name}</dt>
+                    {aliasOf ? (
+                      <span
+                        aria-hidden="true"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center border border-dashed border-border text-muted-foreground"
+                      >
+                        &#8801;
+                      </span>
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="h-8 w-8 shrink-0 border border-border"
+                        style={{ background: value }}
+                      />
+                    )}
+                    <dt className="flex-1 text-base">
+                      {item.name}
+                      {aliasOf && (
+                        <span className="t-meta ml-2 text-muted-foreground">
+                          same value as {aliasOf.name.toLowerCase()}
+                        </span>
+                      )}
+                    </dt>
                     <dd className="tabular text-base text-muted-foreground">
                       {value.toUpperCase()}
                     </dd>

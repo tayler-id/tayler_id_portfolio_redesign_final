@@ -359,40 +359,40 @@ html.reduce-motion .sweep-layer {
     /* Hardware: tilts up and settles, like a screen being stood up. */
     .scroll-tilt {
       animation-name: s-tilt;
-      animation-range: entry 0% entry 88%;
+      animation-range: entry 0% entry 55%;
     }
 
     /* Wide media: comes forward. */
     .scroll-zoom {
       animation-name: s-zoom;
-      animation-range: entry 0% entry 82%;
+      animation-range: entry 0% entry 52%;
     }
 
     /* Narrow objects: enter from the edge they sit nearest. */
     .scroll-left {
       animation-name: s-left;
-      animation-range: entry 4% entry 76%;
+      animation-range: entry 2% entry 50%;
     }
 
     .scroll-right {
       animation-name: s-right;
-      animation-range: entry 4% entry 76%;
+      animation-range: entry 2% entry 50%;
     }
 
     /* Headings and rules: unmask rather than fade. */
     .scroll-clip {
       animation-name: s-clip;
-      animation-range: entry 8% entry 68%;
+      animation-range: entry 4% entry 46%;
     }
 
     .scroll-rise {
       animation-name: s-rise;
-      animation-range: entry 6% entry 78%;
+      animation-range: entry 2% entry 48%;
     }
 
     .scroll-settle {
       animation-name: s-settle;
-      animation-range: entry 0% entry 70%;
+      animation-range: entry 0% entry 45%;
     }
 
     /* Rows cascade. With a scroll timeline the stagger is a shifted
@@ -403,12 +403,12 @@ html.reduce-motion .sweep-layer {
       will-change: transform, opacity;
     }
 
-    .scroll-rows > *:nth-child(1) { animation-range: entry 10% entry 52%; }
-    .scroll-rows > *:nth-child(2) { animation-range: entry 16% entry 58%; }
-    .scroll-rows > *:nth-child(3) { animation-range: entry 22% entry 64%; }
-    .scroll-rows > *:nth-child(4) { animation-range: entry 28% entry 70%; }
-    .scroll-rows > *:nth-child(5) { animation-range: entry 34% entry 76%; }
-    .scroll-rows > *:nth-child(n + 6) { animation-range: entry 40% entry 82%; }
+    .scroll-rows > *:nth-child(1) { animation-range: entry 6% entry 34%; }
+    .scroll-rows > *:nth-child(2) { animation-range: entry 10% entry 38%; }
+    .scroll-rows > *:nth-child(3) { animation-range: entry 14% entry 42%; }
+    .scroll-rows > *:nth-child(4) { animation-range: entry 18% entry 46%; }
+    .scroll-rows > *:nth-child(5) { animation-range: entry 22% entry 50%; }
+    .scroll-rows > *:nth-child(n + 6) { animation-range: entry 26% entry 54%; }
 
     /* Slow drift for large media while it crosses the viewport. */
     .scroll-parallax {
@@ -420,45 +420,71 @@ html.reduce-motion .sweep-layer {
   }
 }
 
+/* Scroll-driven keyframes.
+ *
+ * These are position-driven (animation-timeline: view()), not event-driven, so
+ * unlike an IntersectionObserver there is no trigger to miss: progress is a pure
+ * function of where the element sits in the viewport.
+ *
+ * They previously appeared to "get stuck" at opacity 0. The cause was not these
+ * keyframes — it was that every animated element lived inside a pinned panel
+ * with overflow-y-auto, so view() resolved against that inner scroller, which
+ * never scrolled. With the pins gone the timeline tracks the page scroller.
+ *
+ * The floor is 0.001 rather than 0 everywhere below. If a future layout ever
+ * reintroduces a stalled timeline, content degrades to *faint*, not *gone*, and
+ * shows up immediately in the automated visibility sweep instead of silently
+ * costing the reader a section.
+ */
 @keyframes s-tilt {
   from {
-    transform: perspective(1400px) rotateX(9deg) translateY(3.5rem) scale(0.955);
+    opacity: 0.001;
+    transform: perspective(1400px) rotateX(7deg) translateY(2.5rem) scale(0.97);
   }
   to {
+    opacity: 1;
     transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1);
   }
 }
 
 @keyframes s-zoom {
   from {
-    transform: scale(0.9);
+    opacity: 0.001;
+    transform: scale(0.94);
   }
   to {
+    opacity: 1;
     transform: scale(1);
   }
 }
 
 @keyframes s-left {
   from {
-    transform: translateX(-3.5rem) rotate(-1.4deg);
+    opacity: 0.001;
+    transform: translateX(-2.5rem);
   }
   to {
+    opacity: 1;
     transform: none;
   }
 }
 
 @keyframes s-right {
   from {
-    transform: translateX(3.5rem) rotate(1.4deg);
+    opacity: 0.001;
+    transform: translateX(2.5rem);
   }
   to {
+    opacity: 1;
     transform: none;
   }
 }
 
+/* Headings and rules unmask upward rather than fading: the movement reads as
+   type being set. */
 @keyframes s-clip {
   from {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 88% 0);
   }
   to {
     clip-path: inset(0 0 0 0);
@@ -467,27 +493,33 @@ html.reduce-motion .sweep-layer {
 
 @keyframes s-rise {
   from {
-    transform: translateY(2.25rem);
+    opacity: 0.001;
+    transform: translateY(1.75rem);
   }
   to {
+    opacity: 1;
     transform: none;
   }
 }
 
 @keyframes s-settle {
   from {
-    transform: translateY(1.5rem) scale(0.988);
+    opacity: 0.001;
+    transform: translateY(1.25rem) scale(0.992);
   }
   to {
+    opacity: 1;
     transform: none;
   }
 }
 
 @keyframes s-row {
   from {
-    transform: translateX(-1.25rem);
+    opacity: 0.001;
+    transform: translateY(0.9rem);
   }
   to {
+    opacity: 1;
     transform: none;
   }
 }
