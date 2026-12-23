@@ -1,10 +1,14 @@
+# The site is the finished files in release/. Nothing is compiled here, so the
+# old Next.js app in app/ stays in the repo but is not built or served.
 [build]
-  publish = "out"
-  command = "npm ci && npm run build && ls -la out/ && ls -la out/assets/"
+  publish = "release"
+  command = "test -s release/index.html && test -s release/work.html && test -s release/studio.html && ls release/world/town.*.js"
   base = "/"
 
 [build.environment]
   NODE_VERSION = "20"
+  # package.json still lists next, so Netlify would add its Next.js plugin and fail.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 # Next.js specific configuration
 [[redirects]]
@@ -40,7 +44,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "DENY"
+    X-Frame-Options = "SAMEORIGIN"
     X-XSS-Protection = "1; mode=block"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
@@ -54,3 +58,8 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/world/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
